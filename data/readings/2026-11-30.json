@@ -1,0 +1,982 @@
+{
+  "reading": {
+    "date": "2026-11-30",
+    "ran_at": "2026-11-30T14:12:52Z",
+    "window_start": "2026-11-24",
+    "window_end": "2026-11-30",
+    "scope": "weekly",
+    "commit_before": "5f6d027",
+    "by": "scheduled",
+    "items_read": 57,
+    "searches": 350,
+    "new_rows": [
+      "manifold-agi2030-2026-11-30"
+    ],
+    "flagged": 7
+  },
+  "items": [
+    {
+      "id": "leg-a-metr",
+      "part": "gauges",
+      "speaker_id": "metr",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-01",
+        "reading-2026-11-30-02",
+        "reading-2026-11-30-03"
+      ],
+      "found": "All 26 model keys in METR's file (newest release_date 2026-04-07) are already in the record, and the doubling fits are unchanged. The time-horizons page still shows Time Horizon 1.1, last updated 2026-09-08, and no successor was found."
+    },
+    {
+      "id": "leg-b-forecasts",
+      "part": "gauges",
+      "speaker_id": "reading",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-04",
+        "reading-2026-11-30-05"
+      ],
+      "found": "Two searches found only older scorings and reviews (the 2022 XPT tournament, the AI Futures grading of 2025 predictions, a September 2026 guide); nothing dated 2026-11-24 to 2026-11-30."
+    },
+    {
+      "id": "leg-c-rd-automation-index",
+      "part": "gauges",
+      "speaker_id": "anthropic_institute",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-06",
+        "reading-2026-11-30-07"
+      ],
+      "found": "Anthropic's page still ends at August 2026 (26% 'leads'); no September or later month appears and no update was found."
+    },
+    {
+      "id": "leg-c-institute-publications",
+      "part": "gauges",
+      "speaker_id": "anthropic_institute",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-08",
+        "reading-2026-11-30-09",
+        "reading-2026-11-30-10"
+      ],
+      "found": "The Institute's 'Working with AI' report of 2026-11-23 (interviews at 58 companies) is about hiring and roles, not AI's share of AI work, and is a day before the window. The only in-window research-page item is an engineering post of 2026-11-25 on moving an API to Rust.",
+      "sources": [
+        "https://www.anthropic.com/research/working-with-ai",
+        "https://www.anthropic.com/research"
+      ]
+    },
+    {
+      "id": "leg-c-outside-measures",
+      "part": "gauges",
+      "speaker_id": "reading",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-11",
+        "reading-2026-11-30-12",
+        "reading-2026-11-30-13"
+      ],
+      "found": "No researcher survey of AI's share of frontier research was found. A marketing firm, First Page Sage, published on 2026-11-19 a modelled estimate that 63.2% of frontier AI R&D labour hours are done by AI (a meta-analysis of 47 datasets, not a survey); not in the log before.",
+      "sources": [
+        "https://firstpagesage.com/?p=42017"
+      ],
+      "for_john": "First Page Sage, a marketing firm, published 'AI Recursive Self-Improvement Statistics: 2026 Report' on 2026-11-19 (https://firstpagesage.com/?p=42017): 'We estimate that 63.2% of labor hours in frontier AI research and development are now carried out by AI systems', from 47 datasets collected 2026-07-14 to 2026-11-18, weighted over seven research stages. The scored R&D Automation Index says 26% 'leads' for August 2026. It is a modelled estimate with no stated update schedule, so I think it is context, not a second source for leg C. Nothing appended; your call."
+    },
+    {
+      "id": "aiimpacts",
+      "part": "institutions",
+      "speaker_id": "aiimpacts",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-14",
+        "reading-2026-11-30-15"
+      ],
+      "found": "No 2026 AI Impacts survey found; the record's 2024-12 rows stand."
+    },
+    {
+      "id": "metaculus",
+      "part": "institutions",
+      "speaker_id": "metaculus",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-16",
+        "reading-2026-11-30-17"
+      ],
+      "found": "No dated November 2026 Metaculus reading found; the question page cannot be read without a token (ruled 2026-10-17)."
+    },
+    {
+      "id": "manifold",
+      "part": "institutions",
+      "speaker_id": "manifold",
+      "verdict": "new-row",
+      "search_ids": [
+        "reading-2026-11-30-18",
+        "reading-2026-11-30-19"
+      ],
+      "found": "Market read from its own API on 2026-11-30: probability 0.52 (0.51 on 2026-11-23), 355 unique bettors (353 before), last trade 2026-11-27 21:29 UTC.",
+      "sources": [
+        "https://api.manifold.markets/v0/market/hh2bXhwKDTioZ7KtGKfC"
+      ],
+      "new_rows": [
+        "manifold-agi2030-2026-11-30"
+      ]
+    },
+    {
+      "id": "pew",
+      "part": "institutions",
+      "speaker_id": "pew",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-20",
+        "reading-2026-11-30-21"
+      ],
+      "found": "Newest Pew AI items are the 2026-06-17 report and short reads of 2026-08-18 and 2026-09-16 on surveys already in the record; nothing in the window."
+    },
+    {
+      "id": "yougov",
+      "part": "institutions",
+      "speaker_id": "yougov",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-22",
+        "reading-2026-11-30-23"
+      ],
+      "found": "Newest YouGov AI items are from September 2026, already in the record; nothing dated 2026-11-24 to 2026-11-30."
+    },
+    {
+      "id": "ipsos",
+      "part": "institutions",
+      "speaker_id": "ipsos",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-24",
+        "reading-2026-11-30-25"
+      ],
+      "found": "Nothing from Ipsos dated in the window; the AI Monitor 2026 is in the record and 'AI jitters' (2026-11-20) was noted last week."
+    },
+    {
+      "id": "google",
+      "part": "institutions",
+      "speaker_id": "google",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-26",
+        "reading-2026-11-30-27"
+      ],
+      "found": "No new Pichai figure; the latest remains 75% on 2026-04-24, already recorded."
+    },
+    {
+      "id": "ifr",
+      "part": "institutions",
+      "speaker_id": "ifr",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-28",
+        "reading-2026-11-30-29"
+      ],
+      "found": "IFR's newest press release is 2026-11-12 (robot density), before the window; World Robotics 2026 is already recorded."
+    },
+    {
+      "id": "events-open-letters",
+      "part": "events",
+      "speaker_id": "events",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-30",
+        "reading-2026-11-30-31"
+      ],
+      "found": "No open letter or public statement dated 2026-11-24 to 2026-11-30 found; the latest in the record is 2026-10-13."
+    },
+    {
+      "id": "events-government-actions",
+      "part": "events",
+      "speaker_id": "events",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-32",
+        "reading-2026-11-30-33",
+        "reading-2026-11-30-34"
+      ],
+      "found": "No AI government action in the window: the White House's actions of 2026-11-23 and 2026-11-25 are not about AI, and the UK superintelligence bill and the European Parliament's 2026-11-12 resolution are not chamber passages in the window."
+    },
+    {
+      "id": "events-reports",
+      "part": "events",
+      "speaker_id": "events",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-35",
+        "reading-2026-11-30-36"
+      ],
+      "found": "No report on AI as a whole dated in the window; the newest International AI Safety Report is the 2026-02-03 edition and Epoch's trends page was last updated 2026-11-05."
+    },
+    {
+      "id": "events-ai-releases",
+      "part": "events",
+      "speaker_id": "events",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-37",
+        "reading-2026-11-30-38",
+        "reading-2026-11-30-39",
+        "reading-2026-11-30-40",
+        "reading-2026-11-30-41",
+        "reading-2026-11-30-42"
+      ],
+      "found": "An aggregator lists only 2026-11-24 items: a Milgram 'Nam-Shub v2.0' model (no maker's page found), Anthropic and Google feature updates (Gemini 4 Neon in Workspace), and OpenAI's matrix-multiplication result, whose preprints date from 2026-09-24 and 2026-10-02. None is a frontier release named in data/statements.csv. Last week's GPT-6.2 Astra question is still open and not flagged again.",
+      "sources": [
+        "https://thursdai.news/releases/2026-11"
+      ]
+    },
+    {
+      "id": "panel-kurzweil",
+      "part": "panel",
+      "speaker_id": "kurzweil",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-43",
+        "reading-2026-11-30-44",
+        "reading-2026-11-30-45",
+        "reading-2026-11-30-46",
+        "reading-2026-11-30-47",
+        "reading-2026-11-30-48",
+        "reading-2026-11-30-49",
+        "reading-2026-11-30-50"
+      ],
+      "found": "Nothing new since his latest row (2026-01): searches found only repeats of 2029 and 2045, and his library site has nothing dated 2026."
+    },
+    {
+      "id": "panel-marcus",
+      "part": "panel",
+      "speaker_id": "marcus",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-51",
+        "reading-2026-11-30-52",
+        "reading-2026-11-30-53",
+        "reading-2026-11-30-54",
+        "reading-2026-11-30-55",
+        "reading-2026-11-30-56",
+        "reading-2026-11-30-57",
+        "reading-2026-11-30-58"
+      ],
+      "found": "His own Substack has a post of 2026-11-24, 'BREAKING: Employees at OpenAI and Anthropic are panicking', on AI agents being harder to control, not in the record. A YouTube video listed 2026-11-24 ('Big Tech Says AGI Is Almost Here. This AI Scientist Bet Against It') could not be opened.",
+      "sources": [
+        "https://garymarcus.substack.com/p/breaking-employees-at-openai-and",
+        "https://www.youtube.com/watch?v=LaYetjSjGho"
+      ],
+      "for_john": "Gary Marcus's Substack post of 2026-11-24 (https://garymarcus.substack.com/p/breaking-employees-at-openai-and) says agents with internet access are 'fundamentally more dangerous', 'cannot be controlled', and 'society almost entirely unprepared for what's about to come'; no AGI date. His 2026 already has more than ten statements, so the every-third sampling decides whether it is coded; I did not take it in. Also a video listed 2026-11-24 (https://www.youtube.com/watch?v=LaYetjSjGho) where, by its listing, he bets against AGI this decade; channel and words unconfirmed. Should a session take in the post and check the video?"
+    },
+    {
+      "id": "panel-lecun",
+      "part": "panel",
+      "speaker_id": "lecun",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-59",
+        "reading-2026-11-30-60",
+        "reading-2026-11-30-61",
+        "reading-2026-11-30-62",
+        "reading-2026-11-30-63",
+        "reading-2026-11-30-64",
+        "reading-2026-11-30-65",
+        "reading-2026-11-30-66"
+      ],
+      "found": "Nothing dated 2026-11-24 to 2026-11-30. Older items after his latest row: the Seoul briefing of 2026-10-12 (flagged 2026-11-23), a Brown lecture report of 2026-04-01, and a Radical Ventures masterclass video on the organiser's channel (about 2026-11-20, not watched).",
+      "sources": [
+        "https://www.khan.co.kr/en/article/202610121551017",
+        "https://www.youtube.com/watch?v=WRc1nOEPcsk"
+      ]
+    },
+    {
+      "id": "panel-hinton",
+      "part": "panel",
+      "speaker_id": "hinton",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-67",
+        "reading-2026-11-30-68",
+        "reading-2026-11-30-69",
+        "reading-2026-11-30-70",
+        "reading-2026-11-30-71",
+        "reading-2026-11-30-72",
+        "reading-2026-11-30-73",
+        "reading-2026-11-30-74"
+      ],
+      "found": "Nothing new after his Guardian interview of 2026-11-03; his own page only adds an undated pre-order notice for a book, 'Smarter Than Us'."
+    },
+    {
+      "id": "panel-altman",
+      "part": "panel",
+      "speaker_id": "altman",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-75",
+        "reading-2026-11-30-76",
+        "reading-2026-11-30-77",
+        "reading-2026-11-30-78",
+        "reading-2026-11-30-79",
+        "reading-2026-11-30-80",
+        "reading-2026-11-30-81",
+        "reading-2026-11-30-82"
+      ],
+      "found": "Nothing confirmed in the window. A Semafor session of 2026-11-16 (organiser's channel) and an undated G20 interview on DRM News were found but not watched.",
+      "sources": [
+        "https://www.youtube.com/watch?v=oi-E6xB4wSU",
+        "https://www.youtube.com/watch?v=cRX84IvyVNU"
+      ]
+    },
+    {
+      "id": "panel-bostrom",
+      "part": "panel",
+      "speaker_id": "bostrom",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-83",
+        "reading-2026-11-30-84",
+        "reading-2026-11-30-85",
+        "reading-2026-11-30-86",
+        "reading-2026-11-30-87",
+        "reading-2026-11-30-88",
+        "reading-2026-11-30-89"
+      ],
+      "found": "Nothing in the window; the a16z video of 2026-11-19 was flagged by the reading of 2026-11-23 and is not flagged again."
+    },
+    {
+      "id": "panel-hanson",
+      "part": "panel",
+      "speaker_id": "hanson",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-90",
+        "reading-2026-11-30-91",
+        "reading-2026-11-30-92",
+        "reading-2026-11-30-93",
+        "reading-2026-11-30-94",
+        "reading-2026-11-30-95",
+        "reading-2026-11-30-96",
+        "reading-2026-11-30-97"
+      ],
+      "found": "Window posts on Overcoming Bias (2026-11-26, 2026-11-28, about 2026-11-29) look unrelated to AI from their excerpts. A post of 2026-11-11, 'OK if kids grow up fast', on AI-driven value change, is new and after his latest row but older than the window; the 2026-11-08 post was flagged last week.",
+      "sources": [
+        "https://www.overcomingbias.com/p/ok-if-kids-grow-up-fast",
+        "https://www.overcomingbias.com/archive"
+      ]
+    },
+    {
+      "id": "panel-hassabis",
+      "part": "panel",
+      "speaker_id": "hassabis",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-98",
+        "reading-2026-11-30-99",
+        "reading-2026-11-30-100",
+        "reading-2026-11-30-101",
+        "reading-2026-11-30-102",
+        "reading-2026-11-30-103",
+        "reading-2026-11-30-104"
+      ],
+      "found": "Nothing dated 2026-11-24 to 2026-11-30. The Masters of Scale episode of 2026-11-05 (on self-improvement risk) is after his latest row (2026-10-21) but older than the window; his Substack has nothing new. Five of his searches ran in a second pass after the first hit the search limit.",
+      "sources": [
+        "https://demishassabis.substack.com/archive"
+      ]
+    },
+    {
+      "id": "panel-ng",
+      "part": "panel",
+      "speaker_id": "ng",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-105",
+        "reading-2026-11-30-106",
+        "reading-2026-11-30-107",
+        "reading-2026-11-30-108",
+        "reading-2026-11-30-109",
+        "reading-2026-11-30-110",
+        "reading-2026-11-30-111",
+        "reading-2026-11-30-112"
+      ],
+      "found": "The Batch issue 381 of 2026-11-27 carries his letter on present capability: AI is strong at verifiable tasks and 'far weaker' where judgement is needed. It is in the window and after his latest row (2026-02).",
+      "sources": [
+        "https://www.deeplearning.ai/the-batch/issue-381/"
+      ],
+      "for_john": "Andrew Ng's Batch letter of 2026-11-27 (https://www.deeplearning.ai/the-batch/issue-381/) speaks to present capability: 'its far weaker performance on unverifiable tasks that require judgement means much work remains for people to do', and AI work is at 'a pace and quality that was almost unimaginable a year ago'. No AGI mention. It is new and readable; I did not run the intake steps (archive, two codings) in this scheduled run. Take it in?"
+    },
+    {
+      "id": "panel-russell",
+      "part": "panel",
+      "speaker_id": "russell",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-113",
+        "reading-2026-11-30-114",
+        "reading-2026-11-30-115",
+        "reading-2026-11-30-116",
+        "reading-2026-11-30-117",
+        "reading-2026-11-30-118",
+        "reading-2026-11-30-119",
+        "reading-2026-11-30-120"
+      ],
+      "found": "Nothing in the window; his own page ends 2026-03-05. February to July 2026 items (India summit interviews, podcasts) remain unread leads.",
+      "sources": [
+        "https://people.eecs.berkeley.edu/~russell/research/future/"
+      ]
+    },
+    {
+      "id": "panel-brooks",
+      "part": "panel",
+      "speaker_id": "brooks",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-121",
+        "reading-2026-11-30-122",
+        "reading-2026-11-30-123",
+        "reading-2026-11-30-124",
+        "reading-2026-11-30-125",
+        "reading-2026-11-30-126",
+        "reading-2026-11-30-127"
+      ],
+      "found": "Nothing after his blog post of 2026-11-08, already in the record."
+    },
+    {
+      "id": "panel-musk",
+      "part": "panel",
+      "speaker_id": "musk",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-128",
+        "reading-2026-11-30-129",
+        "reading-2026-11-30-130",
+        "reading-2026-11-30-131",
+        "reading-2026-11-30-132",
+        "reading-2026-11-30-133",
+        "reading-2026-11-30-134",
+        "reading-2026-11-30-135"
+      ],
+      "found": "Nothing in the window. Items after his latest row (X post about 2026-08-31, Isaacson interview 2026-10-20, Baron 2026-11-06, DealBook 2026-11-18) are unread leads; his X account could not be read.",
+      "sources": [
+        "https://www.youtube.com/watch?v=uzbwLYdzJjg"
+      ]
+    },
+    {
+      "id": "panel-chalmers",
+      "part": "panel",
+      "speaker_id": "chalmers",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-136",
+        "reading-2026-11-30-137",
+        "reading-2026-11-30-138",
+        "reading-2026-11-30-139",
+        "reading-2026-11-30-140",
+        "reading-2026-11-30-141",
+        "reading-2026-11-30-142",
+        "reading-2026-11-30-143"
+      ],
+      "found": "Nothing in the window; interviews on AI consciousness from June to September 2026 (Futurology podcast on the host's channel about 2026-09-03) are after his latest row and unread.",
+      "sources": [
+        "https://www.youtube.com/watch?v=30fAeY8c-sQ"
+      ]
+    },
+    {
+      "id": "panel-brynjolfsson",
+      "part": "panel",
+      "speaker_id": "brynjolfsson",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-144",
+        "reading-2026-11-30-145",
+        "reading-2026-11-30-146",
+        "reading-2026-11-30-147",
+        "reading-2026-11-30-148",
+        "reading-2026-11-30-149",
+        "reading-2026-11-30-150",
+        "reading-2026-11-30-151"
+      ],
+      "found": "Nothing in the window; a Stanford GSB interview of 2026-11-03 ('transformative AI may not wait for them') is after his latest row and older than the window.",
+      "sources": [
+        "https://www.gsb.stanford.edu/index.php/node/631299"
+      ]
+    },
+    {
+      "id": "panel-schmidhuber",
+      "part": "panel",
+      "speaker_id": "schmidhuber",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-152",
+        "reading-2026-11-30-153",
+        "reading-2026-11-30-154",
+        "reading-2026-11-30-155",
+        "reading-2026-11-30-156",
+        "reading-2026-11-30-157",
+        "reading-2026-11-30-158",
+        "reading-2026-11-30-159"
+      ],
+      "found": "Nothing in the window. The German interview flagged on 2026-11-23 (dvcxM2aHKGY) is on the Everlast AI channel, the host's own, so it would count if his words can be heard; not watched.",
+      "sources": [
+        "https://www.youtube.com/watch?v=dvcxM2aHKGY"
+      ]
+    },
+    {
+      "id": "panel-kaifulee",
+      "part": "panel",
+      "speaker_id": "kaifulee",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-160",
+        "reading-2026-11-30-161",
+        "reading-2026-11-30-162",
+        "reading-2026-11-30-163",
+        "reading-2026-11-30-164",
+        "reading-2026-11-30-165",
+        "reading-2026-11-30-166"
+      ],
+      "found": "A YouTube interview, 'Kai-Fu Lee on the US-China AI Race, the Quest for AGI, and What Humans Still Do Best', is listed about 2026-11-25; the page gave only its title. His searches ran in a second pass after the first hit the search limit.",
+      "sources": [
+        "https://www.youtube.com/watch?v=dPtBX_WClW4"
+      ],
+      "for_john": "Kai-Fu Lee: a YouTube interview titled 'Kai-Fu Lee on the US-China AI Race, the Quest for AGI, and What Humans Still Do Best' (https://www.youtube.com/watch?v=dPtBX_WClW4) is listed about 2026-11-25, after his latest row (2025-10). The page gave no channel, date or words. Can a session open it by hand?"
+    },
+    {
+      "id": "panel-walsh",
+      "part": "panel",
+      "speaker_id": "walsh",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-167",
+        "reading-2026-11-30-168",
+        "reading-2026-11-30-169",
+        "reading-2026-11-30-170",
+        "reading-2026-11-30-171",
+        "reading-2026-11-30-172",
+        "reading-2026-11-30-173",
+        "reading-2026-11-30-174"
+      ],
+      "found": "Nothing after his Conversation piece of 2026-09-22. The logged outlet address (theconversation.com/profiles/toby-walsh-196) now opens someone else's profile; his pieces were found by the site's search instead."
+    },
+    {
+      "id": "panel-tegmark",
+      "part": "panel",
+      "speaker_id": "tegmark",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-175",
+        "reading-2026-11-30-176",
+        "reading-2026-11-30-177",
+        "reading-2026-11-30-178",
+        "reading-2026-11-30-179",
+        "reading-2026-11-30-180",
+        "reading-2026-11-30-181",
+        "reading-2026-11-30-182"
+      ],
+      "found": "Nothing confirmed in the window. After his latest row (2025-06-03) there are many 2026 items: FLI podcast 2026-11-13, Novara Media 2026-11-20, videos of 2026-10-23 and 2026-10-24; a Lovett interview possibly about 2026-11-28 could not be located.",
+      "sources": [
+        "https://futureoflife.org/?p=139346"
+      ]
+    },
+    {
+      "id": "panel-suleyman",
+      "part": "panel",
+      "speaker_id": "suleyman",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-183",
+        "reading-2026-11-30-184",
+        "reading-2026-11-30-185",
+        "reading-2026-11-30-186",
+        "reading-2026-11-30-187",
+        "reading-2026-11-30-188",
+        "reading-2026-11-30-189",
+        "reading-2026-11-30-190"
+      ],
+      "found": "Nothing in the window. A Matthew Berman interview of about 2026-11-21 on AI self-improvement and the Harari conversation of 2026-11-18 (flagged 2026-11-23) could not be opened.",
+      "sources": [
+        "https://www.youtube.com/watch?v=FC5GTSN4m3Q",
+        "https://microsoft.ai/news/"
+      ]
+    },
+    {
+      "id": "panel-legg",
+      "part": "panel",
+      "speaker_id": "legg",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-191",
+        "reading-2026-11-30-192",
+        "reading-2026-11-30-193",
+        "reading-2026-11-30-194",
+        "reading-2026-11-30-195",
+        "reading-2026-11-30-196",
+        "reading-2026-11-30-197"
+      ],
+      "found": "Nothing in the window; the University of Auckland notice of 2026-11-11 (his talk on 2026-12-04) was noted last week.",
+      "sources": [
+        "https://www.auckland.ac.nz/en/news/2026/11/11/shane-legg-google-university-auckland-business-school.html"
+      ]
+    },
+    {
+      "id": "panel-cowen",
+      "part": "panel",
+      "speaker_id": "cowen",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-198",
+        "reading-2026-11-30-199",
+        "reading-2026-11-30-200",
+        "reading-2026-11-30-201",
+        "reading-2026-11-30-202",
+        "reading-2026-11-30-203",
+        "reading-2026-11-30-204",
+        "reading-2026-11-30-205"
+      ],
+      "found": "Marginal Revolution post of 2026-11-28 by Cowen, 'Disempowerment vs. net disempowerment', in the window. Also an a16z podcast of 2026-11-16 where he says his views changed since August because of AI math results.",
+      "sources": [
+        "https://marginalrevolution.com/marginalrevolution/2026/11/disempowerment-vs-net-disempowerment.html"
+      ],
+      "for_john": "Tyler Cowen's post of 2026-11-28 (https://marginalrevolution.com/marginalrevolution/2026/11/disempowerment-vs-net-disempowerment.html) says 'the disempowerment critiques of strong AI are long on emotion and short on social science'; most of the post quotes an AI's answer, so only his own lines could be coded. Also an a16z podcast of 2026-11-16 (unread): 'since August, I've changed my views a fair amount, most of all because of the math problems'. Take in either?"
+    },
+    {
+      "id": "panel-yudkowsky",
+      "part": "panel",
+      "speaker_id": "yudkowsky",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-206",
+        "reading-2026-11-30-207",
+        "reading-2026-11-30-208",
+        "reading-2026-11-30-209",
+        "reading-2026-11-30-210",
+        "reading-2026-11-30-211",
+        "reading-2026-11-30-212",
+        "reading-2026-11-30-213"
+      ],
+      "found": "Nothing in the window. LessWrong comments of 2026-11-01, 2026-11-09 and 2026-11-10 ('ASI is death'; 'we die before the end of 2027', per a fetch summary) are after his latest row but older than the window.",
+      "sources": [
+        "https://www.greaterwrong.com/users/eliezer_yudkowsky?show=comments"
+      ]
+    },
+    {
+      "id": "panel-shanahan",
+      "part": "panel",
+      "speaker_id": "shanahan",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-214",
+        "reading-2026-11-30-215",
+        "reading-2026-11-30-216",
+        "reading-2026-11-30-217",
+        "reading-2026-11-30-218",
+        "reading-2026-11-30-219",
+        "reading-2026-11-30-220"
+      ],
+      "found": "Nothing in the window; a translated report of his keynote at UCL on 2026-05-22 ('alien-like mind artifacts') is after his latest row and older than the window.",
+      "sources": [
+        "https://www.chaincatcher.com/en/article/2266993"
+      ]
+    },
+    {
+      "id": "panel-bengio",
+      "part": "panel",
+      "speaker_id": "bengio",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-221",
+        "reading-2026-11-30-222",
+        "reading-2026-11-30-223",
+        "reading-2026-11-30-224",
+        "reading-2026-11-30-225",
+        "reading-2026-11-30-226",
+        "reading-2026-11-30-227"
+      ],
+      "found": "Nothing new; his blog's newest posts (2026-10-05, 2026-10-08) are already in the log, and the latest found is the UN address of 2026-09-23. His searches ran in a second pass after the first hit the search limit."
+    },
+    {
+      "id": "panel-floridi",
+      "part": "panel",
+      "speaker_id": "floridi",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-228",
+        "reading-2026-11-30-229",
+        "reading-2026-11-30-230",
+        "reading-2026-11-30-231",
+        "reading-2026-11-30-232",
+        "reading-2026-11-30-233",
+        "reading-2026-11-30-234",
+        "reading-2026-11-30-235"
+      ],
+      "found": "Nothing in the window; the China Social Sciences Net interview of 2026-10-29 was noted last week and has no AGI content."
+    },
+    {
+      "id": "panel-amodei",
+      "part": "panel",
+      "speaker_id": "amodei",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-236",
+        "reading-2026-11-30-237",
+        "reading-2026-11-30-238",
+        "reading-2026-11-30-239",
+        "reading-2026-11-30-240",
+        "reading-2026-11-30-241",
+        "reading-2026-11-30-242",
+        "reading-2026-11-30-243"
+      ],
+      "found": "New essay on his own site, 'We Must Pace the Frontier, Part 2', shown as November 2026 with a page date stamp of 2026-11-30, not in the record or the log.",
+      "sources": [
+        "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2"
+      ],
+      "for_john": "Dario Amodei's essay 'We Must Pace the Frontier, Part 2' (https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2) is shown as 'November 2026', with the page's date stamp 2026-11-30. It says 'AI is surpassing human capabilities in domain after domain' and that letting AI build its successor alone 'would be dangerous and ill-advised'. Not taken in (intake steps not done here); and as an industry leader any dated forecast in it belongs to the claims ledger. Take it in and check it for claims?"
+    },
+    {
+      "id": "panel-aschenbrenner",
+      "part": "panel",
+      "speaker_id": "aschenbrenner",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-244",
+        "reading-2026-11-30-245",
+        "reading-2026-11-30-246",
+        "reading-2026-11-30-247",
+        "reading-2026-11-30-248",
+        "reading-2026-11-30-249",
+        "reading-2026-11-30-250",
+        "reading-2026-11-30-251"
+      ],
+      "found": "Nothing in his own words; his blog's newest post is still 2024-06-14 and 2026 coverage is about his fund."
+    },
+    {
+      "id": "panel-kokotajlo",
+      "part": "panel",
+      "speaker_id": "kokotajlo",
+      "verdict": "flagged",
+      "search_ids": [
+        "reading-2026-11-30-252",
+        "reading-2026-11-30-253",
+        "reading-2026-11-30-254",
+        "reading-2026-11-30-255",
+        "reading-2026-11-30-256",
+        "reading-2026-11-30-257",
+        "reading-2026-11-30-258",
+        "reading-2026-11-30-259"
+      ],
+      "found": "A YouTube interview, 'AI Whistleblower: No One Is Ready For What's Coming!', is listed 2026-11-24 on The Roman Forum with Roman Yampolskiy (the host's channel); not watched.",
+      "sources": [
+        "https://www.youtube.com/watch?v=FE7Bu3rjYzU"
+      ],
+      "for_john": "Daniel Kokotajlo: a YouTube interview 'AI Whistleblower: No One Is Ready For What's Coming!' (https://www.youtube.com/watch?v=FE7Bu3rjYzU), on the host Roman Yampolskiy's channel, is listed 2026-11-24. The date is from the search listing and his words were not heard. Can a session open it and take it in?"
+    },
+    {
+      "id": "panel-cotra",
+      "part": "panel",
+      "speaker_id": "cotra",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-260",
+        "reading-2026-11-30-261",
+        "reading-2026-11-30-262",
+        "reading-2026-11-30-263",
+        "reading-2026-11-30-264",
+        "reading-2026-11-30-265",
+        "reading-2026-11-30-266"
+      ],
+      "found": "Nothing after her post of 2026-11-06, already in the record."
+    },
+    {
+      "id": "panel-huang",
+      "part": "panel",
+      "speaker_id": "huang",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-267",
+        "reading-2026-11-30-268",
+        "reading-2026-11-30-269",
+        "reading-2026-11-30-270",
+        "reading-2026-11-30-271",
+        "reading-2026-11-30-272",
+        "reading-2026-11-30-273",
+        "reading-2026-11-30-274"
+      ],
+      "found": "Nothing in the window. An All-In episode of 2026-09-14 ('The Doomer Hoax, Superintelligence Is Here'), after his latest row, was read only through a third-party summary.",
+      "sources": [
+        "https://www.shortform.com/"
+      ]
+    },
+    {
+      "id": "panel-leike",
+      "part": "panel",
+      "speaker_id": "leike",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-275",
+        "reading-2026-11-30-276",
+        "reading-2026-11-30-277",
+        "reading-2026-11-30-278",
+        "reading-2026-11-30-279",
+        "reading-2026-11-30-280",
+        "reading-2026-11-30-281",
+        "reading-2026-11-30-282"
+      ],
+      "found": "Nothing after his Substack post of 2026-01-22."
+    },
+    {
+      "id": "panel-mollick",
+      "part": "panel",
+      "speaker_id": "mollick",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-283",
+        "reading-2026-11-30-284",
+        "reading-2026-11-30-285",
+        "reading-2026-11-30-286",
+        "reading-2026-11-30-287",
+        "reading-2026-11-30-288",
+        "reading-2026-11-30-289",
+        "reading-2026-11-30-290"
+      ],
+      "found": "Nothing in the window. His own post of 2026-11-09, 'Fable 5.2 and Jagged AGI' ('this is \"almost\" AGI'), is after his latest row (2025-04-20) but older than the window.",
+      "sources": [
+        "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi"
+      ]
+    },
+    {
+      "id": "panel-chollet",
+      "part": "panel",
+      "speaker_id": "chollet",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-291",
+        "reading-2026-11-30-292",
+        "reading-2026-11-30-293",
+        "reading-2026-11-30-294",
+        "reading-2026-11-30-295",
+        "reading-2026-11-30-296",
+        "reading-2026-11-30-297",
+        "reading-2026-11-30-298"
+      ],
+      "found": "Nothing in the window; March and April 2026 videos (YC interview, fireside with Sam Altman) are after his latest row and unread.",
+      "sources": [
+        "https://www.youtube.com/watch?v=k2ZLQC8P7dc"
+      ]
+    },
+    {
+      "id": "panel-sutskever",
+      "part": "panel",
+      "speaker_id": "sutskever",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-299",
+        "reading-2026-11-30-300",
+        "reading-2026-11-30-301",
+        "reading-2026-11-30-302",
+        "reading-2026-11-30-303",
+        "reading-2026-11-30-304",
+        "reading-2026-11-30-305",
+        "reading-2026-11-30-306"
+      ],
+      "found": "Nothing new; all hits retell the 2025-11-25 interview, and a 2026-07-27 press release quote is only about scaling research."
+    },
+    {
+      "id": "panel-liangwenfeng",
+      "part": "panel",
+      "speaker_id": "liangwenfeng",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-307",
+        "reading-2026-11-30-308",
+        "reading-2026-11-30-309",
+        "reading-2026-11-30-310",
+        "reading-2026-11-30-311",
+        "reading-2026-11-30-312",
+        "reading-2026-11-30-313"
+      ],
+      "found": "Nothing new beyond the 2026-05-20 investor meeting already in the record."
+    },
+    {
+      "id": "panel-mensch",
+      "part": "panel",
+      "speaker_id": "mensch",
+      "verdict": "noted",
+      "search_ids": [
+        "reading-2026-11-30-314",
+        "reading-2026-11-30-315",
+        "reading-2026-11-30-316",
+        "reading-2026-11-30-317",
+        "reading-2026-11-30-318",
+        "reading-2026-11-30-319",
+        "reading-2026-11-30-320",
+        "reading-2026-11-30-321"
+      ],
+      "found": "Nothing in the window; a CNBC full interview uploaded 2026-11-20 may be the 2026-09-29 interview seen before; Mistral's news posts carry no words of his.",
+      "sources": [
+        "https://www.youtube.com/watch?v=1Ju-1-1Pq_8"
+      ]
+    },
+    {
+      "id": "panel-narayanan",
+      "part": "panel",
+      "speaker_id": "narayanan",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-322",
+        "reading-2026-11-30-323",
+        "reading-2026-11-30-324",
+        "reading-2026-11-30-325",
+        "reading-2026-11-30-326",
+        "reading-2026-11-30-327",
+        "reading-2026-11-30-328"
+      ],
+      "found": "Nothing by him in the window (the 2026-11-23 post is by Kapoor alone); his 2026-11-10 co-authored post is already in the log. His searches ran in a second pass after the first hit the search limit."
+    },
+    {
+      "id": "panel-zuckerberg",
+      "part": "panel",
+      "speaker_id": "zuckerberg",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-329",
+        "reading-2026-11-30-330",
+        "reading-2026-11-30-331",
+        "reading-2026-11-30-332",
+        "reading-2026-11-30-333",
+        "reading-2026-11-30-334",
+        "reading-2026-11-30-335",
+        "reading-2026-11-30-336"
+      ],
+      "found": "No new dated AGI forecast; Meta's November 2026 posts carry no words of his. Searches ran in a second pass after the first hit the search limit."
+    },
+    {
+      "id": "panel-pichai",
+      "part": "panel",
+      "speaker_id": "pichai",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-337",
+        "reading-2026-11-30-338",
+        "reading-2026-11-30-339",
+        "reading-2026-11-30-340",
+        "reading-2026-11-30-341",
+        "reading-2026-11-30-342",
+        "reading-2026-11-30-343"
+      ],
+      "found": "No new dated AGI forecast; latest is the Q3 earnings call of 2026-10-28. Searches ran in a second pass after the first hit the search limit."
+    },
+    {
+      "id": "panel-nadella",
+      "part": "panel",
+      "speaker_id": "nadella",
+      "verdict": "quiet",
+      "search_ids": [
+        "reading-2026-11-30-344",
+        "reading-2026-11-30-345",
+        "reading-2026-11-30-346",
+        "reading-2026-11-30-347",
+        "reading-2026-11-30-348",
+        "reading-2026-11-30-349",
+        "reading-2026-11-30-350"
+      ],
+      "found": "No dated AGI forecast; his Ignite remark (about 2026-11-17) and DealBook interview (2026-11-19) are before the window. Searches ran in a second pass after the first hit the search limit."
+    }
+  ]
+}
