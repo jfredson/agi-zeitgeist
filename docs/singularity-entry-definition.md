@@ -1,7 +1,8 @@
 # A measurable definition of "entering the singularity"
 
 **Status: adopted 2026-10-08 (amendment A19 in `docs/amendments.md`), with four legs;
-one sentence in leg B amended 2026-10-12 (A23, section 8).**
+one sentence in leg B amended 2026-10-12 (A23, section 8); test 3 of section 5 reworded
+2026-12-10 (A39).**
 The frozen values are in `docs/singularity-entry-thresholds.json`; the page at
 agizeitgeist.com scores the gauges from that file. The draft this grew from
 is kept unchanged as `docs/singularity-entry-definition-draft-2026-10-07.md`. Changing any
@@ -227,15 +228,39 @@ never used for the status. `status.json` carries `headline`, `headline_label`, `
    available, the definition must return "not entered". Specifically, 1995 to 2000
    (internet) should fire leg B and nothing else; 2012 to 2017 (deep learning) should fire
    leg A weakly and nothing else. The leg A series starts in 2019 and leg C in 2026, so
-   the test cannot run yet. **Adopted without it, by my ruling of 2026-10-08, with this
-   gap stated on the page.** Older capability series must be built before it can run; if
-   it then fires on those periods, the thresholds are wrong and get amended.
+   the test could not run when the definition was adopted. **Adopted without it, by my
+   ruling of 2026-10-08, with this gap stated on the page.** Older capability series must be
+   built before it can run; if it then fires on those periods, the thresholds are wrong and
+   get amended.
+
+   **Run on 2026-10-09** (`docs/backward-test-method.md`), with stand-in series built for the
+   purpose: the training compute of record-setting AI systems in place of the task-length
+   measure for leg A, and the World Bank series for leg D; legs B and C have no series before
+   2019. **It passes: "not entered" in every quarter from 1995 to 2019,** and it would still
+   pass with legs B and C assumed met. The pass rests entirely on leg D, because world growth
+   peaked at 4.57 percent (2000) against the line of 30 percent. Neither expected pattern was
+   confirmed. The internet years could not test leg B, which has no series for them. In the
+   deep-learning years leg A's gauge read 1.00 from late 2014 to mid-2016, not "weakly": the
+   doubling time of training compute fell below the one-month line, and the condition was not
+   met only because the rule also asks for three windows in a row, each quicker than the one
+   before. My ruling of 2026-10-12 (section 8) reads that as noise in the stand-in series and
+   leaves the thresholds unchanged. (This item said "the test cannot run yet" until
+   2026-12-10, when the Drift Review found it out of date; the result above is the one the
+   backward-test document has recorded since 2026-10-09.)
 2. **Preregistration.** The capability measure, the reference year, the four thresholds and
    the persistence window were frozen on 2026-10-08, before any gauge was published.
    Changing any of them afterwards is an amendment entry.
 3. **Self-reference.** If leg B is true, forecasts of *when the mark will be crossed* are
-   themselves unreliable. The mark is therefore observed, never forecast. The project
-   publishes status, not an arrival date.
+   themselves unreliable. So the project never gives a date, or a chance by a date, for when
+   the whole test is met: the mark is observed, never forecast, and the project publishes
+   status, not an arrival date. What it may show is where each part's own trend line reaches
+   that part's threshold, labelled "on current trends", with the range and the method beside
+   it (amendment A25), and, where a part's trend line does not reach its threshold, that the
+   test is not met on current trends. Those are readings of past data, one part at a time,
+   not a forecast of the mark. (Reworded 2026-12-10, amendment A39; until then this test read
+   "The mark is therefore observed, never forecast. The project publishes status, not an
+   arrival date.", which the headline's crossing sentence of 2026-10-17 had already gone
+   beyond.)
 4. **What it does and does not claim.** Crossing the mark establishes that the singularity
    *as defined here* has been entered. It does not settle which school was right, and it
    does not establish that the world is now unknowable. It establishes that four stated

@@ -194,7 +194,7 @@ the same.
 
 ## Ruling (2026-10-12)
 
-I ruled on 12 October 2026, in his words "all as recommended"; the recommendation was the
+I ruled on 12 October 2026, in my words, "all as recommended"; the recommendation was the
 session's and I approved it, so the authorship is mixed. Nothing above this section was
 changed, and the frozen thresholds were not touched.
 
