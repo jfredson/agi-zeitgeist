@@ -1,7 +1,8 @@
 # A measurable definition of "entering the singularity"
 
 **Status: adopted 2026-10-08 (amendment A19 in `docs/amendments.md`), with four legs;
-one sentence in leg B amended 2026-10-12 (A23, section 8).**
+one sentence in leg B amended 2026-10-12 (A23, section 8); test 3 of section 5 reworded
+2026-12-10 (A39).**
 The frozen values are in `docs/singularity-entry-thresholds.json`; the page at
 agizeitgeist.com scores the gauges from that file. The draft this grew from
 is kept unchanged as `docs/singularity-entry-definition-draft-2026-10-07.md`. Changing any
@@ -234,8 +235,16 @@ never used for the status. `status.json` carries `headline`, `headline_label`, `
    the persistence window were frozen on 2026-10-08, before any gauge was published.
    Changing any of them afterwards is an amendment entry.
 3. **Self-reference.** If leg B is true, forecasts of *when the mark will be crossed* are
-   themselves unreliable. The mark is therefore observed, never forecast. The project
-   publishes status, not an arrival date.
+   themselves unreliable. So the project never gives a date, or a chance by a date, for when
+   the whole test is met: the mark is observed, never forecast, and the project publishes
+   status, not an arrival date. What it may show is where each part's own trend line reaches
+   that part's threshold, labelled "on current trends", with the range and the method beside
+   it (amendment A25), and, where a part's trend line does not reach its threshold, that the
+   test is not met on current trends. Those are readings of past data, one part at a time,
+   not a forecast of the mark. (Reworded 2026-12-10, amendment A39; until then this test read
+   "The mark is therefore observed, never forecast. The project publishes status, not an
+   arrival date.", which the headline's crossing sentence of 2026-10-17 had already gone
+   beyond.)
 4. **What it does and does not claim.** Crossing the mark establishes that the singularity
    *as defined here* has been entered. It does not settle which school was right, and it
    does not establish that the world is now unknowable. It establishes that four stated

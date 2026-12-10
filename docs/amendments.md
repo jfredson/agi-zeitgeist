@@ -1478,3 +1478,43 @@ without going through the rules that fix how scores move.
 
 Not changed: the seven kinds and their rules, the frozen values in
 `docs/singularity-entry-thresholds.json`, and everything scored.
+
+## 2026-12-10: the rule against forecasting says what it guards against
+
+Decided by: me, on the model's recommendation, in the first Drift Review sitting on this project
+(2026-12-10). The review found that section 5, test 3, of the definition said the mark is "never
+forecast", while the headline has carried a sentence since 2026-10-17 (A25) saying when each part
+crosses its line on current trends, and A25 named a computed chance and year as the next version.
+The definition never said which rule won. I was given two answers (keep the crossing sentence and
+reword test 3, or take the sentence down and keep test 3 as written) and chose the first.
+
+### A39. Test 3 reworded; the computed chance and year of A25 is dropped
+
+Applies to: `docs/singularity-entry-definition.md`, section 5, test 3, and the closing paragraph of
+A25 ("The next question, not built now").
+
+Was: "If leg B is true, forecasts of *when the mark will be crossed* are themselves unreliable. The
+mark is therefore observed, never forecast. The project publishes status, not an arrival date."
+A25 named a later version two: a computed chance that the test is met by a given year, and a middle
+year, on the pattern of The Belt Equation and The Quiet Galaxy.
+
+Now:
+
+1. **What test 3 forbids.** The project never gives a date, or a chance by a date, for when the
+   whole test is met. The mark is observed, never forecast, and the project publishes status, not an
+   arrival date.
+2. **What test 3 allows.** Where each part's own trend line reaches that part's threshold, labelled
+   "on current trends", with its range and the method of A25 beside it; and, where a part's trend
+   line does not reach its threshold, the statement that the test is not met on current trends.
+   These are readings of past data, one part at a time.
+3. **Version two of A25 is dropped.** A computed chance and year for the whole test is exactly what
+   test 3 forbids, so it is not built.
+
+Why: the reason for test 3 still holds. If part B is true, forecasts are what has stopped working,
+so a date for the whole test would undercut the test. A trend line for one part, labelled as such,
+does not claim to know when the whole test is met, and readers find it useful. The rule now says
+which of the two it guards against.
+
+Not changed: the headline, the crossing sentence and its method (A25), the frozen values in
+`docs/singularity-entry-thresholds.json`, and everything scored.
+
