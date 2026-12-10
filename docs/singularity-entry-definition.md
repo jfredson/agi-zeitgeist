@@ -228,9 +228,25 @@ never used for the status. `status.json` carries `headline`, `headline_label`, `
    available, the definition must return "not entered". Specifically, 1995 to 2000
    (internet) should fire leg B and nothing else; 2012 to 2017 (deep learning) should fire
    leg A weakly and nothing else. The leg A series starts in 2019 and leg C in 2026, so
-   the test cannot run yet. **Adopted without it, by my ruling of 2026-10-08, with this
-   gap stated on the page.** Older capability series must be built before it can run; if
-   it then fires on those periods, the thresholds are wrong and get amended.
+   the test could not run when the definition was adopted. **Adopted without it, by my
+   ruling of 2026-10-08, with this gap stated on the page.** Older capability series must be
+   built before it can run; if it then fires on those periods, the thresholds are wrong and
+   get amended.
+
+   **Run on 2026-10-09** (`docs/backward-test-method.md`), with stand-in series built for the
+   purpose: the training compute of record-setting AI systems in place of the task-length
+   measure for leg A, and the World Bank series for leg D; legs B and C have no series before
+   2019. **It passes: "not entered" in every quarter from 1995 to 2019,** and it would still
+   pass with legs B and C assumed met. The pass rests entirely on leg D, because world growth
+   peaked at 4.57 percent (2000) against the line of 30 percent. Neither expected pattern was
+   confirmed. The internet years could not test leg B, which has no series for them. In the
+   deep-learning years leg A's gauge read 1.00 from late 2014 to mid-2016, not "weakly": the
+   doubling time of training compute fell below the one-month line, and the condition was not
+   met only because the rule also asks for three windows in a row, each quicker than the one
+   before. My ruling of 2026-10-12 (section 8) reads that as noise in the stand-in series and
+   leaves the thresholds unchanged. (This item said "the test cannot run yet" until
+   2026-12-10, when the Drift Review found it out of date; the result above is the one the
+   backward-test document has recorded since 2026-10-09.)
 2. **Preregistration.** The capability measure, the reference year, the four thresholds and
    the persistence window were frozen on 2026-10-08, before any gauge was published.
    Changing any of them afterwards is an amendment entry.
