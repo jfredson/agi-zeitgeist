@@ -241,7 +241,7 @@ fail. Core passes go from 19 to 22. Details and the agent's three judgment calls
 - **2026-10-02, vanguard sub-series, video posts (decided by: me):** video posts are coded from their title only; the video is not watched or coded, and a video post is eligible only if its title makes a claim about AI capability, timeline or consequence. Written into section 6 of `docs/amendments/2026-10-02-vanguard-stream.md`.
 - **2026-10-03, vanguard sub-series, title-only rows (decided by: me):** retrievability is always reported as two figures (fully recoverable; including video posts coded by title only) with per-quarter counts; a `title_only` field marks rows coded from the title alone so their hedge and claim fields can be excluded; section 8 notes that title-only coding likely overstates unhedged claims.
 - **2026-10-03, vanguard sub-series, pilot rulings (decided by: me):** capability and consequence claims become the primary measures, the four headline claims are kept and reported as near-absent; new field `extrapolates_to_horizon`; figures labelled "interim, model-coded" until two people have coded the worksheet; codebook rulings: new target `industry_governance` for AI company and policy drama, demo-only video titles are eligible capability claims, posts not mentioning AI are ineligible, memes follow the legible-text rule. Instrument: `docs/vanguard/codebook.md`.
-- **2026-10-03, reliability design (decided by: me):** the requirement that two people code a blind subset (amendment section 9, and the double-coding in methodology-v2 section 10) is withdrawn because this is a single-researcher project. Replaced by a blind second pass from a different model family (both models named and pinned), a 40-post blind subsample coded by me with his agreement against each model reported, and a plain-language note that coding is model-assisted with one human check, disclosed as a limitation, not a second coder. **This departs from both outside reviews**, which asked for independent human double-coding.
+- **2026-10-03, reliability design (decided by: me):** the requirement that two people code a blind subset (amendment section 9, and the double-coding in methodology-v2 section 10) is withdrawn because this is a single-researcher project. Replaced by a blind second pass from a different model family (both models named and pinned), a 40-post blind subsample coded by me, with my agreement with each model reported, and a plain-language note that coding is model-assisted with one human check, disclosed as a limitation, not a second coder. **This departs from both outside reviews**, which asked for independent human double-coding.
 - **2026-10-03, reliability design, second revision (decided by: me):** the human coding step is removed. My 40-post blind check (part (b) of the earlier ruling the same day) is withdrawn, with its worksheet and agreement script. Coding is fully model-based: Claude, Gemini and GPT-6 Astra code the same 140-post set blind; the final code is the majority vote per field, unresolved where no two agree; pairwise kappa is reported for all three pairs. A field unresolved on more than 15% of posts, or with every pairwise kappa below 0.6, is excluded from figures and listed as unreliable. Recurring disagreements get a proposed codebook rule with kappa before and after, for me to rule on. **This departs from both outside reviews**, which asked for independent human double-coding, and goes further than the earlier revision, which kept one human check.
 - **2026-10-03, vanguard codebook rules (decided by: me):** R2 (target decided by the subject of the main claim: a model or system, a company or government, or people and society) and R3 (hedging coded only from hedge words in the words stating the claim) adopted into `docs/vanguard/codebook.md`. R1 not adopted as written; split into R1a (a post passed on without comment has no stated stance) and R1b (such a post attributes the claim to the linked source), each trialled separately on the 112 posts all three models coded in the first trial. "Whether the poster wants AI sped up or slowed down" is dropped from reported measures and listed as unreliable. A monthly cost quote for Gemini's paid tier is required before the full-sample run. The codebook as it stood before R2 and R3 is kept as `docs/vanguard/codebook-frozen-2026-10-03-before-rules.md`, so the first trial's remaining Gemini posts are coded on the same codebook as the rest of that run.
 - **2026-10-03, Gemini spending (decided by: me):** the cost quote in `docs/vanguard/model-cost-quote-2026-10-03.md` is approved: up to $15 for the first month (the full-sample run, about $9.80, plus the first monthly runs), then up to $5 a month for three venues. The full-sample run waits for the ruling on rules R1a and R1b, so the 390 posts are coded once under the final codebook.
@@ -557,9 +557,9 @@ What happens next:
 Decided by: me, on the model's recommendation. The agent's proposal of 2026-10-17 (`docs/headline-proposal-2026-10-17.md`)
 recommended a count of parts past halfway; I ruled it that afternoon and, after seeing "1 of
 4" on the parent site's shelf ("'1 in 4' is just not a very interesting headline"), revised it
-the same evening in his words: "Rule the AGI Zeitgeist headline as the average share of the way
+the same evening, in my words: "Rule the AGI Zeitgeist headline as the average share of the way
 across the parts as the number, with the slowest part named, and an on-current-trends crossing
-sentence as the words, the trend method as a numbered amendment." The agent built it on his
+sentence as the words, the trend method as a numbered amendment." The agent built it on my
 ruling.
 
 ### A25. The headline average and the on-current-trends sentence
@@ -713,7 +713,7 @@ panel amendment is needed to give him claims.
 Decided by: me, on the model's recommendation. The open calls were listed in the body of pull request 4 (the full
 collection for the 32 frozen panel members), under "Departures from the written method"
 and "Places the method is silent". The recommendations were the session's; I ruled on
-2026-10-12, in his words, "all as recommended". The rulings are recorded on the pull
+2026-10-12, in my words, "all as recommended". The rulings are recorded on the pull
 request as a comment of 2026-10-12 and applied by the commits that follow it.
 
 ### A28. Self-improvement levels, hedge words, the silent points, and the panel record
@@ -853,10 +853,10 @@ Elon Musk. I read the news post announcing it the same day and asked, in his wor
 it just Altman and Musk. This should be a collection of all of the figureheads including Amodei
 and Huang and any others that you feel are relevant to include in that category". The managing
 session proposed an inclusion rule and fourteen names, and I accepted them. Of the three
-company heads who are not on the frozen panel he ruled: "Those three should be included,
+company heads who are not on the frozen panel I ruled: "Those three should be included,
 whatever that means". This amendment records how they are included without touching the panel.
 Later the same day, reading the pull request that carried it, I ruled two of the questions it
-left open, in his words: "Yes Musk's claims from 2019-2021 should count", and "Sure, add Kai-Fu
+left open, in my words: "Yes Musk's claims from 2019-2021 should count", and "Sure, add Kai-Fu
 Lee." Both rulings are written into the items below. An independent check of the pull request
 (`docs/reviews/claims-ledger-check-2026-10-19.md`) then found the claim files read the same
 phrases in different ways; I ruled four readings the same day, each as the check
@@ -947,7 +947,7 @@ Now:
 Why: I asked for all the figureheads, not two. The rule makes the list checkable: anyone can
 see why a name is on it, and the role-at-the-time condition keeps a person's words from before
 or after they ran such a company from being scored as if they had. The ledger-only list is how
-My "those three should be included" is met without touching the frozen panel: the panel was
+my "those three should be included" is met without touching the frozen panel: the panel was
 frozen (A18) so that it could not drift toward the story, and widening it to fit the ledger would
 do exactly that. A separate tier keeps the two records apart in the data itself, not only in the
 prose.
@@ -972,7 +972,7 @@ other rule of the ledger (A27 and my rulings of 2026-10-19 in the method).
 ### A31. The claims ledger becomes a record of what the industry's leaders predict, beside the academics, not a scorecard
 
 **Decided 2026-10-19 (decided by: me, on the model's recommendation).** The managing session proposed it on three rulings
-I gave that day (quoted below); I then agreed the remaining choices, in his words "Agreed on
+I gave that day (quoted below); I then agreed the remaining choices, in my words, "Agreed on
 all", to the master session's recommendations, which took the managing session's recommendation
 on what leads the page and its alternative on undated words. The proposal, with its draft
 pictures, is `docs/claims-ledger-reframe-proposal-2026-10-19.md`.
@@ -992,7 +992,7 @@ printed once a person's claims had been searched year by year and five were due 
 The page led with a table of counts per person, and the home page and the status file gave the
 totals. The home page described the panel's builders as having "a product to sell".
 
-My rulings, 2026-10-19, in his words:
+My rulings, 2026-10-19, in my words:
 
 - "The goal is not to score people on their success at predicting the future, the goal is to
   track the zeitgeist of what these people are saying to get a feel for what the vanguard of

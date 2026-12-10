@@ -54,7 +54,7 @@ streams.
 | `docs/methodology.md` | pointer to version 2, plus details carried over from version 1 |
 | `docs/codebook.md` | how each statement is coded under version 2, with decision rules and examples |
 | `docs/reviews/` | the two outside reviews behind version 2 |
-| `docs/panel-verification-2026-10.md` | evidence for each panel candidate, for me's freeze decision |
+| `docs/panel-verification-2026-10.md` | evidence for each panel candidate, for my freeze decision |
 | `docs/amendments.md` | dated changes to the panel or the codes |
 | `docs/2026-09-30-kickoff.md` | the original plan |
 | `docs/singularity-entry-definition.md` | adopted 2026-10-08: the four-leg measurable definition of entering the singularity (pace, forecasts, AI doing the improving, the economy), with gauges and a mark |

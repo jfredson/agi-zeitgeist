@@ -8,7 +8,7 @@ Status: frozen for the seed phase. Changes require an amendment entry.
 
 *(Added under amendment A31, decided 2026-10-19.)*
 
-My ruling of 2026-10-19, in his words: "The goal is to make a tracker of the Zeitgeist
+My ruling of 2026-10-19, in my words: "The goal is to make a tracker of the Zeitgeist
 around AGI and the Singularity. We need to track both the traditional academics who have been
 talking about this for decades as well as the new industry leaders who are actually making it
 happen but tend to run way out in front of their skis with their predictions. Both of these are
