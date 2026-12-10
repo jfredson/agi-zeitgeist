@@ -849,7 +849,7 @@ proposal. Nothing scored changes: statements never score a gauge.
 ## 2026-10-19: the claims ledger widened to the industry's figureheads, with a ledger-only list
 
 Decided by: me, on the model's recommendation. The claims ledger opened on 2026-10-19 with thirty claims by Sam Altman and
-Elon Musk. I read the news post announcing it the same day and asked, in his words, "why is
+Elon Musk. I read the news post announcing it the same day and asked, in my words, "why is
 it just Altman and Musk. This should be a collection of all of the figureheads including Amodei
 and Huang and any others that you feel are relevant to include in that category". The managing
 session proposed an inclusion rule and fourteen names, and I accepted them. Of the three
