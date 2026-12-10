@@ -1518,3 +1518,29 @@ which of the two it guards against.
 Not changed: the headline, the crossing sentence and its method (A25), the frozen values in
 `docs/singularity-entry-thresholds.json`, and everything scored.
 
+## 2026-12-10: the method says how coding is actually checked
+
+Decided by: me ("rewrite section 10 now"), in the first Drift Review sitting on this project. The
+review found that methodology version 2, section 10, described the three-model check as how the
+record's coding is checked, while for the panel's statements that check was deferred on 2026-10-12
+(A28, item 5) and never run.
+
+### A40. Section 10 describes the checks that are done
+
+Status: a description of practice. No rule, code, row or figure changes.
+
+Was: section 10 said coding is fully model-based, with three models from different companies coding
+the same sample blind and the majority deciding. That is true of the forum posts only.
+
+Now: section 10 says, for each kind of material, what is done. The forum posts: three models,
+majority vote, as before. The panel's statements: coded by one model under the written rules;
+rows taken in since the tip and weekly-reading rules (A29, A32, A35) are coded a second time, blind,
+by a separate session of the same model; the October collection was coded once; the three-model
+check of A28 was deferred and has not been run; the seed phase's 30-statement human check was set up
+and never coded.
+
+Why: the method document claimed a check the record does not have. The site's own method note
+already says plainly that Claude did the searching and sorting under my rules; the document now
+says the same. Whether to run the deferred check, at a cost to be estimated first, is a separate
+question and is not decided here.
+
