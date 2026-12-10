@@ -113,7 +113,10 @@ is drawn so that it can be checked.
   checking and stays out.
 - **Groups.** "People who build it" are the speakers with the `frontier_lab` tag in
   `data/speakers.csv` (A14: the tag applies if true at the time of any statement in the record,
-  with dates in the justification); everyone else on the panel is "people who study it".
+  with dates in the justification), and, since 2026-10-19, all fifteen of the industry's leaders
+  in the claims ledger (A31, item 8; `LEADERS` in `scripts/chart_style.py`), which puts Jensen
+  Huang on the builders' side although the frozen panel left his tag off. Everyone else on the
+  panel is "people who study it". The frozen tags themselves are unchanged.
   Version one uses the tag as a property of the person, not of the statement's date; a later
   version may split a person's rows by the dates in the justification, and the chart says which
   it does.
