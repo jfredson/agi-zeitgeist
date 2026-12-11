@@ -197,10 +197,13 @@ latest row and not more than a year old. Anything older is `noted`.
   the codebook and the source and record any disagreement in the notes, as tip intake does).
   These rows are found by the rule's own searches, so they are not tips: notes say
   `found by the weekly reading of YYYY-MM-DD` and the search ids. Append to
-  `data/statements.csv` and run the validator, as in step 4.
+  `data/statements.csv` and run the validator, as in step 4. Taking statements in is the normal
+  outcome, not an exception (amendment A41): a new statement you can read and code is a `new-row`.
+  In a busy year (more than ten statements for the person that year, methodology section 3),
+  apply the every-third count as earlier rulings did, logging the count as its own search-log
+  row, and take in the rows it keeps.
 - `flagged`: a new statement you cannot take in as the rules require: the words cannot be got
-  (no transcript, a paywall, a page that refuses), the year is a busy year for the person
-  (methodology section 3) and the sampling is not clear, or two readings are possible. Also every
+  (no transcript, a paywall, a page that refuses), or two readings are possible. Also every
   new dated forecast by one of the fifteen industry leaders, `for_john` naming the source, so a
   session can add it to the claims ledger under `docs/claims-ledger-method.md`. The reading never
   writes a claim file.

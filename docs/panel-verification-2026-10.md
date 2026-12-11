@@ -385,7 +385,7 @@ Checked 2026-10-06 by claude-agent at no cost (web search, page fetching, the Wa
 Machine, and YouTube's caption files; no paid services). Full quotes, links and queries:
 [`panel-evidence-2026-10/gaps-2026-10-06.md`](panel-evidence-2026-10/gaps-2026-10-06.md).
 
-### my rulings applied (2026-10-06, amendment A17)
+### My rulings applied (2026-10-06, amendment A17)
 
 1. **Legg, Cowen and Yudkowsky stay in the core**, marked thin. This confirms the three
    agent readings listed under "Re-marking under A16": Legg counted although named only in
@@ -406,7 +406,7 @@ Machine, and YouTube's caption files; no paid services). Full quotes, links and 
    thin. The core stays at 25.
 5. **"Search first, then freeze":** before freezing, search for one to three more cohort
    members at no cost, with the rules exactly as written. Done the same day (below); the
-   freeze is drafted as a proposed amendment (A18 in `docs/amendments.md`) for me's yes.
+   freeze is drafted as a proposed amendment (A18 in `docs/amendments.md`) for my yes.
    Nothing has been frozen and `data/speakers.csv` is unchanged.
 
 ### The three verdicts

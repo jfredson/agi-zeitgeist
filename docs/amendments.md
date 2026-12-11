@@ -1544,3 +1544,48 @@ already says plainly that Claude did the searching and sorting under my rules; t
 says the same. Whether to run the deferred check, at a cost to be estimated first, is a separate
 question and is not decided here.
 
+
+## 2026-12-11: the weekly reading takes statements in, and the panel is reviewed twice a year
+
+Decided by: me, in the second Drift Review sitting on this project, choosing between options the
+review put to me ("Let it add them"; "I think we should review this twice a year").
+
+### A41. The weekly reading takes in the statements it finds
+
+Applies to: `docs/weekly-reading.md` ("What the scanner may and may not do") and
+`docs/weekly-reading-prompt.md` (part 4, verdicts).
+
+Was: part 4 (A32) told the reading to take in a new statement by the tip intake steps, but the
+list of what the reading may not do still forbade adding "a statement by a panel member". From
+the first reading with part 4 (2026-10-26) to the reading of 2026-12-07, no reading took in a
+single statement. Every new statement was flagged instead, and the statements file on `main` has
+no row retrieved after 2026-11-09. The flags of 2026-11-23 were ruled on 2026-11-26 and taken in
+by pull request 72, which waits to be merged. The flags of 2026-11-16, 2026-11-30 and 2026-12-07,
+34 items, have had no ruling.
+
+Now: the may-not list allows a statement by a panel member through part 4, and part 4 says that
+taking a readable statement in is the normal outcome, coded under the codebook and coded a second
+time blind, as tip intake does. A busy year is no longer a reason to flag: the reading applies the
+every-third count and takes in the rows it keeps. A statement is flagged only when its words
+cannot be got or two readings are possible. A new dated forecast by an industry leader is still
+flagged for the claims ledger, and the reading still never writes a claim file. The 34 unruled
+items are taken in by a separate session under these rules, on top of pull request 72.
+
+Why: A32's promise that every person's new words are found whether or not I read them was kept in
+the searching and broken in the recording. A record that stops growing while the site says every
+person has been searched gives a reader the wrong idea of how current it is.
+
+### A42. The panel is reviewed twice a year
+
+Applies to: `docs/panel-candidates.md`, and A18 (the frozen panel).
+
+Was: tip intake and A37 sent people heard on the tracker's questions, but on no tier, to
+`docs/panel-candidates.md` "for the next panel review". No panel review was ever defined.
+
+Now: the panel is reviewed twice a year, in January and July, starting January 2027. A review
+reads the candidates list and decides, by amendment, whether anyone joins or leaves. Between
+reviews the panel stays fixed. The months are the review's suggestion; the twice-yearly rhythm is
+mine.
+
+Not changed: nobody joins the panel by this amendment, and A18's rule that a panel change needs an
+amendment stands.
