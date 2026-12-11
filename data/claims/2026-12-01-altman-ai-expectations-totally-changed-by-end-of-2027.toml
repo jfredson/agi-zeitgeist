@@ -1,0 +1,21 @@
+[claim]
+id = "2026-12-01-altman-ai-expectations-totally-changed-by-end-of-2027"
+speaker_id = "altman"
+when = "2026-12-01"
+when_note = "His part of the CEO keynote at AWS re:Invent, Las Vegas, given and uploaded by AWS on 2026-12-01."
+occasion = "Conversation with Matt Garman, chief executive of AWS, at the end of the CEO keynote of AWS re:Invent 2026 (AWS Events' video 'AWS re:Invent 2026 - Customer Keynote OpenAI')"
+source_kind = "transcript"
+source_url = "https://www.youtube.com/watch?v=EvcQdDjC7-Y"
+source_locator = "about 06:46 to 07:03 (Whisper times), answering Garman's question 'what do you see going forward in 2027?'"
+checked_how = "One automatic transcript only, checked 2026-12-11: a local Whisper large-v3-turbo transcription of the audio (mlx-whisper). YouTube's captions were not fetched (that route was refused on 2026-12-11), so there is no second transcript and the statement row carries asr_unverified. A third-party transcript of the keynote (singjupost.com, read 2026-12-11, altman-144) has the same words. Nobody listened."
+quote = "you think about what we'd be talking about at the end of 2027, what we expect AI to do will just have totally changed"
+statement_id = "altman-2026-84"
+prediction = "AI progress, which accelerated in 2026, will accelerate again in 2027, and by the end of 2027 what people expect AI to do will have totally changed."
+kind = "capability"
+bar = "None an outsider could run: 'what we expect AI to do' names no measure of expectations and no capability, and 'totally changed' gives no amount; 'accelerating again next year' names no measure of speed either."
+due = 2027
+due_basis = "'at the end of 2027', said 2026-12-01: judged at 2027-12-31."
+status = "unfalsifiable"
+verdict_why = "The words set no test: a change in what people expect AI to do, and a faster pace, are not measured by anything he names, so any measure chosen now would be a test he did not set. Decided at entry."
+search_ids = ["altman-143", "altman-144", "altman-146", "altman-148", "altman-150"]
+notes = "Role at the time: chief executive of OpenAI (co-chair from its founding in 2015 to March 2019, chief executive since), a company that builds frontier AI models. Draft of 2026-12-11, for the main session to check before it enters data/claims. The sentence opens 'And if you think about not just the trajectory of the four years, but how much it accelerated this year, and thinking about accelerating again next year, and'; just before it he says that at the start of 2026 few people thought AI 'would be knocking down the hardest problems in math, discovering new knowledge, revolutionizing scientific discovery'. Not a timing claim: it names no stage such as AGI, so it carries no arrives fields."
