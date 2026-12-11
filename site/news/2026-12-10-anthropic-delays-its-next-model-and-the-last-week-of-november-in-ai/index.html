@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<meta id="theme-color-meta" name="theme-color" content="#f2f1ec">
+<title>Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker</title>
+<meta name="description" content="On November 30th, 2026, the heads of Anthropic and OpenAI both called for limits on how fast AI may be used to improve itself, and Anthropic put back the training of its next model by at least six weeks. In the same week an AI system at Google posted proofs about factoring large numbers that it says it produced with no human help beyond the first instruction, the machine checks of the AI-assisted Riemann proof finished, and Shane Legg of Google DeepMind raised his forecast for AGI before 2028. My test of whether we are entering the singularity does not move, and this post says why.">
+<meta name="author" content="John Andrew Fredrickson">
+<link rel="author" href="https://johnandrewfredrickson.com/">
+<link rel="canonical" href="https://agizeitgeist.com/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGI Zeitgeist Tracker">
+<meta property="og:url" content="https://agizeitgeist.com/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai/">
+<meta property="og:title" content="Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker">
+<meta property="og:description" content="On November 30th, 2026, the heads of Anthropic and OpenAI both called for limits on how fast AI may be used to improve itself, and Anthropic put back the training of its next model by at least six weeks. In the same week an AI system at Google posted proofs about factoring large numbers that it says it produced with no human help beyond the first instruction, the machine checks of the AI-assisted Riemann proof finished, and Shane Legg of Google DeepMind raised his forecast for AGI before 2028. My test of whether we are entering the singularity does not move, and this post says why.">
+<meta property="og:image" content="https://agizeitgeist.com/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://agizeitgeist.com/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai-card.png">
+<link rel="alternate" type="application/rss+xml" title="AGI Zeitgeist Tracker · News" href="/news/feed.xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/skin.css">
+<style>
+.brand { white-space: nowrap; }
+.about-toc { padding-left: 1.1em; line-height: 1.7; }
+.story { list-style: none; padding: 0; margin: 14px 0 0; max-width: 70ch; }
+.story li { padding: 10px 0; border-top: 1px solid var(--line); }
+.story-date { display: block; font-family: var(--sans); font-size: 14px; color: var(--text-soft); }
+.about-part { scroll-margin-top: 80px; }
+.with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+.rail { position: sticky; top: 86px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; background: var(--panel); font-family: var(--sans); }
+.rail h4 { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.rail h4 + h4, .rail .rail-sec { margin-top: 18px; }
+.rail .rstatus { font-size: 13px; color: var(--text-soft); margin: 0 0 10px; line-height: 1.45; }
+.rail .rstatus b { color: var(--text); }
+.rail .mini { display: grid; grid-template-columns: 1.1em 1fr; gap: 6px 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.rail .mini .bar { margin: 0; height: 12px; }
+.rail .mini .bar span { display: none; }
+.rail .mini .bar.none { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.rail .mini .k { color: var(--text-soft); font-weight: 600; }
+.rail .mini .v { grid-column: 2; margin: -4px 0 4px; font-size: 11px; }
+.rail .toc { display: flex; flex-direction: column; }
+.rail .toc a { padding: 5px 0; line-height: 1.35; color: var(--text-soft); text-decoration: none; font-size: 13.5px; }
+.rail .toc a:hover { color: var(--accent); }
+.rail .toc a.d3 { font-size: 12.5px; color: var(--muted); padding-left: 12px; }
+.rail .use { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+.rail .use a { text-decoration: none; }
+@media (max-width: 900px) { .with-rail { grid-template-columns: 1fr; } .rail { position: static; } }
+.hero { padding: 56px 0 8px; max-width: 760px; }
+/* the landing hero: the answer on the left, the four conditions beneath it, the experts' dates on the right.
+   Type roles follow The Belt Equation's hero: sans for the answer and claims, mono with tabular figures for
+   numbers, serif only for the explanatory line. */
+.land { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; padding: 48px 0 24px; }
+.land .eyebrow { margin-bottom: 18px; }
+.land .eyebrow-verdict { margin: 30px 0 10px; }
+.land .answer { font-family: var(--sans); font-size: clamp(72px, 10.5vw, 128px); line-height: 0.92; font-weight: 600; letter-spacing: -0.04em; color: var(--text); margin: 0 0 22px; }
+.land h1 { font-family: var(--sans); font-size: clamp(22px, 2.5vw, 31px); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 12px; max-width: 640px; }
+.land .lede { font-style: normal; font-size: 17px; line-height: 1.5; color: var(--muted); margin: 0 0 24px; max-width: 600px; }
+.land .kicker { margin: 0 0 12px; }
+.land .shares { font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--text); margin: 0 0 22px; }
+.land h1 .verdict { font-weight: 700; }
+.conds { display: grid; gap: 14px; margin: 0 0 22px; max-width: 640px; }
+.cond { display: grid; grid-template-columns: 28px 1fr; gap: 2px 14px; align-items: center; font-family: var(--sans); }
+.cond .k { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--muted); grid-row: span 3; align-self: start; padding-top: 2px; }
+.cond .n { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.cond .bar { margin: 5px 0 0; height: 7px; border-radius: 3px; }
+.cond .bar span { display: none; }
+.cond .bar.none { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.cond .d { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.fresh { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.5; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; font-family: var(--sans); }
+/* ---- latest news on the right of the first screen (2026-11-14; sentient-horizons/design/proposals/home-latest-news-2026-11-14.md) ---- */
+.land-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side-news { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+.side-news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--sans); }
+.side-news-head h2 { margin: 0; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.side-news-head a { font-size: 13px; }
+.side-news-list { list-style: none; margin: 0; padding: 0; }
+.side-news-list li { border-top: 1px solid var(--line); padding: 11px 0; }
+.side-news-list li:last-child { padding-bottom: 2px; }
+.side-news-meta { margin: 0 0 3px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.side-news-meta .kind { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.side-news-title { display: block; font-family: var(--serif); font-size: 16px; line-height: 1.32; font-weight: 600; color: var(--text); text-decoration: none; }
+.side-news-title:hover { color: var(--accent); }
+.side-news-foot { margin: 0; border-top: 1px solid var(--line); padding-top: 12px; font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+/* ---- "Recent news" beside a news post (John, 2026-11-14), the same list as The Belt Equation's. It wears the
+   home page's .side-news panel above. Beside the post on a wide screen, staying in view while scrolling; under
+   900 pixels it drops below the post, above the footer. ---- */
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; }
+.post-layout .post { min-width: 0; }
+.recent-news { position: sticky; top: 86px; padding: 16px 18px; gap: 8px; }
+.recent-news .side-news-title { font-size: 15px; }
+@media (max-width: 900px) {
+  .post-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .recent-news { position: static; max-width: 760px; }
+}
+.card .ch-big { font-family: var(--sans); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--text); margin: 0 0 6px; }
+.card .ch { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.card .big { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 54px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--text); margin: 0 0 8px; }
+.card .what { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+.card .what b { color: var(--text); font-weight: 600; }
+.card .ladder { border-top: 1px solid var(--line); margin: 4px 0 14px; }
+.card .ladder > div { display: grid; grid-template-columns: 60px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.card .ladder > div > b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
+.card .ladder span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.card .ladder span b { color: var(--text-soft); font-weight: 600; }
+.card .foot { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+.card .foot a { text-decoration: none; }
+@media (max-width: 960px) { .land { grid-template-columns: 1fr; gap: 28px; } }
+.hero h1 { margin-bottom: 10px; }
+.hero .lede { font-style: normal; color: var(--text-soft); font-size: 18px; line-height: 1.5; margin: 0 0 14px; }
+.intro { max-width: 760px; }
+.prose { max-width: 760px; }
+.prose p { max-width: 70ch; }
+.section { padding: 10px 0 0; }
+.section > h2 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.section h3 { font-size: 20px; margin: 30px 0 8px; }
+.status { background: var(--callout-bg); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 15px 17px; margin: 20px 0 6px; max-width: 760px; color: var(--text-soft); }
+.status strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 4px; }
+.status b { color: var(--text); }
+figure.fig { margin: 18px 0; background: var(--figure-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+figure.fig img { width: 100%; height: auto; display: block; border-radius: 4px; }
+figure.fig figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); padding: 10px 6px 2px; }
+table.data { font-size: 13px; }
+table.data th, table.data td { white-space: nowrap; }
+table.data td:nth-child(2) { white-space: normal; min-width: 14ch; }
+details { margin: 8px 0 18px; font-family: var(--sans); font-size: 14px; }
+summary { cursor: pointer; color: var(--accent); }
+details p { color: var(--text-soft); }
+.legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.leg { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.leg b { display: block; color: var(--text); margin-bottom: 4px; }
+.leg .g { font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted); }
+.leg .num { font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--text); margin: 6px 0 4px; }
+.bar { position: relative; height: 20px; background: var(--line); border-radius: 4px; margin: 10px 0 2px; overflow: hidden; font-family: var(--sans); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent-3); }
+.bar span { position: absolute; left: 8px; top: 0; line-height: 20px; font-size: 12px; font-weight: 600; color: var(--text); }
+.bar.none span { color: var(--muted); font-weight: 400; }
+.cite { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+.document > h1 { display: none; }
+.document h2 { margin-top: 2em; }
+.document img { max-width: 100%; height: auto; background: var(--figure-bg); border-radius: 4px; }
+.document pre { font-family: var(--mono); font-size: 13px; background: var(--chip-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
+.document pre code { border: 0; background: none; padding: 0; }
+.footer-meta a { color: inherit; }
+/* ---- the Gazette's register (ruled 2026-10-17; the tokens and the backdrop are in site/skin.css) ----
+   The mark: each gauge's line is a red tick at the bar's right edge, grey where the part cannot be scored. */
+.cond .bar { overflow: visible; }
+.cond .bar::after { content: ""; position: absolute; right: 0; top: -4px; bottom: -4px; width: 2px; background: var(--accent); border-radius: 1px; }
+.cond .bar.none::after { background: var(--muted); }
+/* The serif leads the headline, the monospace the datelines. */
+.land .answer, .land h1 { font-family: var(--serif); }
+.land .answer { font-weight: 700; letter-spacing: -0.02em; }
+.land h1 { font-weight: 400; }
+.card .ch-big { font-family: var(--serif); }
+.eyebrow, .kicker, .fresh, .card .ch { font-family: var(--mono); text-transform: none; letter-spacing: 0.02em; }
+/* The When? box: a boxed item between double rules, no panel fill. */
+.card { border-radius: 0; border-top: 3px double var(--line-strong); border-bottom: 3px double var(--line-strong); border-left: 0; border-right: 0; background: transparent; padding: 18px 4px 14px; }
+figure.fig { border-radius: 0; }
+.footer-follow { margin: 4px 0 0; font-size: 12.5px; } .footer-follow a { color: var(--muted); }
+.news-follow { font-family: var(--sans); font-size: 13.5px; color: var(--muted); max-width: 760px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* ---- news (tracker pattern, rules 4.10 to 4.13; John 2026-10-18) ---- */
+.news-list { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+.news-item { border-top: 1px solid var(--line); padding: 18px 0; }
+.news-item time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.news-item .kind { font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-left: 10px; }
+.news-item h3 { margin: 4px 0 6px; font-size: 21px; line-height: 1.25; }
+.news-item h3 a { text-decoration: none; color: var(--text); }
+.news-item p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+.news-foot { font-family: var(--sans); font-size: 13.5px; color: var(--muted); max-width: 760px; border-top: 3px double var(--line-strong); padding-top: 12px; margin-top: 8px; }
+.opener { max-width: 760px; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 22px 14px; margin: 0 0 26px; background: var(--panel); }
+.opener .k { font-family: var(--sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+.opener h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+.opener h3 a { text-decoration: none; color: var(--text); }
+.opener p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+.opener .meta { margin-top: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.post { max-width: 760px; }
+.post h2 { font-size: 20px; margin: 30px 0 8px; }
+.post p { font-size: 17px; line-height: 1.6; }
+.post table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; border-top: 3px double var(--line-strong); border-bottom: 3px double var(--line-strong); margin: 18px 0 22px; }
+.post td, .post th { text-align: left; padding: 8px 10px 8px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.post th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.post .stand-in { border: 1px dashed var(--line-strong); padding: 8px 12px; font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.post-record { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+.post-record .rec { font-family: var(--sans); font-size: 14px; color: var(--text-soft); margin: 0 0 8px; }
+.post-record .sources { font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: 0; }
+.section.news { padding-top: 0; }
+.in-the-news { border-left: 3px solid var(--accent); padding: 10px 14px; margin: 18px 0; background: var(--callout-bg); font-family: var(--sans); font-size: 14px; max-width: 760px; }
+.in-the-news .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container nav">
+<a class="brand" href="/">AGI Zeitgeist</a>
+<button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<nav class="navlinks" id="site-nav"><a href="/#belief" class="nav-primary">Zeitgeist</a><a href="/#singularity" class="nav-primary">Singularity</a><a href="/claims/" class="nav-primary">Claims</a><a href="/news/" class="nav-primary active">News</a><a href="/about/" class="nav-primary">About</a><span class="nav-divider" aria-hidden="true"></span><a href="https://sentient-horizons.com/projects/" class="nav-secondary" rel="noopener">Family</a><button type="button" class="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></nav>
+</div></header>
+<main class="container">
+<section class="hero"><p class=eyebrow>News · 10 December 2026 · the week in review</p><h1>Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist</h1><p class=lede>On November 30th, 2026, the heads of Anthropic and OpenAI both called for limits on how fast AI may be used to improve itself, and Anthropic put back the training of its next model by at least six weeks. In the same week an AI system at Google posted proofs about factoring large numbers that it says it produced with no human help beyond the first instruction, the machine checks of the AI-assisted Riemann proof finished, and Shane Legg of Google DeepMind raised his forecast for AGI before 2028. My test of whether we are entering the singularity does not move, and this post says why.</p></section>
+<div class="post-layout"><article class="post prose narrow"><p>On November 30th, 2026, the heads of the two largest AI companies
+each asked, in writing and on the same day, for limits on how fast AI
+may be used to build better AI. One of them also put back the training
+of his company's next model. The same week brought more results from AI
+in mathematics, including proofs about factoring large numbers that a
+system at Google says it produced on its own. This review covers the
+week of November 24th to 30th. A second review, published alongside it,
+covers the first week of December, when US security agencies said AI had
+found weaknesses in codes in use today (<a
+href="/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai/">that
+review</a>). Both say what the news changes on the <a
+href="https://agizeitgeist.com/">AGI Zeitgeist</a>, my public test of
+whether we are entering the singularity.</p>
+<h2 id="two-ai-companies-ask-for-limits-on-ai-improving-itself">Two AI
+companies ask for limits on AI improving itself</h2>
+<p>The question of whether AI is speeding up the work of building AI is
+the centre of the singularity idea, and this week the two leading AI
+companies each answered part of it themselves.</p>
+<p>The week began with a figure that <a
+href="https://openai.com/">OpenAI</a> had kept private. On November
+22nd, its chief scientist, <a
+href="https://openai.com/index/perplexity-and-intelligence/">Jakub
+Pachocki</a>, published how well each of its models since 2022 predicts
+text it has never seen, a score researchers call "perplexity", where
+lower is better. The score fell from about 0.99 for the model behind the
+first ChatGPT to below 0.8 now, and he wrote that reaching these levels
+came with "transformative capabilities in fields like cybersecurity and
+mathematics". He wrote that a similar burst of progress, helped by AI's
+own work on research, could come "as soon as 2027", and he proposed that
+the companies agree on limits they would not pass until their ability to
+watch what AI does catches up (<a
+href="https://openai.com/index/perplexity-and-intelligence/">his
+post</a>).</p>
+<p><a href="https://metr.org/">METR</a>, the research group whose
+measurements one part of my test is built on, studied the figures and
+published its reading on November 24th (<a
+href="https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/">METR's
+note</a>). Since early 2026, it found, the score has been falling
+roughly 4 to 10 times faster than it did from 2022 to 2025, depending on
+how the trend is drawn. It added strong cautions. The figures come from
+one set of text drawn from OpenAI's own code, so the trend may not hold
+for other text. The models' scores on ordinary tests have not sped up to
+match. And "METR does not have a consensus view on this." It asked every
+AI company to publish the same kind of figure, and Microsoft has since
+done so for its own models.</p>
+<p>On November 30th, Anthropic's chief executive, <a
+href="https://en.wikipedia.org/wiki/Dario_Amodei">Dario Amodei</a>,
+published an essay calling for laws to set the pace of AI (<a
+href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">his
+essay</a>). He wrote that <a
+href="https://www.anthropic.com/">Anthropic</a> had "delayed the
+pretraining of our next model by at least six weeks, from November to
+January", so that it could strengthen its security and its work on
+keeping AI's goals in line with ours, and that it would wait longer if
+it is not satisfied by January. More than a hundred more of its
+technical staff are moving to that work. He described "full"
+self-improvement, in which AI builds its own successor without people,
+as something AI "isn't yet capable of", though it "may be capable of it
+in the near future". He proposed a legal waiting period, at first 60 to
+90 days, before a much more capable model may be used to help build the
+next one, and he wrote that Anthropic will try a 14-day wait itself (<a
+href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">his
+essay</a>). Critics answered that this is not enough. Andrew Yoon, head
+of research at the safety group CivAI, told TechCrunch: "Nothing he
+proposes would stop AI progress from dramatically accelerating from
+where it is today" (<a
+href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">TechCrunch's
+report</a>).</p>
+<p>The same day, OpenAI's chief executive, <a
+href="https://en.wikipedia.org/wiki/Sam_Altman">Sam Altman</a>, and its
+president, <a href="https://en.wikipedia.org/wiki/Greg_Brockman">Greg
+Brockman</a>, wrote that OpenAI would rather never build
+superintelligence than build it in a way that gives up human control.
+"This is a commitment every frontier lab should be willing to make,"
+they wrote. They proposed limits on how far AI may outpace people, which
+would loosen as the methods for keeping it safe improve, and they named
+Pachocki's perplexity score, used with other tests, as the most
+promising way to measure where those limits sit. The first limit, they
+wrote, should turn on whether people can still watch what the models do.
+They also said that OpenAI had paused the training and testing of its
+most capable models in September to do safety and security work (<a
+href="https://openai.com/index/people-must-remain-in-control-of-the-future/">their
+post</a>).</p>
+<p>A small study published the same day shows how hard the underlying
+question is to measure. METR gave developers either a newer or an older
+Anthropic model and timed how long they took to reach the same result on
+an eight-hour task (<a
+href="https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/">METR's
+study</a>). Those with the newer model got there about 1.8 times faster.
+But only 14 people took part, so the difference was not statistically
+reliable, and METR says that "much of the work is closer to software
+engineering" than to research at the frontier.</p>
+<p>Read together, these are the heads of the two largest AI companies
+saying, on the same day, that AI is starting to speed up its own
+development and that the industry should agree on limits. Neither gave a
+measured share of the work that AI now does, and Amodei's own words are
+that AI cannot yet build its successor.</p>
+<h2 id="ai-mathematics">AI mathematics</h2>
+<p>The week's results in mathematics were striking on their own, and two
+of them were about the sums that the codes protecting the internet rest
+on.</p>
+<p>On November 25th, researchers at Google posted six papers produced by
+Cogentic, a system they built that uses Google's AI to find and write
+proofs (<a
+href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">the
+Cogentic papers</a>). The factoring paper says there was "no human
+interaction other than the initial prompt" in producing the proof, and
+that a version checked by computer in <a
+href="https://lean-lang.org/">Lean</a>, a language in which every step
+of a proof is checked by a program, is finished but will be released
+separately (<a
+href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/integer_factorization">the
+factoring paper</a>). That paper is about breaking a large number into
+its prime factors, the problem that the widely used <a
+href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</a> code rests
+on. It proves that a particular method always finishes within a certain
+time, without relying on any unproved assumption. The method used in
+practice today, the <a
+href="https://en.wikipedia.org/wiki/General_number_field_sieve">general
+number field sieve</a>, is believed to run at the same broad rate, but
+that belief rests on assumptions nobody has proved. The paper does not
+claim a faster attack; its advance is the proof. A second paper does the
+same kind of thing for the <a
+href="https://en.wikipedia.org/wiki/Discrete_logarithm">discrete
+logarithm problem</a>, the hard sum behind another family of codes, in a
+special kind of number system (<a
+href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/discrete_logarithm">the
+discrete logarithm paper</a>). No other mathematicians have reviewed the
+papers yet, the computer-checked versions are not public, and the folder
+that holds them says "This is not an official Google product."</p>
+<p>On November 24th, OpenAI posted a paper claiming to settle exactly
+how fast, in principle, large grids of numbers can be multiplied
+together, one of the most basic operations in computing (<a
+href="https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026">OpenAI's
+paper</a>; <a
+href="https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication">background</a>).
+The paper is credited only to "OpenAI" and does not say what part AI
+played, and the part checked by computer covers a narrower case than the
+full claim. Finding the fastest way to multiply these grids has been a
+central question in computer science, so if the claim holds it matters,
+but nobody outside OpenAI has checked it yet.</p>
+<p>The proof of the <a
+href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann
+Hypothesis</a> from the last review is now on firmer ground. <a
+href="https://math.mit.edu/~drew/grh/">Andrew Sutherland</a> of MIT
+reported on November 27th that "All checks have finished". Several
+checking programs written independently of one another accept the proof,
+and a separate rebuild, on another machine cut off from the network,
+produced exactly the same result, byte for byte (<a
+href="https://math.mit.edu/~drew/grh/">his checks</a>). On November 25th
+Luke Sernau and colleagues at Anthropic posted a much shorter version,
+about 76,000 lines in its most compact form, against about seventeen
+million in the original (<a
+href="/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai/">the
+last review</a>). They write that "No mathematician has read it through,
+and no paper comes with it" (<a
+href="https://github.com/lsernau/grh-lean">the shorter proof</a>). The
+work of turning the machine proof into one people can follow has started
+in public: on November 24th three mathematicians, Anurag Sahay, Will
+Sawin and Lior Silberman, launched an open collaboration on <a
+href="https://en.wikipedia.org/wiki/Terence_Tao">Terence Tao</a>'s blog,
+aiming at "a human-readable and understandable proof" (<a
+href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/">their
+post</a>).</p>
+<p>Two sceptical readings are worth setting beside this. <a
+href="https://en.wikipedia.org/wiki/Gary_Marcus">Gary Marcus</a>, a
+cognitive scientist who writes often about the limits of today's AI,
+wrote on November 22nd that the proof is "truly, genuinely amazing", but
+that "the results do not mean that AGI has arrived, or anything like
+that", because a human mathematician was still needed to guide the work
+(<a
+href="https://garymarcus.substack.com/p/levent-alpoge-has-solved-the-riemann">his
+post</a>). <a href="https://en.wikipedia.org/wiki/Andrew_Ng">Andrew
+Ng</a>, who co-founded and led Google Brain, Google's AI research team,
+made a related point on November 27th. AI is very strong where an answer
+can be checked, as a proof can, and its "far weaker performance on
+unverifiable tasks that require judgement means much work remains for
+people to do" (<a
+href="https://www.deeplearning.ai/the-batch/issue-381/">his
+letter</a>).</p>
+<h2 id="a-forecast-held-since-2010-moves">A forecast held since 2010
+moves</h2>
+<p><a href="https://en.wikipedia.org/wiki/Shane_Legg">Shane Legg</a>, a
+co-founder of <a href="https://deepmind.google/">Google DeepMind</a>,
+has put AGI (a machine that can do most of the thinking work a person
+can) at about 2028 since at least 2010, when he wrote that he would
+"keep the prediction unmoved at 2028" (<a
+href="/claims/#2010-12-10-legg-human-level-agi-mean-2028">the
+record</a>). In December 2025 he guessed that what he calls minimal AGI
+was "probably about two" years away (<a
+href="/claims/#2025-12-11-legg-minimal-agi-about-two-years">the
+record</a>). On November 25th, asked on X whether his timeline had
+changed, he answered: "Actually, yes. I now think it's over 50% likely
+that we'll have Minimal AGI before 2028." In a further reply he wrote:
+"ATM, I'd estimate 65%" (<a
+href="https://x.com/ShaneLegg/status/2125672365061267760">his
+posts</a>).</p>
+<p>The market the record follows moved a little in the same direction.
+On the betting site <a
+href="https://manifold.markets/RemNi/will-we-get-agi-before-2030">Manifold</a>,
+the chance that AGI arrives before 2030 stood at 52 percent on November
+30th, against 51 percent on November 23rd (<a
+href="https://agizeitgeist.com/data/aggregates.csv">the weekly
+readings</a>).</p>
+<h2 id="the-last-reviews-open-stories">The last review's open
+stories</h2>
+<p>Three stories from the last review are where they were. Nobody else
+has confirmed David Kennedy's account of a break-in by AI programs that
+took fourteen minutes, and the victim has not been named (<a
+href="https://postpublius.com/articles/the-14-minute-hack-has-one-source.html">Post
+Publius</a>). Neither the US nor the Chinese government has published
+the AI "guardrails" the President spoke of after meeting Xi Jinping, and
+for the channel the two countries agreed for reporting AI incidents, "No
+public announcement says what triggers a report" (<a
+href="https://www.cio.com/article/4252273/your-ai-incident-clock-is-already-running-the-us-china-channel-hasnt-said-what-starts-it.html">CIO</a>).
+And Fortune's report on November 28th on Anthropic's culture after its
+share sale gives no reply from the company to the MisAnthropic
+Statement; asked about its culture, a spokesperson said "We remain true
+to our vision to build AI systems that put safety and humans at the
+center" (<a
+href="https://fortune.com/2026/11/28/anthropic-ipo-culture-clash-ai-safety-effective-altruism/">Fortune</a>).</p>
+<p>Among the economists, <a
+href="https://en.wikipedia.org/wiki/Tyler_Cowen">Tyler Cowen</a> wrote
+on November 28th that arguments about AI taking power away from people
+"are long on emotion and short on social science", and asked whether
+what AI does to give people power outweighs what it takes away (<a
+href="https://marginalrevolution.com/marginalrevolution/2026/11/disempowerment-vs-net-disempowerment.html">his
+post</a>).</p>
+<h2 id="what-it-changes-here">What it changes here</h2>
+<p>My test of whether we are entering the singularity has four parts:
+how fast AI's abilities are growing, whether forecasts about AI have
+stopped working, how much of the work of building AI is done by AI, and
+whether the economy grows far faster than it ever has. All four have to
+cross a line fixed in advance before I will say we have entered it. The
+headline stands at 32 percent of the way, averaged over the three parts
+that can be measured, with the economy still at none of the way (<a
+href="https://agizeitgeist.com/status.json">the test's status</a>).</p>
+<p>None of the week's news moves it. OpenAI's figures and METR's reading
+of them bear on pace, but the pace part is built on METR's measurements
+of how long a task AI can finish on its own, and the perplexity score is
+a different measure that my rules do not include. Adding it would be a
+change to the method, made in advance and in public, and not something I
+can do because the numbers are interesting. The part about AI doing AI
+research counts a measured share of the work. Neither Amodei's essay nor
+METR's small study gives one, and Amodei's own words are that AI cannot
+yet build its successor. The mathematics results are results in
+mathematics, not in building AI, and give no number that any part of the
+test uses. Legg's new forecast is a statement for the record of what
+experts say, and it enters that record through the weekly reading, not
+through this post.</p>
+<p>The week does show where the argument now sits. The heads of two of
+the largest AI companies wrote proposals for limiting how fast AI may be
+used to build AI, while one of them said AI cannot yet do the whole job.
+The question they were answering was how fast this should be allowed to
+go, not whether it can happen.</p>
+<p>What to watch next: whether Anthropic starts training its next model
+in January or waits longer; whether OpenAI and Anthropic agree on any
+shared limit, and how it is measured; whether other AI companies publish
+their training figures, as METR has asked them all to do; and outside
+reviews of Google's factoring papers and OpenAI's multiplication
+paper.</p>
+<section class="post-record"><p class="rec"><a href="/#singularity">Part A of the singularity test</a> · <a href="/#singularity">part C of the singularity test</a> · <a href="/docs/amendments">every change, with its reason</a>.</p><p class="sources">Sources: <a href="https://openai.com/index/perplexity-and-intelligence/" rel="noopener">Jakub Pachocki, &quot;Perplexity and Intelligence&quot;, OpenAI, November 22nd, 2026</a> · <a href="https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/" rel="noopener">METR, &quot;Interpreting a recent acceleration in pretraining loss&quot;, November 24th, 2026, updated November 30th and December 4th</a> · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" rel="noopener">Dario Amodei, &quot;We Must Pace the Frontier, Part 2&quot;, November 2026</a> · <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" rel="noopener">TechCrunch, &quot;Anthropic delays its next AI model as Amodei calls for laws to slow the frontier&quot;, November 30th, 2026</a> · <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" rel="noopener">Sam Altman and Greg Brockman, &quot;People must remain in control of the future&quot;, OpenAI, November 30th, 2026</a> · <a href="https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/" rel="noopener">METR, &quot;Measuring AI Uplift on a Fixed Research Task&quot;, November 30th, 2026</a> · <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers" rel="noopener">Cogentic research papers, Google Research, October 30th to December 2nd, 2026</a> · <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/integer_factorization" rel="noopener">Cogentic, &quot;Unconditional Integer Factorization in Time L_N[1/3, O(1)]&quot;, November 25th, 2026</a> · <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/discrete_logarithm" rel="noopener">Cogentic, &quot;Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time&quot;, November 25th, 2026</a> · <a href="https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026" rel="noopener">OpenAI, &quot;The matrix multiplication exponent is nine fourths&quot;, November 24th, 2026</a> · <a href="https://math.mit.edu/~drew/grh/" rel="noopener">Andrew Sutherland, independent checks of the Riemann proof, MIT, updated November 27th, 2026</a> · <a href="https://github.com/lsernau/grh-lean" rel="noopener">Luke Sernau, a shorter Lean proof of the Generalized Riemann Hypothesis, November 25th, 2026</a> · <a href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/" rel="noopener">Anurag Sahay, Will Sawin and Lior Silberman, &quot;G.R.H. Polymath&quot;, on Terence Tao&#x27;s blog, November 24th, 2026</a> · <a href="https://garymarcus.substack.com/p/levent-alpoge-has-solved-the-riemann" rel="noopener">Gary Marcus, on the Riemann proof, November 22nd, 2026</a> · <a href="https://www.deeplearning.ai/the-batch/issue-381/" rel="noopener">Andrew Ng, letter in The Batch, issue 381, November 27th, 2026</a> · <a href="https://x.com/ShaneLegg/status/2125672365061267760" rel="noopener">Shane Legg on X, November 25th, 2026, with the reply above it</a> · <a href="https://postpublius.com/articles/the-14-minute-hack-has-one-source.html" rel="noopener">Post Publius, &quot;The 14-Minute Hack Has One Source&quot;, checked November 23rd, 2026</a> · <a href="https://www.cio.com/article/4252273/your-ai-incident-clock-is-already-running-the-us-china-channel-hasnt-said-what-starts-it.html" rel="noopener">CIO, on the US-China AI incident channel, November 24th, 2026</a> · <a href="https://fortune.com/2026/11/28/anthropic-ipo-culture-clash-ai-safety-effective-altruism/" rel="noopener">Fortune, &quot;Inside Anthropic&#x27;s culture clash&quot;, November 28th, 2026</a> · <a href="https://marginalrevolution.com/marginalrevolution/2026/11/disempowerment-vs-net-disempowerment.html" rel="noopener">Tyler Cowen, &quot;Disempowerment vs. net disempowerment&quot;, Marginal Revolution, November 28th, 2026</a> · <a href="https://manifold.markets/RemNi/will-we-get-agi-before-2030" rel="noopener">Manifold, &quot;Will we get AGI before 2030?</a> · <a href="https://agizeitgeist.com/data/aggregates.csv" rel="noopener">The weekly readings of the Manifold market, as a table</a> · <a href="https://agizeitgeist.com/status.json" rel="noopener">The singularity test&#x27;s status, as a table</a>.</p></section><p class="news-follow">Follow the news: <a href="/news/feed.xml">the feed</a> · <a href="https://x.com/SentHorizons" rel="noopener">@SentHorizons on X</a> · <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>.</p></article><nav class="side-news recent-news" aria-labelledby="recent-news-title"><div class="side-news-head"><h2 id="recent-news-title">Recent news</h2></div><ul class="side-news-list"><li><p class="side-news-meta"><time datetime="2026-12-10">10 December 2026</time></p><a class="side-news-title" href="/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai/">Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-11-21">21 November 2026</time></p><a class="side-news-title" href="/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai/">A checked proof of the Riemann Hypothesis, Anthropic on the stock market, and what the week in AI changes on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-11-13">13 November 2026</time></p><a class="side-news-title" href="/news/2026-11-13-cotra-ai-nearly-doubling-ai-progress/">The forecaster Ajeya Cotra says AI is now nearly doubling the pace of AI progress, and her case is now on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-10-21">21 October 2026</time></p><a class="side-news-title" href="/news/2026-10-21-tesla-starts-making-optimus-how-the-tracker-counts-robots/">Tesla has started making its Optimus robot. Here is how we will count robots doing real work</a></li><li><p class="side-news-meta"><time datetime="2026-10-19">19 October 2026</time></p><a class="side-news-title" href="/news/2026-10-19-the-claims-ledger-opens/">The tracker now follows what AI&#x27;s leaders say is coming, and how their dates move</a></li></ul><p class="side-news-foot"><a href="/news/">All news</a> · New here? <a href="/news/2026-10-18-start-here/">Start with where the test stands</a>.</p></nav></div>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div>
+<span class="footer-brand">AGI Zeitgeist Tracker</span>
+<p class="footer-tag">A dated record of what people expect from artificial general intelligence, with every quote linked to its source, and a test of whether the singularity has begun.</p>
+<p class="footer-links"><a href="/data/">Download the data</a><a href="/about/#method">Method and data</a><a href="/disagree/">Feedback</a><a href="/docs/singularity-entry-definition">Definitions</a><a href="/docs/amendments">Changelog</a></p>
+<p class="footer-meta">© 2026 <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>. Last built 10 December 2026 (version a74c124) from 946 expert statements, 103 measurements of AI and the economy and 395 community posts. Free to reuse with credit (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>); code under the MIT licence. Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href="https://agizeitgeist.com/">agizeitgeist.com</a>.</p>
+<p class="footer-parent"><a href="https://sentient-horizons.com/projects/" rel="noopener">A Sentient Horizons project.</a></p>
+</div></div></footer>
+<script>
+(function(){var h=document.querySelector('.site-header');var b=h&&h.querySelector('.nav-toggle');var m=document.getElementById('site-nav');
+if(b&&m){var so=function(o){h.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');};
+b.addEventListener('click',function(){so(!h.classList.contains('nav-open'));});m.addEventListener('click',function(e){if(e.target.closest('a'))so(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>820)so(false);});}
+var t=document.querySelector('.theme-toggle');var meta=document.getElementById('theme-color-meta');var C={dark:'#111214',light:'#f2f1ec'};
+function sync(x){document.documentElement.dataset.theme=x;if(meta)meta.setAttribute('content',C[x]||C.light);}
+sync(document.documentElement.dataset.theme==='dark'?'dark':'light');
+if(t)t.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',n);}catch(e){}sync(n);});})();
+</script>
+</body>
+</html>
