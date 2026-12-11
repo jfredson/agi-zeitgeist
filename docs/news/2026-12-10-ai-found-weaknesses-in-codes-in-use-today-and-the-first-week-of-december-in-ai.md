@@ -1,7 +1,7 @@
 ---
-title: Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist
+title: AI companies say their AI found weaknesses in codes in use today, and the first week of December in AI
 date: 2026-12-10
-status: draft
+status: published
 kind: weekly-review
 summary: On December 2nd, 2026, three US security agencies said that AI companies had found weaknesses in some of the codes that protect data today, and urged everyone to move to newer codes quickly. On December 5th Anthropic and OpenAI said their own researchers found them while testing unreleased AI, and by December 7th Google and Microsoft had set dates to stop trusting one widely used code in their browsers. In the same week Sam Altman said "we are on the eve of the singularity" and that he can no longer confidently predict 2029. My test of whether we are entering the singularity does not move, and this post says why.
 records: [B, C]

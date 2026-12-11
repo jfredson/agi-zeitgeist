@@ -1,7 +1,7 @@
 ---
-title: Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist
+title: Anthropic delays its next AI model, and the last week of November in AI
 date: 2026-12-10
-status: draft
+status: published
 kind: weekly-review
 summary: On November 30th, 2026, the heads of Anthropic and OpenAI both called for limits on how fast AI may be used to improve itself, and Anthropic put back the training of its next model by at least six weeks. In the same week an AI system at Google posted proofs about factoring large numbers that it says it produced with no human help beyond the first instruction, the machine checks of the AI-assisted Riemann proof finished, and Shane Legg of Google DeepMind raised his forecast for AGI before 2028. My test of whether we are entering the singularity does not move, and this post says why.
 records: [A, C]
