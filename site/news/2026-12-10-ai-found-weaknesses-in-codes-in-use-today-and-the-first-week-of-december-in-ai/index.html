@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<meta id="theme-color-meta" name="theme-color" content="#f2f1ec">
+<title>Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker</title>
+<meta name="description" content="On December 2nd, 2026, three US security agencies said that AI companies had found weaknesses in some of the codes that protect data today, and urged everyone to move to newer codes quickly. On December 5th Anthropic and OpenAI said their own researchers found them while testing unreleased AI, and by December 7th Google and Microsoft had set dates to stop trusting one widely used code in their browsers. In the same week Sam Altman said &quot;we are on the eve of the singularity&quot; and that he can no longer confidently predict 2029. My test of whether we are entering the singularity does not move, and this post says why.">
+<meta name="author" content="John Andrew Fredrickson">
+<link rel="author" href="https://johnandrewfredrickson.com/">
+<link rel="canonical" href="https://agizeitgeist.com/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGI Zeitgeist Tracker">
+<meta property="og:url" content="https://agizeitgeist.com/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai/">
+<meta property="og:title" content="Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker">
+<meta property="og:description" content="On December 2nd, 2026, three US security agencies said that AI companies had found weaknesses in some of the codes that protect data today, and urged everyone to move to newer codes quickly. On December 5th Anthropic and OpenAI said their own researchers found them while testing unreleased AI, and by December 7th Google and Microsoft had set dates to stop trusting one widely used code in their browsers. In the same week Sam Altman said &quot;we are on the eve of the singularity&quot; and that he can no longer confidently predict 2029. My test of whether we are entering the singularity does not move, and this post says why.">
+<meta property="og:image" content="https://agizeitgeist.com/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist | AGI Zeitgeist Tracker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://agizeitgeist.com/news/2026-12-10-ai-found-weaknesses-in-codes-in-use-today-and-the-first-week-of-december-in-ai-card.png">
+<link rel="alternate" type="application/rss+xml" title="AGI Zeitgeist Tracker · News" href="/news/feed.xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/skin.css">
+<style>
+.brand { white-space: nowrap; }
+.about-toc { padding-left: 1.1em; line-height: 1.7; }
+.story { list-style: none; padding: 0; margin: 14px 0 0; max-width: 70ch; }
+.story li { padding: 10px 0; border-top: 1px solid var(--line); }
+.story-date { display: block; font-family: var(--sans); font-size: 14px; color: var(--text-soft); }
+.about-part { scroll-margin-top: 80px; }
+.with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+.rail { position: sticky; top: 86px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; background: var(--panel); font-family: var(--sans); }
+.rail h4 { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.rail h4 + h4, .rail .rail-sec { margin-top: 18px; }
+.rail .rstatus { font-size: 13px; color: var(--text-soft); margin: 0 0 10px; line-height: 1.45; }
+.rail .rstatus b { color: var(--text); }
+.rail .mini { display: grid; grid-template-columns: 1.1em 1fr; gap: 6px 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.rail .mini .bar { margin: 0; height: 12px; }
+.rail .mini .bar span { display: none; }
+.rail .mini .bar.none { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.rail .mini .k { color: var(--text-soft); font-weight: 600; }
+.rail .mini .v { grid-column: 2; margin: -4px 0 4px; font-size: 11px; }
+.rail .toc { display: flex; flex-direction: column; }
+.rail .toc a { padding: 5px 0; line-height: 1.35; color: var(--text-soft); text-decoration: none; font-size: 13.5px; }
+.rail .toc a:hover { color: var(--accent); }
+.rail .toc a.d3 { font-size: 12.5px; color: var(--muted); padding-left: 12px; }
+.rail .use { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+.rail .use a { text-decoration: none; }
+@media (max-width: 900px) { .with-rail { grid-template-columns: 1fr; } .rail { position: static; } }
+.hero { padding: 56px 0 8px; max-width: 760px; }
+/* the landing hero: the answer on the left, the four conditions beneath it, the experts' dates on the right.
+   Type roles follow The Belt Equation's hero: sans for the answer and claims, mono with tabular figures for
+   numbers, serif only for the explanatory line. */
+.land { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; padding: 48px 0 24px; }
+.land .eyebrow { margin-bottom: 18px; }
+.land .eyebrow-verdict { margin: 30px 0 10px; }
+.land .answer { font-family: var(--sans); font-size: clamp(72px, 10.5vw, 128px); line-height: 0.92; font-weight: 600; letter-spacing: -0.04em; color: var(--text); margin: 0 0 22px; }
+.land h1 { font-family: var(--sans); font-size: clamp(22px, 2.5vw, 31px); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 12px; max-width: 640px; }
+.land .lede { font-style: normal; font-size: 17px; line-height: 1.5; color: var(--muted); margin: 0 0 24px; max-width: 600px; }
+.land .kicker { margin: 0 0 12px; }
+.land .shares { font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--text); margin: 0 0 22px; }
+.land h1 .verdict { font-weight: 700; }
+.conds { display: grid; gap: 14px; margin: 0 0 22px; max-width: 640px; }
+.cond { display: grid; grid-template-columns: 28px 1fr; gap: 2px 14px; align-items: center; font-family: var(--sans); }
+.cond .k { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--muted); grid-row: span 3; align-self: start; padding-top: 2px; }
+.cond .n { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.cond .bar { margin: 5px 0 0; height: 7px; border-radius: 3px; }
+.cond .bar span { display: none; }
+.cond .bar.none { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.cond .d { grid-column: 2; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.fresh { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.5; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; font-family: var(--sans); }
+/* ---- latest news on the right of the first screen (2026-11-14; sentient-horizons/design/proposals/home-latest-news-2026-11-14.md) ---- */
+.land-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side-news { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+.side-news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--sans); }
+.side-news-head h2 { margin: 0; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.side-news-head a { font-size: 13px; }
+.side-news-list { list-style: none; margin: 0; padding: 0; }
+.side-news-list li { border-top: 1px solid var(--line); padding: 11px 0; }
+.side-news-list li:last-child { padding-bottom: 2px; }
+.side-news-meta { margin: 0 0 3px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.side-news-meta .kind { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.side-news-title { display: block; font-family: var(--serif); font-size: 16px; line-height: 1.32; font-weight: 600; color: var(--text); text-decoration: none; }
+.side-news-title:hover { color: var(--accent); }
+.side-news-foot { margin: 0; border-top: 1px solid var(--line); padding-top: 12px; font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+/* ---- "Recent news" beside a news post (John, 2026-11-14), the same list as The Belt Equation's. It wears the
+   home page's .side-news panel above. Beside the post on a wide screen, staying in view while scrolling; under
+   900 pixels it drops below the post, above the footer. ---- */
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; }
+.post-layout .post { min-width: 0; }
+.recent-news { position: sticky; top: 86px; padding: 16px 18px; gap: 8px; }
+.recent-news .side-news-title { font-size: 15px; }
+@media (max-width: 900px) {
+  .post-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .recent-news { position: static; max-width: 760px; }
+}
+.card .ch-big { font-family: var(--sans); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: var(--text); margin: 0 0 6px; }
+.card .ch { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.card .big { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 54px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--text); margin: 0 0 8px; }
+.card .what { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+.card .what b { color: var(--text); font-weight: 600; }
+.card .ladder { border-top: 1px solid var(--line); margin: 4px 0 14px; }
+.card .ladder > div { display: grid; grid-template-columns: 60px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.card .ladder > div > b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
+.card .ladder span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.card .ladder span b { color: var(--text-soft); font-weight: 600; }
+.card .foot { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+.card .foot a { text-decoration: none; }
+@media (max-width: 960px) { .land { grid-template-columns: 1fr; gap: 28px; } }
+.hero h1 { margin-bottom: 10px; }
+.hero .lede { font-style: normal; color: var(--text-soft); font-size: 18px; line-height: 1.5; margin: 0 0 14px; }
+.intro { max-width: 760px; }
+.prose { max-width: 760px; }
+.prose p { max-width: 70ch; }
+.section { padding: 10px 0 0; }
+.section > h2 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.section h3 { font-size: 20px; margin: 30px 0 8px; }
+.status { background: var(--callout-bg); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 15px 17px; margin: 20px 0 6px; max-width: 760px; color: var(--text-soft); }
+.status strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 4px; }
+.status b { color: var(--text); }
+figure.fig { margin: 18px 0; background: var(--figure-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+figure.fig img { width: 100%; height: auto; display: block; border-radius: 4px; }
+figure.fig figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); padding: 10px 6px 2px; }
+table.data { font-size: 13px; }
+table.data th, table.data td { white-space: nowrap; }
+table.data td:nth-child(2) { white-space: normal; min-width: 14ch; }
+details { margin: 8px 0 18px; font-family: var(--sans); font-size: 14px; }
+summary { cursor: pointer; color: var(--accent); }
+details p { color: var(--text-soft); }
+.legs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.leg { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.leg b { display: block; color: var(--text); margin-bottom: 4px; }
+.leg .g { font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted); }
+.leg .num { font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--text); margin: 6px 0 4px; }
+.bar { position: relative; height: 20px; background: var(--line); border-radius: 4px; margin: 10px 0 2px; overflow: hidden; font-family: var(--sans); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent-3); }
+.bar span { position: absolute; left: 8px; top: 0; line-height: 20px; font-size: 12px; font-weight: 600; color: var(--text); }
+.bar.none span { color: var(--muted); font-weight: 400; }
+.cite { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+.document > h1 { display: none; }
+.document h2 { margin-top: 2em; }
+.document img { max-width: 100%; height: auto; background: var(--figure-bg); border-radius: 4px; }
+.document pre { font-family: var(--mono); font-size: 13px; background: var(--chip-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
+.document pre code { border: 0; background: none; padding: 0; }
+.footer-meta a { color: inherit; }
+/* ---- the Gazette's register (ruled 2026-10-17; the tokens and the backdrop are in site/skin.css) ----
+   The mark: each gauge's line is a red tick at the bar's right edge, grey where the part cannot be scored. */
+.cond .bar { overflow: visible; }
+.cond .bar::after { content: ""; position: absolute; right: 0; top: -4px; bottom: -4px; width: 2px; background: var(--accent); border-radius: 1px; }
+.cond .bar.none::after { background: var(--muted); }
+/* The serif leads the headline, the monospace the datelines. */
+.land .answer, .land h1 { font-family: var(--serif); }
+.land .answer { font-weight: 700; letter-spacing: -0.02em; }
+.land h1 { font-weight: 400; }
+.card .ch-big { font-family: var(--serif); }
+.eyebrow, .kicker, .fresh, .card .ch { font-family: var(--mono); text-transform: none; letter-spacing: 0.02em; }
+/* The When? box: a boxed item between double rules, no panel fill. */
+.card { border-radius: 0; border-top: 3px double var(--line-strong); border-bottom: 3px double var(--line-strong); border-left: 0; border-right: 0; background: transparent; padding: 18px 4px 14px; }
+figure.fig { border-radius: 0; }
+.footer-follow { margin: 4px 0 0; font-size: 12.5px; } .footer-follow a { color: var(--muted); }
+.news-follow { font-family: var(--sans); font-size: 13.5px; color: var(--muted); max-width: 760px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* ---- news (tracker pattern, rules 4.10 to 4.13; John 2026-10-18) ---- */
+.news-list { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+.news-item { border-top: 1px solid var(--line); padding: 18px 0; }
+.news-item time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.news-item .kind { font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-left: 10px; }
+.news-item h3 { margin: 4px 0 6px; font-size: 21px; line-height: 1.25; }
+.news-item h3 a { text-decoration: none; color: var(--text); }
+.news-item p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+.news-foot { font-family: var(--sans); font-size: 13.5px; color: var(--muted); max-width: 760px; border-top: 3px double var(--line-strong); padding-top: 12px; margin-top: 8px; }
+.opener { max-width: 760px; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 22px 14px; margin: 0 0 26px; background: var(--panel); }
+.opener .k { font-family: var(--sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+.opener h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+.opener h3 a { text-decoration: none; color: var(--text); }
+.opener p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+.opener .meta { margin-top: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.post { max-width: 760px; }
+.post h2 { font-size: 20px; margin: 30px 0 8px; }
+.post p { font-size: 17px; line-height: 1.6; }
+.post table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; border-top: 3px double var(--line-strong); border-bottom: 3px double var(--line-strong); margin: 18px 0 22px; }
+.post td, .post th { text-align: left; padding: 8px 10px 8px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.post th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.post .stand-in { border: 1px dashed var(--line-strong); padding: 8px 12px; font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.post-record { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+.post-record .rec { font-family: var(--sans); font-size: 14px; color: var(--text-soft); margin: 0 0 8px; }
+.post-record .sources { font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: 0; }
+.section.news { padding-top: 0; }
+.in-the-news { border-left: 3px solid var(--accent); padding: 10px 14px; margin: 18px 0; background: var(--callout-bg); font-family: var(--sans); font-size: 14px; max-width: 760px; }
+.in-the-news .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container nav">
+<a class="brand" href="/">AGI Zeitgeist</a>
+<button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<nav class="navlinks" id="site-nav"><a href="/#belief" class="nav-primary">Zeitgeist</a><a href="/#singularity" class="nav-primary">Singularity</a><a href="/claims/" class="nav-primary">Claims</a><a href="/news/" class="nav-primary active">News</a><a href="/about/" class="nav-primary">About</a><span class="nav-divider" aria-hidden="true"></span><a href="https://sentient-horizons.com/projects/" class="nav-secondary" rel="noopener">Family</a><button type="button" class="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme"><svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></nav>
+</div></header>
+<main class="container">
+<section class="hero"><p class=eyebrow>News · 10 December 2026 · the week in review</p><h1>Anthropic and OpenAI say their AI found weaknesses in codes in use today, Sam Altman says we are on the eve of the singularity, and what the first week of December in AI changes on the AGI Zeitgeist</h1><p class=lede>On December 2nd, 2026, three US security agencies said that AI companies had found weaknesses in some of the codes that protect data today, and urged everyone to move to newer codes quickly. On December 5th Anthropic and OpenAI said their own researchers found them while testing unreleased AI, and by December 7th Google and Microsoft had set dates to stop trusting one widely used code in their browsers. In the same week Sam Altman said &quot;we are on the eve of the singularity&quot; and that he can no longer confidently predict 2029. My test of whether we are entering the singularity does not move, and this post says why.</p></section>
+<div class="post-layout"><article class="post prose narrow"><p>Most of the codes that keep the internet private were built on a bet:
+that certain sums are so hard that no computer could do them in any
+useful time. On December 2nd, 2026, three US security agencies said that
+AI companies had found something that weakens some of those codes, and
+told everyone to move to newer ones quickly. Three days later two AI
+companies said the findings were theirs, and by December 7th two of the
+largest browser makers had set dates to stop trusting one widely used
+code. In the same week <a
+href="https://en.wikipedia.org/wiki/Sam_Altman">Sam Altman</a> of <a
+href="https://openai.com/">OpenAI</a> said that "we are on the eve of
+the singularity". This review covers the week of December 1st to 7th;
+the week before it is covered in a separate review published alongside
+this one (<a
+href="/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai/">that
+review</a>). Both say what the news changes on the <a
+href="https://agizeitgeist.com/">AGI Zeitgeist</a>, my public test of
+whether we are entering the singularity.</p>
+<h2 id="what-the-agencies-said">What the agencies said</h2>
+<p>The statement came from the <a href="https://www.nsa.gov/">National
+Security Agency</a> (NSA), the <a
+href="https://www.cisa.gov/">Cybersecurity and Infrastructure Security
+Agency</a> (CISA) and the <a
+href="https://www.whitehouse.gov/oncd/">Office of the National Cyber
+Director</a>. It says the newest AI models built by US companies have
+solved some of "the most complex and previously unsolved problems in the
+field of mathematics", and that this has real consequences for <a
+href="https://en.wikipedia.org/wiki/Cryptography">cryptography</a>, the
+codes that keep data private and prove who sent it. US AI companies, it
+says, "have disclosed discoveries that impact the security of some
+cryptography currently in use". The agencies' judgement is that these
+advances "do not present an immediate and widespread threat", but they
+ask companies and government to upgrade quickly. The statement names no
+code, no system and no company (<a
+href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">the
+joint statement</a>).</p>
+<p>The same day the NSA published a statement of its own, aimed at the
+people who run the government's most sensitive computer systems, and its
+tone is sharper. It says that "Frontier SI companies" disclosed the
+discoveries, that this threat, together with the older worry about
+quantum computers, "presents a significant threat" to the codes that
+protect sensitive information, and that those systems should
+"immediately accelerate" their move to newer codes. It adds that
+"Adversaries are already collecting encrypted information to decrypt
+once the capabilities become available" (<a
+href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">the
+NSA's statement</a>). "Significant" is not the same as "immediate", so
+the two statements do not contradict each other, but the same agency put
+its name to both on the same day with a different weight on each.</p>
+<p>The codes in question are the <a
+href="https://en.wikipedia.org/wiki/Public-key_cryptography">public-key</a>
+kind: the ones that let two computers that have never met agree on a
+secret over an open line, and that let anyone check a digital signature.
+Two families of them, <a
+href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</a> and <a
+href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">elliptic-curve
+cryptography</a>, carry most of that work today. For years the expected
+danger to both has been a large enough quantum computer, so the <a
+href="https://csrc.nist.gov/projects/post-quantum-cryptography">National
+Institute of Standards and Technology</a> (NIST) has published
+replacements built to resist one, known as <a
+href="https://en.wikipedia.org/wiki/Post-quantum_cryptography">post-quantum
+cryptography</a>. Moving to those replacements is what every statement
+this week urges.</p>
+<p>The NSA's practical advice is in a seven-page advisory, "Immediate
+Actions to Push Toward Post-Quantum" (<a
+href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the
+NSA's advisory</a>). It sets out six steps, quickest first: list
+everywhere codes are used; update the servers behind secure website
+connections; set up the new certificates and roots that prove a website
+or device is genuine; replace certificates and re-sign software; install
+the vendor updates that switch the new codes on; and isolate the systems
+that cannot be fixed yet. Among the codes to find, it lists elliptic
+curves other than the two larger ones it approves, P-384 and P-521.
+Where the new codes are not available yet, it still allows RSA at 3,072
+bits and the curve P-384 as a stopgap, and accepts that some older
+systems may need 2,048-bit RSA for a while (<a
+href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the
+NSA's advisory</a>). That is the advice of an agency that wants a fast
+move, not of one that thinks every old code has failed outright.</p>
+<p>A group of companies including <a
+href="https://www.aboutamazon.com/">Amazon</a>, <a
+href="https://www.anthropic.com/">Anthropic</a>, <a
+href="https://www.apple.com/">Apple</a>, <a
+href="https://www.cloudflare.com/">Cloudflare</a>, <a
+href="https://about.google/">Google</a>, <a
+href="https://www.microsoft.com/">Microsoft</a>, OpenAI and <a
+href="https://www.oracle.com/">Oracle</a> put out a statement the same
+day saying they "strongly support the guidance issued by the U.S.
+government", and urging everyone to move "as soon as possible". It gives
+no reason of its own (<a
+href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">the
+companies' statement</a>).</p>
+<h2 id="the-companies-say-the-findings-were-theirs">The companies say
+the findings were theirs</h2>
+<p>On December 5th Anthropic and OpenAI answered the question the
+agencies left open, at least in part (<a
+href="https://www.anthropic.com/news/joint-statement-cryptography">their
+joint statement</a>). While testing AI models they have not released,
+researchers at each company "separately found weaknesses in some of the
+cryptography that protects the internet". In their words, "The
+weaknesses are in the underlying mathematics and have always existed."
+The companies reported them to the US government, which "referred to
+these discoveries in its December 2 announcement." They say the findings
+do not affect NIST's newer codes, that they "aren't an immediate threat
+to the public", and that they are unrelated to the papers on lattice
+codes that Anthropic posted at the end of November. They are bringing
+forward the move of their own systems to the newer codes, from several
+years out to the first half of 2027, and adding safeguards so that their
+models do not help anyone build new attacks.</p>
+<p>Three things the statement does not say. It names no code. It does
+not publish the methods or say when the findings were made. And it does
+not say whether the AI found the weaknesses by itself or what part
+people played, so it is not evidence about how much of this kind of
+research AI now does on its own (<a
+href="https://www.anthropic.com/news/joint-statement-cryptography">their
+joint statement</a>; <a
+href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/">BleepingComputer's
+report</a>).</p>
+<h2 id="browsers-move-against-one-widely-used-code">Browsers move
+against one widely used code</h2>
+<p>The first concrete public step came from the browser makers. <a
+href="https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/">SecurityWeek</a>
+reported on December 7th that Google and Microsoft plan to change how
+their browsers, Chrome and Edge, treat website certificates by March
+2027. Every secure website proves who it is with a certificate, vouched
+for by a company called a certificate authority, and sites whose chain
+of vouching uses an authority's key on the elliptic curve called <a
+href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">P-256</a>
+will show warnings. Google says that about a quarter of the unexpired
+certificates Chrome trusts relied on such authorities, though more than
+99 percent of those expire before the deadline. Microsoft plans to stop
+trusting P-256 root certificates in Windows in February 2027. Cloudflare
+has moved its own deadline for the newer codes from 2029 to the end of
+2027. <a href="https://www.mozilla.org/">Mozilla</a>, which makes the
+Firefox browser, says it assumes that "at least one widely deployed
+asymmetric cryptosystem could now be within reach of well-resourced
+state actors", though it does not have the details. And the security
+writer <a href="https://en.wikipedia.org/wiki/Bruce_Schneier">Bruce
+Schneier</a> says a reliable source told him P-256 had been "broken",
+though he does not know the details either (<a
+href="https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/">SecurityWeek</a>).</p>
+<p>Whether the browsers' moves are a response to the companies' findings
+is not established. Neither company has named the code, and SecurityWeek
+does not say the two are linked. But P-256 is one of the curves the
+NSA's advisory told its readers to find and replace, and it is the one
+that the browsers are now acting against (<a
+href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the
+NSA's advisory</a>).</p>
+<h2 id="in-june-the-reason-was-quantum-computers">In June the reason was
+quantum computers</h2>
+<p>The move itself is not new. On June 22nd, 2026, the President signed
+<a
+href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks">Executive
+Order 14412</a>, "Securing the Nation Against Advanced Cryptographic
+Attacks". It gives one reason for replacing these codes: that large
+quantum computers, "particularly in the hands of adversaries", will
+threaten them. It does not mention AI. It gives federal agencies until
+the end of 2030 to move their most important systems to the new codes
+for agreeing on secrets, and until the end of 2031 for signatures, and
+gives government contractors until the end of 2030 (<a
+href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks">the
+executive order</a>).</p>
+<p>Six months later the reason has changed. The December statement
+describes the June order as the start of an effort that the government
+has "further accelerated" since AI advanced (<a
+href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">the
+joint statement</a>). The danger that the plan was built for was a
+machine that does not exist yet. The danger now given for hurrying it is
+AI that two companies say has already found weaknesses. No statement
+this week sets new government dates, so whether the 2030 and 2031
+deadlines have been brought forward is not public, but the companies'
+own dates are now 2027.</p>
+<h2
+id="what-two-executives-said-and-a-request-to-pause-the-research">What
+two executives said, and a request to pause the research</h2>
+<p><a href="https://en.wikipedia.org/wiki/Matthew_Prince">Matthew
+Prince</a>, the chief executive of Cloudflare, wrote on X on December
+2nd: "Do not ignore this. Do not underestimate it. Yes, we were briefed
+on something. Yes, it's a big deal." He urged a move to the newer
+post-quantum codes, "maybe more appropriately called post-AI". Asked by
+another user what was affected, he answered: "Assume anything that uses
+RSA or Elliptic Curve cryptography." Asked what it means day to day for
+someone sending email from a phone, he wrote: "Hopefully nothing." (<a
+href="https://x.com/eastdakota/status/2128329678633287903">his post and
+replies</a>) <a href="https://en.wikipedia.org/wiki/Elon_Musk">Elon
+Musk</a> shared the NSA's statement with the words "Very important to
+upgrade your cryptography. Older protocols are no longer secure." (<a
+href="https://x.com/elonmusk/status/2128358091607642482">his post</a>).
+Both say more than any official document: the NSA's own advisory keeps
+the larger RSA and P-384 as a stopgap, and nothing published says that
+every older code has failed.</p>
+<p>On December 3rd, <a
+href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html">The
+New York Times</a> reported that, according to people familiar with the
+matter, the NSA had in recent weeks asked OpenAI and Anthropic to pause
+their cryptography research and to keep any further work to "a small,
+dedicated team that coordinates closely with the spy agency". The report
+says the request "reflected the growing level of alarm" at the agency,
+and, citing current and former officials, that the NSA has spent recent
+months running its own AI-driven tests of the codes now in use, with the
+results kept secret (<a
+href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html">the
+Times report</a>). OpenAI had already moved on its own. On November
+30th, the publication <a href="https://www.theinformation.com/">The
+Information</a> reported that Mark Chen, OpenAI's chief research
+officer, had told staff to stop using the company's models on problems
+related to cryptography, saying they needed to "tread carefully" because
+breakthroughs could "melt the internet". One of its two reporters,
+Stephanie Palazzolo, added that lattice codes, the subject of
+Anthropic's papers that day, were one of the areas named (<a
+href="https://x.com/steph_palazzolo/status/2127541722674528702">her
+posts</a>). Anthropic's four papers, which say their results "were
+discovered by an internal research Claude model", give quantum methods
+against the hard problems under NIST's main new codes, but state that
+"the algorithms are not practical for the parameter sets of ML-KEM and
+ML-DSA", the names of those codes (<a
+href="https://github.com/anthropics/formal-math/tree/main/lattices">Anthropic's
+papers</a>).</p>
+<p>The NSA has two jobs, protecting American systems and reading other
+countries' traffic, and both depend on knowing about weaknesses before
+anyone else does. An agency in that position asking for this research to
+run only through a team that works with it is not the same thing as an
+agency asking for it to stop.</p>
+<p>The same Times report gathers the calmer voices. <a
+href="https://en.wikipedia.org/wiki/Rob_Joyce">Rob Joyce</a>, who used
+to run the NSA's cybersecurity directorate, wrote: "This is a strategic
+call to arms. It is not a tactical emergency." Ollie Whitehouse, the
+chief technology officer of Britain's <a
+href="https://www.ncsc.gov.uk/">National Cyber Security Centre</a>, said
+there "was no immediate threat", that Britain's deadline for its most
+important organizations stays at the end of 2030, and that the concern
+is "related to other algorithms currently in use", not to Anthropic's
+newly published research. Investors took the worse reading: the price of
+<a href="https://en.wikipedia.org/wiki/Bitcoin">Bitcoin</a>, whose
+wallets rest on elliptic-curve signatures, fell more than 10 percent on
+December 3rd, to its lowest in more than two years (<a
+href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html">the
+Times report</a>).</p>
+<h2 id="altman-on-the-eve-of-the-singularity">Altman: "on the eve of the
+singularity"</h2>
+<p>On The a16z Show, released on December 6th, Altman said: "I think the
+SF crowd is right that we are on the eve of the singularity." He went
+on: "It felt like in 2000 you could have predicted 2020 very
+accurately", and in 2020 "you could still predict 2025 pretty
+accurately", "and now I don't feel like I can make a super confident
+prediction about 2029" (<a
+href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity">Al
+Jazeera's report</a>). He said his confidence that AI improving itself
+would go well for people was not high, and that "we are going to need
+common limits about how fast and how far that is allowed to go"; OpenAI,
+he said, is discussing the idea with other companies and drafting a more
+specific proposal (<a
+href="https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits">The
+Next Web's report</a>). On cryptography he said that "It will require a
+new level of closeness and partnership between the government and the
+companies" (<a
+href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity">Al
+Jazeera</a>).</p>
+<p>Two days earlier Anthropic took up the question of how such limits
+could be measured. OpenAI had proposed using its perplexity score, a
+measure of how well a model predicts text it has not seen, which the
+previous review describes. In a post on December 4th, <a
+href="https://en.wikipedia.org/wiki/Jared_Kaplan">Jared Kaplan</a>,
+Anthropic's chief science officer, published Anthropic's own version of
+the score, and argued that it is a poor yardstick on its own, because it
+misses gains made after a model's first training and "It is easy to game
+or Goodhart", meaning that a company could make the number look worse
+without making its AI any less capable. He proposed tracking several
+measures together instead. One of them is how far AI is speeding up AI
+research and how much people stay involved, which, he wrote, "might be
+the most important thing to limit" (<a
+href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Kaplan's
+post</a>).</p>
+<h2 id="governments-speak-of-ai-that-improves-itself">Governments speak
+of AI that improves itself</h2>
+<p>On December 7th, two California state senators, <a
+href="https://en.wikipedia.org/wiki/Josh_Becker_%28politician%29">Josh
+Becker</a> and <a
+href="https://en.wikipedia.org/wiki/Jerry_McNerney">Jerry McNerney</a>,
+previewed bills on AI that improves itself (<a
+href="https://www.nbcbayarea.com/news/local/bay-area-lawmakers-bills-self-improving-ai/4187370/">NBC
+Bay Area's report</a>). Becker's "Keeping Human Control of AI Act" would
+let the state's Office of Emergency Services limit the use of AI to
+automate AI research and delay a company's internal use of a new
+frontier model. One of McNerney's bills would pause the development of
+AI improving itself for a time. The state's attorney general, Rob Bonta,
+said he supports Becker's bill. These are planned bills, and none has
+passed.</p>
+<p>Two days earlier, at the <a href="https://dohaforum.org/">Doha
+Forum</a>, <a
+href="https://en.wikipedia.org/wiki/Blaise_Metreweli">Blaise
+Metreweli</a>, the chief of Britain's foreign intelligence service, <a
+href="https://en.wikipedia.org/wiki/Secret_Intelligence_Service">MI6</a>,
+called the risks of AI "potentially catastrophic" and said: "No nation
+can make this exponential tech safe alone. A model released anywhere can
+pose a risk everywhere." (<a
+href="https://www.aljazeera.com/news/2026/12/5/uk-spy-chief-urges-leaders-to-act-now-to-contain-risks-posed-by-ai">Al
+Jazeera's report</a>)</p>
+<h2 id="the-riemann-proof-and-the-forecasts">The Riemann proof, and the
+forecasts</h2>
+<p>The <a href="https://www.claymath.org/">Clay Mathematics
+Institute</a>, which offers a million-dollar prize for a proof of the
+Riemann Hypothesis, said on December 4th that the announcement of the
+AI-assisted proof is "a moment of enormous historic significance". It
+awarded nothing, and wrote that "The journey from this announcement to
+the required state of rigorous human understanding will undoubtedly be
+arduous" (<a
+href="https://www.claymath.org/news/millennium-prize-problems-update/">the
+Institute's update</a>).</p>
+<p>On the betting site <a
+href="https://manifold.markets/RemNi/will-we-get-agi-before-2030">Manifold</a>,
+the chance that AGI (a machine that can do most of the thinking work a
+person can) arrives before 2030 stood at 55 percent on December 7th,
+against 52 percent a week earlier (<a
+href="https://agizeitgeist.com/data/aggregates.csv">the weekly
+readings</a>).</p>
+<h2 id="what-it-changes-here">What it changes here</h2>
+<p>My test of whether we are entering the singularity has four parts:
+how fast AI's abilities are growing, whether forecasts about AI have
+stopped working, how much of the work of building AI is done by AI, and
+whether the economy grows far faster than it ever has. All four have to
+cross a line fixed in advance before I will say we have entered it. The
+headline stands at 32 percent of the way, averaged over the three parts
+that can be measured, with the economy still at none of the way (<a
+href="https://agizeitgeist.com/status.json">the test's status</a>).</p>
+<p>None of the week's news moves it. The findings on codes are results
+in mathematics and security, not in building AI, and give no number that
+any part of the test uses. The part about AI doing AI research counts a
+measured share of that work, and neither the companies' statement nor
+Kaplan's post gives one, although Kaplan names that share as perhaps the
+most important thing to limit. Altman's remark that he cannot
+confidently predict 2029 (<a
+href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity">Al
+Jazeera</a>) is, in plain words, the idea behind the forecasts part of
+my test, which asks whether forecasts about AI have stopped working. But
+that part is built to measure how forecasts turn out against what
+happened, not what anyone says about them, and it cannot be scored yet.
+His remark is a statement for the record of what experts say, and it
+enters that record through the weekly reading, not through this
+post.</p>
+<p>The news still matters to the AGI Zeitgeist, because the site records
+how talk about AI has moved, and this week the government's own talk
+moved in two ways. The first is the change of reason described above: in
+June the threat to these codes was a future machine, and in December it
+is AI that two companies say has already found weaknesses. The second is
+the words. The joint statement calls current AI "Super Intelligence",
+the NSA's statement speaks of "Frontier SI companies", and the NSA's
+advisory describes the agency's "super intelligence (SI) missions" (<a
+href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">the
+NSA's advisory</a>). The June order uses neither term. When a security
+agency names a mission after super intelligence, that is a fact about
+how the government now talks, and I record it as that. It is not
+evidence that today's AI is super intelligent, which the statements do
+not try to show and which nothing published this week shows.</p>
+<p>What to watch next: a technical account of the weaknesses, from the
+companies, NIST or the agencies, which would show how large they are;
+whether the government's 2030 and 2031 deadlines are brought forward (<a
+href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks">the
+executive order</a>); the browsers' deadlines in February and March 2027
+(<a
+href="https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/">SecurityWeek</a>);
+whether OpenAI's draft proposal for shared limits is published, and
+which measures it uses; and whether either California bill is introduced
+and passes.</p>
+<section class="post-record"><p class="rec"><a href="/#singularity">Part B of the singularity test</a> · <a href="/#singularity">part C of the singularity test</a> · <a href="/docs/amendments">every change, with its reason</a>.</p><p class="sources">Sources: <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener">NSA, CISA and the Office of the National Cyber Director, &quot;Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities&quot;, December 2nd, 2026</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener">NSA, &quot;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems&quot;, December 2nd, 2026</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" rel="noopener">NSA, &quot;Immediate Actions to Push Toward Post-Quantum&quot;, cybersecurity advisory, December 2026</a> · <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" rel="noopener">Joint statement on transition to post-quantum cryptography, December 2nd, 2026, as published by Anthropic</a> · <a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener">Anthropic and OpenAI, &quot;Joint statement from Anthropic and OpenAI on recent advances in cryptography&quot;, December 5th, 2026</a> · <a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/" rel="noopener">Lawrence Abrams, &quot;Anthropic, OpenAI confirm flaws in cryptography securing the internet&quot;, BleepingComputer, December 5th, 2026</a> · <a href="https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/" rel="noopener">Eduard Kovacs, &quot;OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256&quot;, SecurityWeek, December 7th, 2026</a> · <a href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks" rel="noopener">Executive Order 14412, &quot;Securing the Nation Against Advanced Cryptographic Attacks&quot;, June 22nd, 2026</a> · <a href="https://x.com/eastdakota/status/2128329678633287903" rel="noopener">Matthew Prince on X, December 2nd, 2026, with his replies</a> · <a href="https://x.com/elonmusk/status/2128358091607642482" rel="noopener">Elon Musk on X, December 2nd, 2026</a> · <a href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html" rel="noopener">Dustin Volz, Isabella Kwai and Ryan Mac, &quot;U.S. Agencies and Tech Giants Urge Cybersecurity Upgrades as A.I. Concerns Grow&quot;, The New York Times, December 3rd, 2026</a> · <a href="https://x.com/steph_palazzolo/status/2127541722674528702" rel="noopener">Stephanie Palazzolo on X, November 30th, 2026, on The Information&#x27;s report</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener">Anthropic, &quot;Four papers on lattices: a Lean 4 formalization&quot;, posted November 30th, 2026</a> · <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" rel="noopener">Jared Kaplan, &quot;Measuring model capabilities for pacing the frontier&quot;, Anthropic, December 4th, 2026</a> · <a href="https://thenextweb.com/news/sam-altman-eve-of-singularity-shared-ai-limits" rel="noopener">Ana-Maria Stanciuc, &quot;Sam Altman says the singularity is near and AI labs need shared limits&quot;, The Next Web, December 7th, 2026</a> · <a href="https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity" rel="noopener">Al Jazeera, &quot;OpenAI CEO Sam Altman says humanity &#x27;on the eve of the singularity&#x27;&quot;, December 7th, 2026</a> · <a href="https://www.nbcbayarea.com/news/local/bay-area-lawmakers-bills-self-improving-ai/4187370/" rel="noopener">NBC Bay Area, on two California senators&#x27; bills on AI that improves itself, December 7th, 2026</a> · <a href="https://www.aljazeera.com/news/2026/12/5/uk-spy-chief-urges-leaders-to-act-now-to-contain-risks-posed-by-ai" rel="noopener">Al Jazeera, &quot;UK spy chief urges leaders to act now to contain risks posed by AI&quot;, December 5th, 2026</a> · <a href="https://www.claymath.org/news/millennium-prize-problems-update/" rel="noopener">Clay Mathematics Institute, &quot;Millennium Prize Problems Update&quot;, December 4th, 2026</a> · <a href="https://manifold.markets/RemNi/will-we-get-agi-before-2030" rel="noopener">Manifold, &quot;Will we get AGI before 2030?</a> · <a href="https://agizeitgeist.com/data/aggregates.csv" rel="noopener">The weekly readings of the Manifold market, as a table</a> · <a href="https://agizeitgeist.com/status.json" rel="noopener">The singularity test&#x27;s status, as a table</a>.</p></section><p class="news-follow">Follow the news: <a href="/news/feed.xml">the feed</a> · <a href="https://x.com/SentHorizons" rel="noopener">@SentHorizons on X</a> · <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>.</p></article><nav class="side-news recent-news" aria-labelledby="recent-news-title"><div class="side-news-head"><h2 id="recent-news-title">Recent news</h2></div><ul class="side-news-list"><li><p class="side-news-meta"><time datetime="2026-12-10">10 December 2026</time></p><a class="side-news-title" href="/news/2026-12-10-anthropic-delays-its-next-model-and-the-last-week-of-november-in-ai/">Anthropic delays its next AI model, OpenAI asks for shared limits, and what the last week of November in AI changes on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-11-21">21 November 2026</time></p><a class="side-news-title" href="/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai/">A checked proof of the Riemann Hypothesis, Anthropic on the stock market, and what the week in AI changes on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-11-13">13 November 2026</time></p><a class="side-news-title" href="/news/2026-11-13-cotra-ai-nearly-doubling-ai-progress/">The forecaster Ajeya Cotra says AI is now nearly doubling the pace of AI progress, and her case is now on the AGI Zeitgeist</a></li><li><p class="side-news-meta"><time datetime="2026-10-21">21 October 2026</time></p><a class="side-news-title" href="/news/2026-10-21-tesla-starts-making-optimus-how-the-tracker-counts-robots/">Tesla has started making its Optimus robot. Here is how we will count robots doing real work</a></li><li><p class="side-news-meta"><time datetime="2026-10-19">19 October 2026</time></p><a class="side-news-title" href="/news/2026-10-19-the-claims-ledger-opens/">The tracker now follows what AI&#x27;s leaders say is coming, and how their dates move</a></li></ul><p class="side-news-foot"><a href="/news/">All news</a> · New here? <a href="/news/2026-10-18-start-here/">Start with where the test stands</a>.</p></nav></div>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div>
+<span class="footer-brand">AGI Zeitgeist Tracker</span>
+<p class="footer-tag">A dated record of what people expect from artificial general intelligence, with every quote linked to its source, and a test of whether the singularity has begun.</p>
+<p class="footer-links"><a href="/data/">Download the data</a><a href="/about/#method">Method and data</a><a href="/disagree/">Feedback</a><a href="/docs/singularity-entry-definition">Definitions</a><a href="/docs/amendments">Changelog</a></p>
+<p class="footer-meta">© 2026 <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>. Last built 10 December 2026 (version a74c124) from 946 expert statements, 103 measurements of AI and the economy and 395 community posts. Free to reuse with credit (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>); code under the MIT licence. Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href="https://agizeitgeist.com/">agizeitgeist.com</a>.</p>
+<p class="footer-parent"><a href="https://sentient-horizons.com/projects/" rel="noopener">A Sentient Horizons project.</a></p>
+</div></div></footer>
+<script>
+(function(){var h=document.querySelector('.site-header');var b=h&&h.querySelector('.nav-toggle');var m=document.getElementById('site-nav');
+if(b&&m){var so=function(o){h.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false');};
+b.addEventListener('click',function(){so(!h.classList.contains('nav-open'));});m.addEventListener('click',function(e){if(e.target.closest('a'))so(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>820)so(false);});}
+var t=document.querySelector('.theme-toggle');var meta=document.getElementById('theme-color-meta');var C={dark:'#111214',light:'#f2f1ec'};
+function sync(x){document.documentElement.dataset.theme=x;if(meta)meta.setAttribute('content',C[x]||C.light);}
+sync(document.documentElement.dataset.theme==='dark'?'dark':'light');
+if(t)t.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',n);}catch(e){}sync(n);});})();
+</script>
+</body>
+</html>
