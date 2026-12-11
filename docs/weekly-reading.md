@@ -579,8 +579,8 @@ Applied under A41 (rows taken in):
 
 - *Marcus, his newsletter posts of 2026-11-12 to 2026-11-24 and the Unusual Whales interview
   (uploaded 2026-11-24; the channel's own show, so it counts).* 19 rows kept
-  (`marcus-2026-29` to `-57`, with gaps) from 31 passages; his every-third count continues
-  (search log `marcus-155`) and removes no existing row. The other posts of 2026-11-10 to
+  (`marcus-2026-29` to `-59`, with gaps) from 31 passages; his every-third count continues
+  (search log `marcus-155`, redone the same day as the next block says) and removes no existing row. The other posts of 2026-11-10 to
   2026-12-07 are about share prices, Nvidia and politics, and give no row.
 - *Ng, The Batch letters of 2026-11-06, 2026-11-13, 2026-11-27 and 2026-12-04, and his
   Bloomberg Tech interview of 2026-09-17 (Bloomberg's own channel).* 7 rows (`ng-2026-04` to
@@ -595,7 +595,8 @@ Applied under A41 (rows taken in):
   post of 2026-11-28, taken in the same day); `-01`, `-05` and `-08` are tagged as kept by the
   count.
 - *Amodei, essay "We Must Pace the Frontier, Part 2" (2026-11-30) and a post on X of
-  2026-11-25.* 7 rows (`amodei-2026-17` to `-22`); his count continues (`amodei-137`). No dated
+  2026-11-25.* 7 rows (`amodei-2026-17` to `-23`, without `-18`); his count continues (`amodei-137`, redone the same
+  day). No dated
   forecast passes the claims ledger's admission rule; one set of undated words goes to the claims
   page ("surpassing human capabilities in domain after domain").
 - *Kokotajlo, interview on The Roman Forum (2026-11-24, the host's own channel).* 32 rows
@@ -610,13 +611,14 @@ Applied under A41 (rows taken in):
   six years", marked as having no test anyone could check, because "huge" sets no size) and one
   set of undated words.
 - *Hanson, the Y Combinator debate "Should We Slow Down AI?" (2026-11-19, the organiser's own
-  channel).* 13 rows (`hanson-2026-07` to `-19`). The first count for his 2026 (`hanson-095`)
+  channel).* 14 rows (`hanson-2026-07` to `-23`, with gaps). The first count for his 2026 (`hanson-095`, redone
+  the same day)
   removes `hanson-2026-04` and `-06` (blog post of 2026-11-08); `-06` and the debate row `-10`
   make the same proposal (about $100 billion of liability insurance), and the count keeps the
   later one. His post of 2026-12-06 is about method and gives no claim of his own, so no row.
-- *Russell, interview on Jon Hernández's channel (2026-09-18, the host's own).* 22 rows
-  (`russell-2026-02a` to `-21`), his first since 2026-01-13; first count for his 2026
-  (`russell-140`), which tags `russell-2026-01` as kept by the count. The first Whisper run
+- *Russell, interview on Jon Hernández's channel (2026-09-18, the host's own).* 25 rows
+  (`russell-2026-02a` to `-30`, with gaps), his first since 2026-01-13; first count for his 2026
+  (`russell-140`, redone the same day), which tags `russell-2026-01` as kept by the count. The first Whisper run
   failed from about 0:39 to 1:43, so that stretch was transcribed again on its own.
 - *Tegmark, Democracy Now! interview of 2026-07-30, from the programme's own transcript.* 13 rows
   (`tegmark-2026-01` to `-11`), his first since 2025-06-03; first count for his 2026
@@ -627,7 +629,8 @@ Applied under A41 (rows taken in):
   Finanza, 2026-10-27) and tags `floridi-2026-01` as kept by the count.
 - *Suleyman, Axios's two articles on its interview (2026-12-01 and 2026-12-02), read from the
   Internet Archive's copies because axios.com refuses automated fetches.* 4 rows
-  (`suleyman-2026-33` to `-38`, with gaps); his count continues (`suleyman-097`).
+  (`suleyman-2026-34` to `-39`, with gaps); his count continues (`suleyman-097`, redone the same
+  day).
 - *LeCun, his post on X of 2026-11-22 answering Musk ("a rather strange kind of
   superintelligence").* 2 rows (`lecun-2026-26a` and `-26b`), the 19th passage of his count as
   redone on 2026-12-11, a kept place (`lecun-150`).
@@ -758,7 +761,31 @@ Q2.5 section counts"):**
   session that can capture YouTube's own captions. They are not in this intake.
 - *Passages only about what should be done.* Confirmed: a passage only about what should be done,
   with no capability, timing or consequence in view, is not counted in the every-third count.
-  The counts in this intake were checked against this reading. REGULATION_RESULT
+  A passage counts if any capability, timing or consequence of AI is in view, even when
+  its main point is policy, and a doubtful passage counts. Every count in this intake was checked
+  against that reading on 2026-12-11, and six were redone:
+  - Amodei (`amodei-137`): his post's opening on who should govern AI is not counted, so
+    `amodei-2026-18` comes out and `amodei-2026-23` (misuse and loss of control) goes in.
+  - Marcus (`marcus-155`): two passages on what companies and Congress should do are not
+    counted. So `marcus-2026-38`, `-45`, `-51` and `-56` come out, and `-41`, `-46`, `-53` and
+    `-59` go in.
+  - Suleyman (`suleyman-097`): "If we can't align it, we should not build it" is not counted.
+    So `suleyman-2026-33` and `-38` come out, and `-34` and `-39` go in.
+  - Hanson (`hanson-095`) and Russell (`russell-140`): their intakes had left out passages that
+    were mainly about policy but had a consequence of AI in view, such as Hanson's "militaries in
+    the world are quite eager to use and apply AI" and Russell's "a system that's going to destroy
+    the world". Those now count. For Hanson, `hanson-2026-15`, `-16` and `-19` come out and `-20`
+    to `-23` go in. For Russell, `russell-2026-14`, `-15` and `-17` to `-20` come out and `-22` to
+    `-30` go in.
+  - Tegmark (`tegmark-087`) is unchanged: his two answers on treating AI companies like other
+    industries each name a harm of AI.
+  Each new row was coded a second time blind, with the differences in its notes. No row that
+  was on the site before this intake is removed by the recount. Three close calls stay counted:
+  Mollick's `mollick-2026-02` (how far organisations should take people out of the work), Ng's
+  answer at 03:58 of his Bloomberg interview (who is liable, with "It is a normal technology") and
+  Kai-Fu Lee's `kaifulee-2026-12` (governments taking over a model, inside an answer on whether
+  reaching AGI first wins everything). Each also says something about what AI is or will do, so
+  each counts.
 - *Smaller points.* Altman's "people realize" stays off the claims page. Kai-Fu Lee's "40%" is
   not a claim. The byline in the text, not a newsletter's author field, decides who leads.
   Full passes of Mollick's and Kai-Fu Lee's other sources are later tasks.
