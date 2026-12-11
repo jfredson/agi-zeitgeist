@@ -36,9 +36,9 @@ I think robots matter here because most of the economy is still physical. Goods 
 
 ## How we will treat it
 
-The score does not change. The economy part is still scored on the World Bank's figure alone, and nothing a company says about robots moves it ([the rules of the test](/docs/singularity-entry-definition)).
+The score does not change. The economy part is still scored on the World Bank's figure alone, and nothing a company says about robots moves it ([the rules of the test](/method/singularity-test/)).
 
-Beside the score, I will now show measured evidence that machines are doing paid physical work. It goes in a table under the economy part, the way the AI-research part already shows figures that are not scored ([the change, A33](/docs/amendments)). Three kinds of figure go in that table, each marked for what it is:
+Beside the score, I will now show measured evidence that machines are doing paid physical work. It goes in a table under the economy part, the way the AI-research part already shows figures that are not scored ([the change, A33](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md#a33-machines-doing-paid-physical-work-are-shown-beside-part-d-not-scored)). Three kinds of figure go in that table, each marked for what it is:
 
 - **A count made by someone other than the robot's maker.** That means a trade body's census, a government survey or a regulator's register. The [International Federation of Robotics](https://en.wikipedia.org/wiki/International_Federation_of_Robotics), for example, counted 542,000 factory robots installed around the world in 2024. It does not yet count humanoid robots on their own ([its report for 2024](https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years)).
 - **A customer's own published figures**, such as hours of work or tasks done by robots in its operations, in an annual report or a filing.

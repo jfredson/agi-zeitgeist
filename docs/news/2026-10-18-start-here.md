@@ -7,9 +7,9 @@ sources:
   - label: The numbers as they stand
     url: https://agizeitgeist.com/status.json
   - label: The test's rules
-    url: https://agizeitgeist.com/docs/singularity-entry-definition
+    url: https://agizeitgeist.com/method/singularity-test/
   - label: Every dated change to the method
-    url: https://agizeitgeist.com/docs/amendments
+    url: https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md
 ---
 
 For decades people have argued about whether machines will one day outrun us. The singularity is the name for that moment: machines getting smarter so quickly that the world changes faster than anyone can keep up with. The step before it is artificial general intelligence, or AGI, a machine that can do most of the thinking work a person can. Some say it is decades away, some say it is already starting, and the trouble is agreeing on what would count as an answer.
@@ -20,7 +20,7 @@ The talk has moved a long way. [Geoffrey Hinton](https://en.wikipedia.org/wiki/G
 
 ## Why the Test Needs Four Parts
 
-Each of the classic descriptions of the singularity, taken alone, gives false alarms. A fast decade in any industry looks like runaway progress. A company can say its AI now does its own research, and nobody outside can check. Every new technology makes old forecasts look foolish, the internet included. So the test asks for several signs at once, and adds one that is measured outside the AI world: whether the world's economy has started growing far faster than it ever has. I set the line each part has to cross [on 8 October 2026](/docs/singularity-entry-definition), before looking at where the numbers stood, so that I could not move the lines to suit the answer.
+Each of the classic descriptions of the singularity, taken alone, gives false alarms. A fast decade in any industry looks like runaway progress. A company can say its AI now does its own research, and nobody outside can check. Every new technology makes old forecasts look foolish, the internet included. So the test asks for several signs at once, and adds one that is measured outside the AI world: whether the world's economy has started growing far faster than it ever has. I set the line each part has to cross [on 8 October 2026](/method/singularity-test/), before looking at where the numbers stood, so that I could not move the lines to suit the answer.
 
 The four parts each come from a well-known thinker:
 
@@ -39,13 +39,13 @@ If current trends simply continued, AI's share of the research would cross its l
 
 ## The Most Interesting News So Far
 
-**The pace part has lost its source.** A check of the sources on 16 October 2026 found that [METR's page of measurements](https://metr.org/time-horizons/) now says it is no longer actively updated, as of 8 September 2026. METR also says its tests cannot measure jobs longer than 16 hours, and the best AI has already passed that. Without a replacement, the pace part will soon have nothing current to measure. The test's rules say a replacement must be named first, with a stretch of time where old and new overlap so they can be compared. On 17 October 2026 I wrote to METR to ask whether a new version is planned, and if not, which public measure they would point to. No answer is on the record yet ([every dated change to the method](/docs/amendments)).
+**The pace part has lost its source.** A check of the sources on 16 October 2026 found that [METR's page of measurements](https://metr.org/time-horizons/) now says it is no longer actively updated, as of 8 September 2026. METR also says its tests cannot measure jobs longer than 16 hours, and the best AI has already passed that. Without a replacement, the pace part will soon have nothing current to measure. The test's rules say a replacement must be named first, with a stretch of time where old and new overlap so they can be compared. On 17 October 2026 I wrote to METR to ask whether a new version is planned, and if not, which public measure they would point to. No answer is on the record yet ([every dated change to the method](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md)).
 
-**The economy is the part that keeps the test honest.** I also [ran the test on the years 1995 to 2019](/docs/backward-test-method), years when the test ought to say no, to see whether it would give a false alarm. It did not, but only because of the economy. The pace measure only starts in 2019, so I used a rougher stand-in for it, and the stand-in would have crossed the pace line on its own in 2014. I added the economy part on 8 October 2026 because it is the only part measured outside the AI field, knowing that it reacts years after the technology and so will usually be the part furthest behind. It is what stops the test from finding a singularity that exists only on paper.
+**The economy is the part that keeps the test honest.** I also [ran the test on the years 1995 to 2019](/method/singularity-test/#tried-on-the-past), years when the test ought to say no, to see whether it would give a false alarm. It did not, but only because of the economy. The pace measure only starts in 2019, so I used a rougher stand-in for it, and the stand-in would have crossed the pace line on its own in 2014. I added the economy part on 8 October 2026 because it is the only part measured outside the AI field, knowing that it reacts years after the technology and so will usually be the part furthest behind. It is what stops the test from finding a singularity that exists only on paper.
 
 ## How to Follow It
 
-Every Monday morning, from 19 October 2026, a scheduled check reads the past week from the site's sources. It can add new figures and flag things for me to decide, but it never changes how anything is scored ([how the weekly check works](/docs/weekly-reading)). When it finds something that moves a number you follow, I will write it up here and say why it matters, and a quiet week gets no post. [The method](/about/#method) says how the record was built and who did what. Think a number here is wrong? [Here's how to tell me, and what happens next](/disagree/).
+Every Monday morning, from 19 October 2026, a scheduled check reads the past week from the site's sources. It can add new figures and flag things for me to decide, but it never changes how anything is scored ([how the weekly check works](/method/keeping-current/#the-weekly-search)). When it finds something that moves a number you follow, I will write it up here and say why it matters, and a quiet week gets no post. [The method](/about/#method) says how the record was built and who did what. Think a number here is wrong? [Here's how to tell me, and what happens next](/disagree/).
 
 ## What to Watch For
 

@@ -11,4 +11,4 @@ labels: measure
 
 **Why**, in a few sentences:
 
-How this gets folded in: the test's measures and lines were fixed before the numbers were looked at, so a change is a dated amendment with its reason, never a quiet edit; a new reading is a row added with its source. See agizeitgeist.com/docs/singularity-entry-definition and agizeitgeist.com/disagree/.
+How this gets folded in: the test's measures and lines were fixed before the numbers were looked at, so a change is a dated amendment with its reason, never a quiet edit; a new reading is a row added with its source. See agizeitgeist.com/method/singularity-test/ and agizeitgeist.com/disagree/.

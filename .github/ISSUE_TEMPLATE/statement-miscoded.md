@@ -11,4 +11,4 @@ labels: statement
 
 **What it should say**, with the source where the words are:
 
-How this gets folded in: a row is corrected in the record with a dated note in `notes` that cites this issue; the search log keeps the search that found it. The codebook says how each field is read: agizeitgeist.com/docs/codebook. See agizeitgeist.com/disagree/.
+How this gets folded in: a row is corrected in the record with a dated note in `notes` that cites this issue; the search log keeps the search that found it. The codebook says how each field is read: agizeitgeist.com/method/statements/. See agizeitgeist.com/disagree/.
