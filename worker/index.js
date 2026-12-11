@@ -7,8 +7,9 @@ const MAIN = "agizeitgeist.com";
 // so no link breaks. The news post on the lead-author rule (amendment A37) went up on 2026-11-20,
 // was retitled the same evening, and was then taken off the site on John's ruling that the rule is
 // part of settling the first version of the method, not news. Its addresses, and its cards, now
-// forward to the rule itself on the amendments page.
-const RULE = "/docs/amendments#a37-only-the-lead-author-of-a-jointly-written-piece-is-recorded";
+// forward to the rule itself, now on the method page on keeping the record up to date (2026-12-11; it was the
+// rule's entry on the amendments page until that page left the site).
+const RULE = "/method/keeping-current/#pieces-written-by-several-people";
 const MOVED = {
   "/news/2026-11-20-a-jointly-written-piece-now-counts-only-for-its-lead-author/": RULE,
   "/news/2026-11-20-a-jointly-written-piece-now-counts-only-for-its-lead-author-card.png": RULE,
@@ -22,6 +23,34 @@ const MOVED = {
     "/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai-card.png",
 };
 
+// The working documents (docs/*.md) were published under /docs/ until 2026-12-11, when they left the site for
+// the repository and plain pages on how the site works took their place under /method/. Every old /docs/
+// address forwards for good: a document with a matching method page goes there, and any other goes to the
+// file in the repository. /docs/amendments is a small page in the site itself (site/docs/amendments/), because
+// three lists it carried moved to a method page and only the browser knows which one a link asked for.
+const REPO = "https://github.com/jfredson/agi-zeitgeist";
+const DOCS_MOVED = {
+  "": "/method/",
+  "singularity-entry-definition": "/method/singularity-test/",
+  "backward-test-method": "/method/singularity-test/#tried-on-the-past",
+  "methodology-v2": "/method/statements/",
+  "methodology": "/method/statements/",
+  "codebook": "/method/statements/",
+  "claims-ledger-method": "/method/leaders/",
+  "tip-intake": "/method/keeping-current/#statements-i-send-in",
+  "weekly-reading": "/method/keeping-current/#the-weekly-search",
+  "weekly-reading-prompt": "/method/keeping-current/#the-weekly-search",
+  "README": REPO + "#readme",
+};
+
+function oldDoc(pathname) {
+  const rest = pathname.slice("/docs/".length).replace(/\/+$/, "").replace(/\.html$/, "");
+  if (rest === "amendments") return pathname === "/docs/amendments/" ? null : "/docs/amendments/";
+  if (rest in DOCS_MOVED) return DOCS_MOVED[rest];
+  if (/\.[a-z0-9]+$/i.test(rest)) return `${REPO}/blob/main/docs/${rest}`; // a table or other file, as it was
+  return `${REPO}/blob/main/docs/${rest}.md`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -30,6 +59,10 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const path = url.pathname.endsWith(".png") || url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+    if (url.pathname === "/docs" || url.pathname.startsWith("/docs/")) {
+      const to = oldDoc(url.pathname === "/docs" ? "/docs/" : url.pathname);
+      if (to) return Response.redirect(new URL(to, url.origin).toString(), 301);
+    }
     if (MOVED[path]) {
       return Response.redirect(new URL(MOVED[path], url.origin).toString(), 301);
     }

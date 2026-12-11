@@ -12,8 +12,8 @@ values live in docs/singularity-entry-thresholds.json. `score()` turns the readi
 the four gauges, the progress number (the smallest gauge) and the status. Leg B has no
 ledger yet and is shown as not yet measurable.
 
-Also renders every Markdown document under docs/ (plus the README) to site/docs/ with
-pandoc, and copies the CSV data to site/data/, so the public page never links into the
+Also renders the pages on how the site works (pages/*.md) to site/method/ with pandoc
+(the working documents in docs/ stay in the repository and are no longer published), and copies the CSV data to site/data/, so the public page never links into the
 private repository.
 
     .venv/bin/python scripts/site.py
@@ -503,7 +503,7 @@ NAV_PRIMARY = [("/#belief", "Zeitgeist"), ("/#singularity", "Singularity"), ("/c
 # "Family" ends the lighter tier on every tracker and links to the family's Projects page (John, 2026-10-17; tracker pattern rule 4.9).
 NAV_SECONDARY = [("https://sentient-horizons.com/projects/", "Family")]
 FOOTER_LINKS = [("/data/", "Download the data"), ("/about/#method", "Method and data"), ("/disagree/", "Feedback"),
-                ("/docs/singularity-entry-definition", "Definitions"), ("/docs/amendments", "Changelog")]
+                ("/method/", "How it works"), ("https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md", "Changelog")]
 
 THEME_SCRIPT = """<script>
 (function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -762,13 +762,13 @@ def render_news(built, commit):
         record_line = ""
         if fm.get("kind") != "start-here":
             # Plain names for what each record is (John, 2026-10-20: no bare amendment numbers under a post); the links stay.
-            parts = [f'<a href="/docs/amendments">{esc((RECORD_NAMES.get(r, "why this changed")[:1].upper() + RECORD_NAMES.get(r, "why this changed")[1:]) if i == 0 else RECORD_NAMES.get(r, "why this changed"))}</a>' if re.match(r"^A\d+$", r)
+            parts = [f'<a href="{esc(record_url(r))}">{esc((RECORD_NAMES.get(r, "why this changed")[:1].upper() + RECORD_NAMES.get(r, "why this changed")[1:]) if i == 0 else RECORD_NAMES.get(r, "why this changed"))}</a>' if re.match(r"^A\d+$", r)
                      else f'<a href="/#singularity">{"Part" if i == 0 else "part"} {esc(r)} of the singularity test</a>' if r in "ABCD" else esc(r) for i, r in enumerate(records)]
             srcs = fm.get("sources") or []
             srcs = fm.get("sources") or []
             src_html = " · ".join('<a href="%s" rel="noopener">%s</a>' % (esc(x.get("url", "")), esc(x.get("label", ""))) for x in srcs)
             record_line = ('<section class="post-record">' +
-                           ('<p class="rec">%s · <a href="/docs/amendments">every change, with its reason</a>.</p>' % " · ".join(parts) if parts else "") +
+                           ('<p class="rec">%s · <a href="%s">every change, with its reason</a>.</p>' % (" · ".join(parts), AMENDMENTS_URL) if parts else "") +
                            ('<p class="sources">Sources: %s.</p>' % src_html if srcs else "") +
                            "</section>")
         card = f"/news/{p['slug']}-card.png" if (out_root / f"{p['slug']}-card.png").exists() else None
@@ -792,7 +792,7 @@ def render_news(built, commit):
             f'<h3><a href="/news/{p["slug"]}/">{esc(p["fm"]["title"])}</a></h3><p>{esc(p["fm"].get("summary", ""))}</p></li>' for p in dated) + "</ul>"
     else:
         items += '<p class="empty">No post yet. The first is written the day something of note moves.</p>'
-    foot = ('<p class="news-foot">Every change to the method and the record, including the ones no post explains, is in <a href="/docs/amendments">the changelog</a>. '
+    foot = ('<p class="news-foot">Every change to the method and the record, including the ones no post explains, is in <a href="' + AMENDMENTS_URL + '">the changelog</a>. '
             'The weekly readings are in <a href="https://github.com/jfredson/agi-zeitgeist/tree/main/data/readings" rel="noopener">the public record</a>. </p>' + '<p class="news-follow">Follow the news: <a href="/news/feed.xml">the feed</a> · <a href="https://x.com/SentHorizons" rel="noopener">@SentHorizons on X</a> · <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>.</p>')
     lede = ("A post is written only when a weekly reading or a ruling changes something a reader would want explained: a new measurement on one of the four parts, "
             "the headline moving, a claim added to the ledger or settled, the method changed. Each post says what happened, where the record is, what it changes on this site, and what it does not mean.")
@@ -873,7 +873,7 @@ SEARCH_TITLES: dict[str, tuple[str, str | None]] = {
     "/claims/": ("AGI predictions from AI company leaders, dated and sourced",
                  "What the heads of the AI companies say about when AGI will arrive, quote by quote with dates, "
                  "set beside the forecasts of academic researchers."),
-    "/docs/singularity-entry-definition": ("Are we in the singularity? A measurable definition",
+    "/method/singularity-test/": ("Are we in the singularity? A measurable definition",
                                            "The four things that would all have to be true, and stay true for a year, "
                                            "for the AGI Zeitgeist to say we are entering the singularity, and how each is measured."),
     "/data/": ("AGI forecasts dataset: download the data (CSV)",
@@ -891,17 +891,11 @@ SEARCH_TITLES: dict[str, tuple[str, str | None]] = {
         ("A checked proof of the Riemann Hypothesis, and the week in AI", None),
 }
 
-# The working documents under /docs/ stay public, linked from the About page and readable by anyone
-# checking the work, but are kept out of search results: each carries a "noindex" tag and is left
-# out of the sitemap. Most are internal records (review notes, coding briefs, rule trials) that a
-# searcher would leave at once. These four method documents stay in search, because a stranger
-# could use them. Agreed by John 2026-11-27 ("keep them public but out of search").
-SEARCH_DOCS = {"/docs/methodology-v2", "/docs/singularity-entry-definition",
-               "/docs/claims-ledger-method", "/docs/weekly-reading"}
-
-
+# Every page the shell wraps is in search. Until 2026-12-11 the working documents were published under
+# /docs/ and kept out of search (John, 2026-11-27); they are no longer published, and the pages on how
+# the site works (/method/) replace them.
 def in_search(path):
-    return not path.startswith("/docs/") or path in SEARCH_DOCS
+    return True
 
 
 def shell(title, description, body, built, commit, *, canonical_path="/", backdrop=False, eyebrow=None, h1=None, lede=None, active=None, image=None):
@@ -986,62 +980,71 @@ def shell(title, description, body, built, commit, *, canonical_path="/", backdr
 
 
 # ----------------------------------------------------------------------------- docs and data
-# One plain line saying what each document the site links to is, shown in its preface.
-DOC_PURPOSE = {
-    "singularity-entry-definition": "The rules that decide whether the singularity has started, and the record of how they were fixed.",
-    "singularity-entry-definition-draft-2026-10-07": "The first draft of the rules for the singularity test, kept unchanged; the adopted rules are in a separate document.",
-    "amendments": "Every change to how the record is kept, with its date and the reason for it.",
-    "methodology-v2": "How the record is kept: who is tracked, what is collected, and how it is sorted.",
-    "methodology": "The first version of how the record is kept, replaced by version 2 and kept as the record of where the project started.",
-    "codebook": "The rules for sorting each statement by what it says, with examples.",
-    "README": "An overview of the project and of every file in it, written for people working on it.",
-    "2026-09-30-kickoff": "The plan the project started from.",
-    "claims-ledger-method": "The rules for the record of what the industry's leaders predict: who is on it, which predictions get in, how each is dated, what it says arrives, their undated words, and the small note once a date has passed.",
-    "claims-ledger-proposal-2026-10-17": "The proposal the claims ledger was adopted from, with the decisions behind it and the rulings made on it.",
-    "claims-ledger-seed-2026-10-17": "The list of 79 dated claims found for the proposal, each with its source and a proposed verdict; a working list, not the record.",
-}
+# ----------------------------------------------------------------------------- method pages
+# The pages on how the site works, written for a stranger (2026-12-11). Until then every Markdown file in docs/
+# was published under /docs/ as a working document, with its history, file paths and change numbers; John read
+# the claims-ledger method page that day and chose reader pages instead, with the working files kept in the
+# repository only. Each page is one Markdown file in pages/ with a short frontmatter (title, description, slug),
+# rendered with pandoc to /method/<slug>/; /method/ lists them. Old /docs/ addresses are forwarded by
+# worker/index.js. The lists written from the data (statements from tips, searches added, pieces the person did
+# not lead) are added to the end of the "kept up to date" page, where the old changelog page carried them.
+PAGES_DIR = ROOT / "pages"
+METHOD_ORDER = ["singularity-test", "statements", "leaders", "keeping-current"]
+WORKING_FILES = f"{REPO}/tree/main/docs"
+AMENDMENTS_URL = f"{REPO}/blob/main/docs/amendments.md"
+
+
+def text_date(value):
+    """A date as public prose spells it, at the precision the record holds: "October 21st, 2026",
+    "October 2026" or "2026"."""
+    value = str(value)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return prose_date(value)
+    if re.fullmatch(r"\d{4}-\d{2}", value):
+        return f"{date.fromisoformat(value + '-01'):%B %Y}"
+    return value
 
 
 def not_lead_author_list():
-    """The amendments page's list of statements and claims kept out of every figure because they come from a piece
-    written jointly with others that the person did not lead (amendment A37, John 2026-11-20). Written from the data."""
+    """The statements and predictions kept out of every figure because they come from a piece written jointly
+    with others that the person did not lead (amendment A37, John 2026-11-20). Written from the data."""
     rows = [r for r in read("statements.csv", all_rows=True) if "not_lead_author" in cs.note_tags(r)]
     claims = [c for c in load_claims(all_claims=True) if c.get("not_lead_author")]
     names = {r["speaker_id"]: r["name"] for r in read("speakers.csv")}
     head = ('<h2 id="not-the-lead-author">Kept, not counted: pieces the person did not lead</h2>'
-            '<p>A piece written jointly with others counts as one person\'s own words only when that person is its lead, '
-            'first-named author (amendment A37). These come from pieces where the person on the panel was a co-author but not the lead. '
-            'They stay in the downloadable tables and are listed here, but no figure, count or chart uses them.</p>')
+            '<p>These statements and predictions come from pieces written jointly with others in which the person '
+            'was a co-author but not the lead, first-named author. They stay in the downloadable tables, marked, '
+            'but no figure, count or chart uses them.</p>')
     if not rows and not claims:
         return head + "<p>None at present.</p>"
-    items = "".join(f'<li><code>{esc(r["statement_id"])}</code>, {esc(names.get(r["speaker_id"], r["speaker_id"]))}, '
-                    f'{esc(r["date"])}: {esc(r["claim_summary"])} <a href="{esc(r["source_url"])}">Source</a>.</li>'
+    items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
+                    f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
                     for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
-    items += "".join(f'<li>Prediction <code>{esc(c["id"])}</code>, {esc(names.get(c["speaker_id"], c["speaker_id"]))}, '
-                     f'{esc(str(c["when"]))}: {esc(c["prediction"])} <a href="{esc(c["source_url"])}">Source</a>.</li>'
+    items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
+                     f'{esc(c["prediction"])} <a href="{esc(c["source_url"])}" rel="noopener">Source</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
     return head + f"<ul>{items}</ul>"
 
 
 def added_from_tips():
-    """The changelog's list of statements and claims that came in by tip (docs/tip-intake.md). Since amendment
-    A32 (John, 2026-10-21) they count in every figure like any other row; this list is where a reader sees
-    which they are, and how many each person has. Written from the data at each build."""
+    """Every statement and prediction that came in by tip, and how many each person has. Since amendment A32
+    (John, 2026-10-21) they count in every figure like any other row; this list is where a reader sees which
+    they are. Written from the data at each build."""
     rows = [r for r in read("statements.csv") if cs.from_tip(r)]
     claims = [c for c in load_claims() if c.get("from_tip")]
     names = {r["speaker_id"]: r["name"] for r in read("speakers.csv")}
     head = ('<h2 id="added-from-a-tip">Added from a tip</h2>'
-            '<p>Statements I came across and sent in myself, rather than ones the regular searches found '
-            '(<a href="tip-intake.html">tip intake</a>). Since 21 October 2026 they count in every figure like any other '
-            'statement; from 26 October 2026 every person on the panel is searched every week, so that what I happen to read does not '
-            'decide who is heard. The list says which they are, so anyone can check whether my reading tilts the record.</p>')
+            '<p>Statements and predictions I came across and sent in myself, rather than ones the regular searches found. '
+            'They count in every figure like any other. The list says which they are, so anyone can check whether my '
+            'reading tilts the record.</p>')
     if not rows and not claims:
-        return head + "<p>None at present.</p>"
-    items = "".join(f'<li><code>{esc(r["statement_id"])}</code>, {esc(names.get(r["speaker_id"], r["speaker_id"]))}, '
-                    f'{esc(r["date"])}: {esc(r["claim_summary"])} <a href="{esc(r["source_url"])}">Source</a>.</li>'
+        return head + "<p>None at present.</p>" + searches_added()
+    items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
+                    f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
                     for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
-    items += "".join(f'<li>Prediction <a href="/claims/#{esc(c["id"])}">{esc(c["id"])}</a>, {esc(names.get(c["speaker_id"], c["speaker_id"]))}, '
-                     f'{esc(str(c["when"]))}: {esc(c["prediction"])}</li>' for c in sorted(claims, key=lambda c: str(c["when"])))
+    items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
+                     f'{esc(c["prediction"])} <a href="/claims/#{esc(c["id"])}">On the claims page</a>.</li>'
+                     for c in sorted(claims, key=lambda c: str(c["when"])))
     per = {}
     for r in rows:
         per[r["speaker_id"]] = per.get(r["speaker_id"], 0) + 1
@@ -1050,67 +1053,87 @@ def added_from_tips():
 
 
 def searches_added():
-    """The changelog's list of searches added because the searches missed a tip (data/added_searches.csv;
-    amendment A32 item 4, John's ruling of 2026-10-21: "Yes, apply them automatically")."""
+    """The searches added because the regular searches missed a tip (data/added_searches.csv; amendment A32
+    item 4, John's ruling of 2026-10-21). The tip behind each is named by its person and date, not its id."""
     path = DATA / "added_searches.csv"
     rows = read("added_searches.csv") if path.exists() else []
     head = ('<h2 id="searches-added-from-tips">Searches added from tips</h2>'
-            '<p>When the regular searches miss something I sent in, one better search is added, worded for anyone, '
-            'and from the next weekly search it is run for every person on the panel, not only the person in the tip. '
-            'Searches are only ever added, never taken away. Each is in <a href="../data/added_searches.csv">a table</a>, '
-            'and every time it is run is in <a href="../data/search_log.csv">the search log</a>.</p>')
+            '<p>Each search added because the regular searches missed something I sent in. Every one is run for '
+            'every person on the panel from the week after it was added. They are also in '
+            '<a href="/data/added_searches.csv">a table</a>, and every time one is run is in '
+            '<a href="/data/search_log.csv">the search log</a>.</p>')
     if not rows:
         return head + "<p>None yet.</p>"
-    items = "".join(f'<li>{esc(long_date(r["added_on"]))}: <code>{esc(r["query"])}</code>. {esc(r["what_it_reaches"])} '
-                    f'Prompted by the tip behind {esc(r["prompted_by"].replace(";", ","))}.</li>' for r in rows)
+    names = {r["speaker_id"]: r["name"] for r in read("speakers.csv")}
+    said = {r["statement_id"]: (r["speaker_id"], r["date"]) for r in read("statements.csv", all_rows=True)}
+    said.update({c["id"]: (c["speaker_id"], c["when"]) for c in load_claims(all_claims=True)})
+
+    def tip(ids):
+        found = [said[i.strip()] for i in ids.split(";") if i.strip() in said]
+        return "; ".join(sorted({f"{names.get(s, s)}, {text_date(d)}" for s, d in found})) or "a tip"
+    items = "".join(f'<li>{esc(prose_date(r["added_on"]))}: <code>{esc(r["query"])}</code>. {esc(r["what_it_reaches"])} '
+                    f'Prompted by the tip of {esc(tip(r["prompted_by"]))}.</li>' for r in rows)
     return head + f"<ul>{items}</ul>"
 
 
-def render_docs(built, commit):
-    """Render every Markdown document to site/docs/ with pandoc, in the shared shell, rewriting links between them."""
-    out_root = SITE / "docs"
+def method_frontmatter(text):
+    """The title, description and slug of a method page, and its Markdown body."""
+    head, body = text[4:].split("\n---\n", 1)
+    meta = dict(line.split(": ", 1) for line in head.strip().splitlines())
+    return meta, body
+
+
+def render_method(built, commit):
+    """Render the method pages in pages/ to site/method/<slug>/, and the list of them to site/method/."""
+    out_root = SITE / "method"
     if out_root.exists():
         shutil.rmtree(out_root)
     out_root.mkdir()
-    # Session handoff notes are instructions from one working session to the next, not part of
-    # the record, so they stay in the repository and off the public site (John, 2026-10-08).
-    sources = sorted(p for p in DOCS.rglob("*.md") if not p.name.startswith("handoff-") and "news" not in p.relative_to(DOCS).parts) + [ROOT / "README.md"]
-    n = 0
-    for src in sources:
-        rel = src.relative_to(ROOT) if src.name != "README.md" else Path("docs/README.md")
-        rel = Path(*rel.parts[1:])  # drop the leading docs/
-        dst = out_root / rel.with_suffix(".html")
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        depth = len(rel.parts) - 1
-        up = "../" * depth
-        body = subprocess.check_output(["pandoc", "-f", "gfm", "-t", "html5", str(src)], text=True)
-        body = re.sub(r'href="([^"#]*?)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', body)
-        body = re.sub(r'href="(?:\.\./)*docs/', f'href="{up}', body)
-        body = re.sub(r'href="(?:\.\./)*data/', f'href="{up}../data/', body)
-        body = re.sub(r'href="(?:\.\./)*site/', f'href="{up}../', body)
-        body = re.sub(r'src="(?:\.\./)*site/', f'src="{up}../', body)
-        body = re.sub(r'href="(?:\.\./)*scripts/([^"]+)"', lambda m: f'href="{REPO}/blob/main/scripts/{m.group(1)}"', body)
-        body = re.sub(r'href="LICENSE(-DATA)?"', lambda m: f'href="{up}../data/LICENSE{m.group(1) or ""}.txt"', body)
-        title = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
-        title = re.sub("<[^>]+>", "", title.group(1)) if title else rel.stem
-        folder = {"vanguard": "Online communities pilot", "reviews": "Outside review", "amendments": "Amendment",
-                  "panel-evidence-2026-10": "Panel evidence", "feasibility": "Feasibility check"}.get(rel.parts[0] if depth else "", "Document")
-        note = f'<p class="cite">Rendered from <code>{esc(str(src.relative_to(ROOT)))}</code> at version {esc(commit)}.</p>'
-        if rel.as_posix() == "amendments.md":
-            body += added_from_tips() + not_lead_author_list()
-        what = DOC_PURPOSE.get(rel.with_suffix("").as_posix(), "")
-        preface = ('<div class="status"><strong>A working document.</strong> ' + (what + ' ' if what else '') +
-                   'It is one of the documents the site is built from, published as it is written for anyone checking the work, '
-                   'and it uses the project\'s own shorthand. The plain account of the same material is on the <a href="/">home page</a>.</div>')
-        page = shell(f"{title} | {SITE_TITLE}", f"{title}: a document of the {SITE_TITLE}.", f'{preface}<div class="prose narrow document">{body}{note}</div>',
-                     built, commit, canonical_path=f"/docs/{rel.with_suffix('').as_posix()}", eyebrow=folder, h1=title)
-        dst.write_text(page, encoding="utf-8")
-        n += 1
-    for src in DOCS.rglob("*.csv"):  # evidence tables the documents link to
-        dst = out_root / src.relative_to(DOCS)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-    return n
+    pages = {}
+    for src in sorted(PAGES_DIR.glob("*.md")):
+        meta, body = method_frontmatter(src.read_text(encoding="utf-8"))
+        pages[meta["slug"]] = meta
+        html_body = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5"], input=body, capture_output=True, text=True, check=True).stdout
+        if meta["slug"] == "keeping-current":
+            html_body += added_from_tips() + not_lead_author_list()
+        page = shell(f"{meta['title']} | {SITE_TITLE}", meta["description"], f'<div class="prose narrow document">{html_body}</div>',
+                     built, commit, canonical_path=f"/method/{meta['slug']}/", eyebrow="How it works", h1=meta["title"])
+        (out_root / meta["slug"]).mkdir()
+        (out_root / meta["slug"] / "index.html").write_text(page, encoding="utf-8")
+    order = [s for s in METHOD_ORDER if s in pages] + sorted(s for s in pages if s not in METHOD_ORDER)
+    items = "".join(f'<li><a href="/method/{s}/">{esc(pages[s]["title"])}</a>: {esc(pages[s]["description"])}</li>' for s in order)
+    body = (f'<div class="prose narrow"><p>How the AGI Zeitgeist finds, sorts and scores what it shows, with the rules as they stand today.</p>'
+            f'<ul class="method-list">{items}</ul>'
+            f'<p>The tables behind every figure can be <a href="/data/">downloaded</a>. The full working files, with the '
+            f'history of every rule and every change, are in <a href="{WORKING_FILES}" rel="noopener">the project\'s public repository</a>.</p></div>')
+    (out_root / "index.html").write_text(shell(f"How it works | {SITE_TITLE}", "The rules behind the AGI Zeitgeist: the singularity test, how statements are found and sorted, how the industry leaders' predictions are recorded, and how the record is kept up to date.",
+                                               body, built, commit, canonical_path="/method/", eyebrow="How it works", h1="How the record is kept"), encoding="utf-8")
+    amendments_stub()
+    return len(pages)
+
+
+def amendments_stub():
+    """The old changelog address, /docs/amendments. Three lists that page carried now end the "kept up to date"
+    page, and a link to one of them (the part after "#", which never reaches the server) is sent on there by a
+    one-line script; every other visit goes to the changelog itself, docs/amendments.md in the repository.
+    Every other old /docs/ address is forwarded by worker/index.js."""
+    moved = ["added-from-a-tip", "searches-added-from-tips", "not-the-lead-author"]
+    out = SITE / "docs" / "amendments"
+    if (SITE / "docs").exists():
+        shutil.rmtree(SITE / "docs")
+    out.mkdir(parents=True)
+    script = ("<script>(function(){var h=location.hash.slice(1);var m=" + json.dumps(moved) + ";"
+              f"location.replace(m.indexOf(h)>=0?'/method/keeping-current/#'+h:{json.dumps(AMENDMENTS_URL)}+(h?'#'+h:''));}})();</script>")
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Every change, with its reason | {SITE_TITLE}</title>
+<link rel="canonical" href="{AMENDMENTS_URL}">
+{script}
+<noscript><meta http-equiv="refresh" content="0; url={AMENDMENTS_URL}"></noscript>
+</head><body><p>Every change to how the record is kept is in <a href="{AMENDMENTS_URL}">the project's public repository</a>.
+The lists of statements added from tips, searches added from tips and pieces the person did not lead are now on
+<a href="/method/keeping-current/">how the record is kept up to date</a>.</p></body></html>
+""", encoding="utf-8")
 
 
 def issue_url(template, title):
@@ -1338,7 +1361,7 @@ def claims_page(sc, claims, built, commit):
             if c["source_kind"] == "coverage_only":
                 marks.append('<span class="chip">reported, not their own words</span>')
             if c.get("from_tip"):
-                marks.append('<a class="chip" href="/docs/tip-intake">added from a tip</a>')
+                marks.append('<a class="chip" href="/method/keeping-current/#added-from-a-tip">added from a tip</a>')
             if c.get("restates"):
                 marks.append(f'<a class="chip" href="#{esc(c["restates"])}">restates an earlier claim</a>')
             quote = (f'&ldquo;{esc(c["quote"])}&rdquo;' if c.get("quote") else f'<span class="dim">{esc(c["reported_as"])}</span>')
@@ -1380,7 +1403,7 @@ def claims_page(sc, claims, built, commit):
 
 <h2 id="who">Who is on this page</h2>
 <p>The industry's figureheads: the head, founder-leader or chair of a company that builds the most advanced AI models or the chips they are trained on, or that company's named chief scientist. A prediction counts only if it was made while the person held that role. Twelve of them are on the site's fixed list of experts; three, Mark Zuckerberg, Sundar Pichai and Satya Nadella, are not, and they appear on this page only, never in the record of what experts expect.</p>
-<p>A prediction gets in if the person is one of these figureheads at the time, the words look forward, the words carry a date or a length of time, and there is a record of them being said. Their latest words with no date are kept separately, as words only. Every search behind this page is in <a href="/data/search_log.csv">the search log</a>, and the rules are in <a href="/docs/claims-ledger-method">the method</a>.</p>
+<p>A prediction gets in if the person is one of these figureheads at the time, the words look forward, the words carry a date or a length of time, and there is a record of them being said. Their latest words with no date are kept separately, as words only. Every search behind this page is in <a href="/data/search_log.csv">the search log</a>, and the rules are in <a href="/method/leaders/">how the predictions are recorded</a>.</p>
 
 <h2 id="all">Everything they have predicted with a date</h2>
 {"".join(sections)}
@@ -1414,6 +1437,27 @@ RECORD_NAMES = {"A24": "what replaces METR's measure", "A25": "how the headline 
                 "A26": "why statements about today's systems are always kept",
                 "A27": "how the ledger works", "A28": "how the panel's statements are sorted",
                 "A29": "how tips are taken in", "A30": "who the ledger covers", "A31": "what the ledger is for"}
+# Where each of those links: the part of a method page that gives the rule as it stands. An amendment with no
+# page of its own links its entry in the changelog, which stays in the repository (2026-12-11).
+RECORD_PAGES = {"A24": "/method/singularity-test/#if-a-measure-stops", "A25": "/method/singularity-test/#how-far-along-each-part-is",
+                "A26": "/method/keeping-current/#busy-years", "A27": "/method/leaders/",
+                "A28": "/method/statements/#how-each-statement-is-sorted", "A29": "/method/keeping-current/#statements-i-send-in",
+                "A30": "/method/leaders/#whose-predictions", "A31": "/method/leaders/"}
+
+
+def amendment_url(aid):
+    """The address of one amendment's entry in docs/amendments.md in the repository, at the anchor GitHub gives
+    its heading ("### A24. Successor to ..." becomes #a24-successor-to-...)."""
+    text = (DOCS / "amendments.md").read_text(encoding="utf-8")
+    m = re.search(rf"^### ({re.escape(aid)}\..*)$", text, re.M)
+    if not m:
+        return AMENDMENTS_URL
+    anchor = re.sub(r"[^\w\- ]", "", m.group(1).strip().lower()).replace(" ", "-")
+    return f"{AMENDMENTS_URL}#{anchor}"
+
+
+def record_url(rid):
+    return RECORD_PAGES.get(rid) or amendment_url(rid)
 
 
 def esc(s):
@@ -1538,7 +1582,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <p class="kicker">The four pillars of the singularity</p>
 <div class="conds">{rows}</div>
 <p class="fresh">Each bar shows how far that measure has come since {sc['reference_year']} toward the line where it would count.</p>
-<p class="fresh">Scored {long_date(built)} from public numbers. <a href="/docs/amendments">Track the changes here.</a></p>
+<p class="fresh">Scored {long_date(built)} from public numbers. <a href="{AMENDMENTS_URL}">Track the changes here.</a></p>
 </div>
 <div class="land-side">
 <aside class="card">
@@ -1670,11 +1714,11 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
 
 <section class="section prose" id="singularity">
 <h2>Are we in the singularity?</h2>
-<p>The number at the top of the page is the average, across the parts that can be measured, of how far each is from its starting point toward its line, and the words beneath it give each part's share and when each would cross on its current trend; the test's own single progress number is stricter, the weakest part's share, today {"at most " if sc["progress_is_upper_bound"] else ""}{round(sc["progress"] * 100)}% (the {({"A": "pace", "B": "forecasts", "C": "AI-research share", "D": "economy"})[sc["bottleneck"]]}). The answer itself comes from a test with four parts. The singularity has been described in three classic ways: machines getting better faster and faster, machines doing the work of making machines better, and change so fast that nobody can predict what comes next. Each alone gives false alarms. A fast decade in any industry looks like the first; a company's claim that its AI does its own research cannot be checked from outside; and every new technology makes old forecasts look foolish, the internet included. So the test asks for all three at once, plus a fourth that people outside the AI world measure: whether the world's economy has changed gear. Each part has a line where it would count, fixed before anyone looked at the numbers. The full rules are in <a href="/docs/singularity-entry-definition">a working document</a>.</p>
+<p>The number at the top of the page is the average, across the parts that can be measured, of how far each is from its starting point toward its line, and the words beneath it give each part's share and when each would cross on its current trend; the test's own single progress number is stricter, the weakest part's share, today {"at most " if sc["progress_is_upper_bound"] else ""}{round(sc["progress"] * 100)}% (the {({"A": "pace", "B": "forecasts", "C": "AI-research share", "D": "economy"})[sc["bottleneck"]]}). The answer itself comes from a test with four parts. The singularity has been described in three classic ways: machines getting better faster and faster, machines doing the work of making machines better, and change so fast that nobody can predict what comes next. Each alone gives false alarms. A fast decade in any industry looks like the first; a company's claim that its AI does its own research cannot be checked from outside; and every new technology makes old forecasts look foolish, the internet included. So the test asks for all three at once, plus a fourth that people outside the AI world measure: whether the world's economy has changed gear. Each part has a line where it would count, fixed before anyone looked at the numbers. The full rules are in <a href="/method/singularity-test/">how the singularity test works</a>.</p>
 
 <h3 id="leg-a">A. Is AI getting better faster and faster?</h3>
 <p><em>The idea, from the inventor Ray Kurzweil: AI gets better faster and faster, so the time it takes to double is itself shrinking.</em></p>
-<p>The measure is how long a job the best AI can finish on its own. METR, a research group that tests AI systems, gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. Most tests of AI are maxed out within a year or two; this one keeps rising, which is why it was chosen. That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))} Since September 2026 METR has stopped updating this series, and its tests cannot measure past 16 hours, which the best system has already passed, so the question of what replaces it is open (<a href="/docs/amendments">amendment A24</a>). If the source is replaced, the replacement has to run alongside the old one, with the overlap published, before it counts here, and the switch is a dated entry in the changelog; that was <a href="/docs/singularity-entry-definition#2-the-four-legs">written into the rules</a> before the series stopped, so a swap cannot move the line.</p>
+<p>The measure is how long a job the best AI can finish on its own. METR, a research group that tests AI systems, gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. Most tests of AI are maxed out within a year or two; this one keeps rising, which is why it was chosen. That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))} Since September 2026 METR has stopped updating this series, and its tests cannot measure past 16 hours, which the best system has already passed, so the question of what replaces it is open. I have asked METR whether it plans a successor to the series (<a href="{amendment_url('A24')}">the note in the changelog</a>). If the source is replaced, the replacement has to run alongside the old one, with the overlap published, before it counts here, and the switch is a dated entry in the changelog; that was <a href="/method/singularity-test/#if-a-measure-stops">written into the rules</a> before the series stopped, so a swap cannot move the line.</p>
 <figure class="fig"><a href="leg-a-time-horizon.png" title="Open the chart full size"><img src="leg-a-time-horizon.png" alt="The longest programming job each AI system gets right half the time, from 2019 to 2026, and how many days that length took to double"></a>
 <figcaption>Filled dots were the best system on the day they came out; hollow dots were not. METR says its tests cannot measure reliably beyond 16 hours, so a year that includes such a reading is drawn hollow in the lower chart and not scored. The latest best system is {esc(latest['name'])}, at {latest['value']/60:.0f} hours, {latest['date'].strftime('%B %Y')}. The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
 <details><summary>Every system measured ({len(a_pts)}) and every twelve-month window</summary>
@@ -1709,15 +1753,15 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
 <details><summary>Every year ({len(d_pts)} readings)</summary>
 {table(["year", "growth", "years to double at that rate", "source"], d_rows)}
 </details>
-<p>One way the economy could change gear is machines taking on far more of the world's physical work: making, moving, building and repairing things. So beside this part, and not counted in it, is a table of measured counts of machines doing paid physical work. Each row says who counted it: someone other than the maker, the customer, or the maker itself. Company announcements, targets and demonstration videos are not counts, so they are not in it (<a href="/docs/amendments">the change that added it</a>).</p>
+<p>One way the economy could change gear is machines taking on far more of the world's physical work: making, moving, building and repairing things. So beside this part, and not counted in it, is a table of measured counts of machines doing paid physical work. Each row says who counted it: someone other than the maker, the customer, or the maker itself. Company announcements, targets and demonstration videos are not counts, so they are not in it (<a href="{amendment_url('A33')}">the change that added it</a>).</p>
 <details><summary>Machines doing paid work ({len(r_rows)} counts, shown and not scored)</summary>
 {table(["year", "what was counted", "number", "who counted it", "source"], r_rows)}
 </details>
 
 <h3 id="owed">Not finished yet</h3>
-<p>Three pieces the test needs before it is complete.</p>
+<p>The trial run on the past is done. On October 9th, 2026 the test was run on the years 1995 to 2019, and it said "not yet" in every quarter, as it should. That pass rests entirely on the economy part. Neither pattern the trial was expected to show was confirmed: that the internet boom would trip only part B, and that the years when today's AI methods took off would trip only part A (<a href="/method/singularity-test/#tried-on-the-past">the trial in full</a>).</p>
+<p>Two pieces the test still needs before it is complete.</p>
 <ol>
-<li><b>A trial run on the past.</b> Run on the years 1995 to 2019, the test must say "not yet". The internet boom should trip only part B, and the years when today's AI methods took off should trip only part A. The measures do not reach back that far yet, so this has not been done. The test was adopted without it. If the trial later trips on those years, the lines are wrong and will be changed, with the change written down.</li>
 <li><b>The record of old predictions, for part B.</b> Predictions of the measure in part A, starting with the dates researchers gave in a 2016 survey, set against what then happened. Until it exists, part B cannot be scored.</li>
 <li><b>A second source for part C</b> that is not a company talking about itself.</li>
 </ol>
@@ -1783,7 +1827,7 @@ def about_page(sc, built, commit):
     draft = ('<div class="status"><strong>Draft opening, for John to edit.</strong> These two paragraphs are drawn only from '
              'words already published on this site: <a href="/news/2026-10-18-start-here/">the start-here post</a> and '
              '<a href="/news/2026-10-19-the-claims-ledger-opens/">the post opening the claims page</a>.</div>') if ABOUT_OPENING_IS_DRAFT else ""
-    story = "".join(f'<li><span class="story-date">{esc(prose_date(d))}</span> {esc(t)} <a href="/docs/amendments#{a}">The change in full</a>.</li>'
+    story = "".join(f'<li><span class="story-date">{esc(prose_date(d))}</span> {esc(t)} <a href="{AMENDMENTS_URL}#{a}">The change in full</a>.</li>'
                     for d, a, t in STORY)
     body = f"""{draft}
 <section class="section prose" id="who">
@@ -1794,7 +1838,8 @@ def about_page(sc, built, commit):
 <ul class="about-toc">
 <li><a href="#method">How the record is kept</a>, who did what, and how to cite it</li>
 <li><a href="#story">The story so far</a>, the main changes with their dates</li>
-<li><a href="/docs/amendments">The changelog</a>, every change in full, with its reason and who decided it</li>
+<li><a href="/method/">How it works</a>, the rules behind every figure, in plain words</li>
+<li><a href="{AMENDMENTS_URL}">The changelog</a>, every change in full, with its reason and who decided it</li>
 <li><a href="/disagree/">Feedback</a>, if something here is wrong</li>
 <li>To follow along or talk it over: <a href="https://x.com/SentHorizons" rel="noopener">@SentHorizons on X</a> and <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a></li>
 </ul>
@@ -1802,7 +1847,7 @@ def about_page(sc, built, commit):
 {method_section(sc, built, commit)}
 <section class="section prose about-part" id="story">
 <h2>The story so far</h2>
-<p>The main changes to how the record is kept and how the test is scored, newest first. Each links to its entry in <a href="/docs/amendments">the changelog</a>, which keeps every change in full with its date, its reason and who decided it.</p>
+<p>The main changes to how the record is kept and how the test is scored, newest first. Each links to its entry in <a href="{AMENDMENTS_URL}">the changelog</a>, which keeps every change in full with its date, its reason and who decided it.</p>
 <ul class="story">{story}</ul>
 </section>"""
     out = SITE / "about"
@@ -1818,10 +1863,10 @@ def about_page(sc, built, commit):
 def method_section(sc, built, commit):
     return f"""<section class="section prose about-part" id="method">
 <h2>Method and data</h2>
-<p>Everything on the home page is worked out from tables anyone can <a href="/data/">download</a>, and every row in those tables links to where it came from. What people said and expected is kept in <a href="/data/statements.csv">one set of tables</a>, and what the world actually did (how good AI got, what the companies reported, how the economy grew) in <a href="/data/world_measures.csv">another</a>; the two are never mixed. Every search that was run to find a quote is <a href="/data/search_log.csv">written down</a>, so that someone else can run it again. The working documents behind the site are published as they are written, in the project's own terms, for anyone checking the work: <a href="/docs/methodology-v2">the method</a>, <a href="/docs/codebook">the rules for sorting statements</a>, <a href="/docs/singularity-entry-definition">the rules of the test</a>, and <a href="/docs/amendments">every change, with its date and reason</a>. The home page is the plain account of the same material.</p>
-<p>Most statements are found by the same fixed searches, run for every person on the panel. Some I come across myself, in an interview or an article, and send in; these are taken in the same way as any other, coded by the same rules, and count in every figure, and each is marked "added from a tip" (<a href="/docs/amendments#added-from-a-tip">the full list, with how many each person has</a>). So that what I happen to read does not decide whose words are on the record, every person on the panel is searched for new statements every week (from 26 October 2026), and every chart that compares people says how recently all of them were searched. When the searches miss something I sent in, a better search is added automatically and run for everyone from the next week, not only for that person; searches are only ever added, and each one is listed on <a href="/docs/amendments#searches-added-from-tips">the changelog</a> with its date and the tip that prompted it. <a href="/docs/tip-intake">How tips are taken in</a>.</p>
+<p>Everything on the home page is worked out from tables anyone can <a href="/data/">download</a>, and every row in those tables links to where it came from. What people said and expected is kept in <a href="/data/statements.csv">one set of tables</a>, and what the world actually did (how good AI got, what the companies reported, how the economy grew) in <a href="/data/world_measures.csv">another</a>; the two are never mixed. Every search that was run to find a quote is <a href="/data/search_log.csv">written down</a>, so that someone else can run it again. The rules are set out in plain words on four pages: <a href="/method/singularity-test/">how the singularity test works</a>, <a href="/method/statements/">how a statement is found and sorted</a>, <a href="/method/leaders/">how the industry leaders' predictions are recorded</a> and <a href="/method/keeping-current/">how the record is kept up to date</a>. The full working files, with the history of every rule and every change, are in <a href="{WORKING_FILES}" rel="noopener">the project's public repository</a>.</p>
+<p>Most statements are found by the same fixed searches, run for every person on the panel. Some I come across myself, in an interview or an article, and send in; these are taken in the same way as any other, coded by the same rules, and count in every figure, and each is marked "added from a tip" (<a href="/method/keeping-current/#added-from-a-tip">the full list, with how many each person has</a>). So that what I happen to read does not decide whose words are on the record, every person on the panel is searched for new statements every week (from 26 October 2026), and every chart that compares people says how recently all of them were searched. When the searches miss something I sent in, a better search is added automatically and run for everyone from the next week, not only for that person; searches are only ever added, and each one is listed on <a href="/method/keeping-current/#searches-added-from-tips">a list of its own</a> with its date and the tip that prompted it. <a href="/method/keeping-current/#statements-i-send-in">How tips are taken in</a>.</p>
 <p>I wrote the rules for finding and sorting statements, and I decided every rule and every line of the test; Claude, an AI model made by Anthropic, did the searching and sorting by those rules. The forum posts were sorted by three AI systems from three companies with no person checking them, and systems from different companies can still share blind spots.</p>
-<p class="cite" id="cite">Cite as: Fredrickson, J. A. (2026). <em>AGI Zeitgeist Tracker</em> [dataset]. Version of {built} ({esc(commit)}). {SITE_URL}. Data under <a href="/data/LICENSE-DATA.txt">CC BY 4.0</a>; scripts under MIT. The charts are pictures; the table linked beside each one holds the numbers drawn. The test's lines were fixed on {long_date(sc['adopted'])}; <a href="/docs/singularity-entry-definition#7-record-of-the-rulings-2026-10-08">the record of that decision</a>.</p>
+<p class="cite" id="cite">Cite as: Fredrickson, J. A. (2026). <em>AGI Zeitgeist Tracker</em> [dataset]. Version of {built} ({esc(commit)}). {SITE_URL}. Data under <a href="/data/LICENSE-DATA.txt">CC BY 4.0</a>; scripts under MIT. The charts are pictures; the table linked beside each one holds the numbers drawn. The test's lines were fixed on {long_date(sc['adopted'])}; <a href="{REPO}/blob/main/docs/singularity-entry-definition.md#7-record-of-the-rulings-2026-10-08">the record of that decision</a>.</p>
 </section>"""
 
 
@@ -1867,7 +1912,7 @@ def main():
                 "average_share": round(sc["average_share"], 3), "progress": round(sc["progress"], 3), "bottleneck": sc["bottleneck"],
                 "gauges": {k: (round(sc[k]["gauge"], 3) if sc[k].get("measurable") else None) for k in "ABCD"},
                 "computed_on": built, "last_reading": last_reading, "newest_measurement": newest_measurement, "version": git_commit(),
-                "definition": f"{SITE_URL}/docs/singularity-entry-definition", "status_file": f"{SITE_URL}/status.json"}
+                "definition": f"{SITE_URL}/method/singularity-test/", "status_file": f"{SITE_URL}/status.json"}
     (SITE / "status.json").write_text(json.dumps({
         "built": built, "version": git_commit(), "last_reading": last_reading, "newest_measurement": newest_measurement,
         "status": sc["status"], "progress": round(sc["progress"], 3),
@@ -1878,10 +1923,10 @@ def main():
         "average_share": round(sc["average_share"], 3), "parts_past_half": sc["parts_past_half"],
         "crossing_sentence": ytl["_sentence"],
         "crossings": {k: (list(v) if v else None) for k, v in ytl["_cross"].items()},
-        "definition": f"{SITE_URL}/docs/singularity-entry-definition.html",
+        "definition": f"{SITE_URL}/method/singularity-test/",
         # The claims ledger's own block (amendment A27): counts only, never a field the headline could be mistaken for.
         "claims_ledger": _CLAIMS}, indent=2), encoding="utf-8")
-    n_docs = render_docs(built, git_commit())
+    n_docs = render_method(built, git_commit())
     n_news = render_news(built, git_commit())
     n_data = copy_data()
     claims_csv(load_claims(all_claims=True))
@@ -1893,7 +1938,7 @@ def main():
     print(f"site/index.html built: {len(a_pts)} time-horizon readings, {len(a_series)} doubling-time windows, "
           f"{len(b_pts)} survey points, {len(c_pts)} self-reports, {len(d_pts)} years of world growth; "
           f"status {sc['status']!r}, progress {'<= ' if sc['progress_is_upper_bound'] else ''}{sc['progress']:.2f} "
-          f"(A {sc['A']['gauge']:.2f}, B none, C {sc['C']['gauge']:.2f}, D {sc['D']['gauge']:.2f}); {n_docs} docs rendered, {n_news} news posts, {n_data} data files copied; "
+          f"(A {sc['A']['gauge']:.2f}, B none, C {sc['C']['gauge']:.2f}, D {sc['D']['gauge']:.2f}); {n_docs} method pages rendered, {n_news} news posts, {n_data} data files copied; "
           f"claims page: {len(claims)} claims by {_CLAIMS['people']} people")
 
 
