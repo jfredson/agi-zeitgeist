@@ -1436,6 +1436,16 @@ Narayanan is third in his (Kapoor is first), and Legg is last in his (Tim Genewe
 Lifland, Kapoor and Genewein are not on the panel, so they are listed in
 `docs/panel-candidates.md` for the next panel review.
 
+*Four rows the backward pass missed (found 2026-12-11, in the Drift Review's check of pull request
+72).* Each comes from a piece whose byline puts someone else first, so each now carries
+`not_lead_author`, stays in the file and is left out of every figure, count and chart: Stuart
+Russell's `russell-2016-03` (MIT Technology Review, byline Allan Dafoe first), Toby Walsh's
+`walsh-2021-02` (The Conversation, Liz Sonenberg first), Daniel Kokotajlo's `kokotajlo-2026-01`
+(LessWrong, Eli Lifland first) and Yann LeCun's `lecun-2026-04` (arXiv 2602.23643, LeCun third
+of four). Each byline was opened on 2026-12-11. LeCun's 2026 busy-year count had included
+`lecun-2026-04`, so it was redone without it (search log `lecun-135`). Kokotajlo's 2026 count is
+unchanged (`kokotajlo-042`). The 2016 and 2021 years of Russell and Walsh were not busy years.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
