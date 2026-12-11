@@ -558,3 +558,244 @@ From the readings of 2026-10-26 and 2026-11-02, the flags that had no ruling:
 No news posts are written for any of these except Cotra's, and none for the changes of 2026-10-21
 to 2026-10-24 that were never posted (the method changes A34 and A35, and the eight Altman and
 Hassabis claims); they stay on the record pages as they are.
+
+**2026-12-11, on the readings of 2026-11-16, 2026-11-30 and 2026-12-07, taken in by a session under
+amendment A41 (my choice in the second Drift Review sitting, "Let it add them"):**
+
+The four readings of 2026-11-16 to 2026-12-07 flagged 42 items that were never ruled on. The eight
+of 2026-11-23 were ruled by me on 2026-11-26 and taken in by pull request 72, so 34 remained. Each
+source below was opened, read in full and archived with its checksum (`sources/manifest.csv`; the
+files stay local), coded under the codebook, then coded a second time blind by a separate agent,
+with every disagreement written in the row's notes and the first code kept. Rows dated before a
+reading's window went in when they were newer than the person's latest row and less than a year
+old. Where a person's year passed ten statements, the every-third count was applied and logged as
+its own search-log row. A piece written jointly with others counts only for its lead author (A37).
+Quotes from recordings are checked in two transcripts, YouTube's own captions and a local Whisper
+transcription; where only Whisper could be had (the route that captures the captions was refused
+partway through the session), the row is tagged `asr_unverified` and its confidence is no higher
+than medium.
+
+Applied under A41 (rows taken in):
+
+- *Marcus, his newsletter posts of 2026-11-12 to 2026-11-24 and the Unusual Whales interview
+  (uploaded 2026-11-24; the channel's own show, so it counts).* 19 rows kept
+  (`marcus-2026-29` to `-59`, with gaps) from 31 passages; his every-third count continues
+  (search log `marcus-155`, redone the same day as the next block says) and removes no existing row. The other posts of 2026-11-10 to
+  2026-12-07 are about share prices, Nvidia and politics, and give no row.
+- *Ng, The Batch letters of 2026-11-06, 2026-11-13, 2026-11-27 and 2026-12-04, and his
+  Bloomberg Tech interview of 2026-09-17 (Bloomberg's own channel).* 7 rows (`ng-2026-04` to
+  `-09`). The Bloomberg interview takes his 2026 past ten, so the first count for his year
+  (`ng-107`) removes one row taken in the same day, `ng-2026-03` (issue 378, on jobs).
+- *Mollick, five newsletter posts of 2026-08-31 to 2026-11-30.* 22 rows (`mollick-2026-01` to
+  `-22`); first count for his 2026 (`mollick-031`). His record had nothing after 2025-04-20.
+- *Cowen, Marginal Revolution post of 2026-11-28 and the a16z interview with Alex Imas (recorded
+  2026-11-11, uploaded 2026-11-16, a16z's own channel).* 18 rows kept (`cowen-2026-11a` to
+  `-27`). This takes his 2026 past ten, and the first count for his year (`cowen-103`) removes
+  five rows: `cowen-2026-04`, `-06` and `-07` (published 2026-11-26) and `-09` and `-10` (the
+  post of 2026-11-28, taken in the same day); `-01`, `-05` and `-08` are tagged as kept by the
+  count.
+- *Amodei, essay "We Must Pace the Frontier, Part 2" (2026-11-30) and a post on X of
+  2026-11-25.* 7 rows (`amodei-2026-17` to `-23`, without `-18`); his count continues (`amodei-137`, redone the same
+  day). No dated
+  forecast passes the claims ledger's admission rule; one set of undated words goes to the claims
+  page ("surpassing human capabilities in domain after domain").
+- *Kokotajlo, interview on The Roman Forum (2026-11-24, the host's own channel).* 32 rows
+  (`kokotajlo-2026-16` to `-45`); his count continues from the recount of the same day
+  (`kokotajlo-048`) and removes no existing row. His even-odds date for full automation of AI
+  research is now mid-2027 (`kokotajlo-2026-22`), against the end of 2028 at the Senate on
+  2026-09-30.
+- *Kai-Fu Lee, Fortune's report of his interview at its own conference (2026-12-02) and The Most
+  Interesting Thing in AI with Nicholas Thompson (2026-11-25, the host's own channel).* 11 rows
+  (`kaifulee-2026-10` to `-28`, with gaps), his first since 2025; first count for his 2026
+  (`kaifulee-115`). One claim on the claims page (job losses "huge in the next three to five to
+  six years", marked as having no test anyone could check, because "huge" sets no size) and one
+  set of undated words.
+- *Hanson, the Y Combinator debate "Should We Slow Down AI?" (2026-11-19, the organiser's own
+  channel).* 14 rows (`hanson-2026-07` to `-23`, with gaps). The first count for his 2026 (`hanson-095`, redone
+  the same day)
+  removes `hanson-2026-04` and `-06` (blog post of 2026-11-08); `-06` and the debate row `-10`
+  make the same proposal (about $100 billion of liability insurance), and the count keeps the
+  later one. His post of 2026-12-06 is about method and gives no claim of his own, so no row.
+- *Russell, interview on Jon Hernández's channel (2026-09-18, the host's own).* 25 rows
+  (`russell-2026-02a` to `-30`, with gaps), his first since 2026-01-13; first count for his 2026
+  (`russell-140`, redone the same day), which tags `russell-2026-01` as kept by the count. The first Whisper run
+  failed from about 0:39 to 1:43, so that stretch was transcribed again on its own.
+- *Tegmark, Democracy Now! interview of 2026-07-30, from the programme's own transcript.* 13 rows
+  (`tegmark-2026-01` to `-11`), his first since 2025-06-03; first count for his 2026
+  (`tegmark-087`).
+- *Floridi, El País interview of 2026-11-23 (not 2026-11-22), in Spanish, with translations in
+  the notes.* 6 rows (`floridi-2026-06` to `-12`, with gaps). This takes his 2026 past ten, and
+  the first count for his year (`floridi-091`) removes `floridi-2026-03` and `-05` (Milano
+  Finanza, 2026-10-27) and tags `floridi-2026-01` as kept by the count.
+- *Suleyman, Axios's two articles on its interview (2026-12-01 and 2026-12-02), read from the
+  Internet Archive's copies because axios.com refuses automated fetches.* 4 rows
+  (`suleyman-2026-34` to `-39`, with gaps); his count continues (`suleyman-097`, redone the same
+  day).
+- *LeCun, his post on X of 2026-11-22 answering Musk ("a rather strange kind of
+  superintelligence").* 2 rows (`lecun-2026-26a` and `-26b`), the 19th passage of his count as
+  redone on 2026-12-11, a kept place (`lecun-150`).
+- *Musk, his post on X of 2026-11-22, "Unequivocal super intelligence has arrived."* 1 row
+  (`musk-2026-08`).
+- *Altman at AWS re:Invent, 2026-12-01 (the organiser's own clip of his part).* 6 rows
+  (`altman-2026-82` to `-87`); his count continues (`altman-151`), unchanged. One claim on the
+  claims page ("by the end of 2027 ... what we expect AI to do will just have totally changed",
+  marked as having no test anyone could check) and one set of undated words.
+- *Legg, two replies on X of 2026-11-25.* 1 row (`legg-2026-02`) and one claim: a 65% chance of
+  "Minimal AGI" before 2028, a changed repeat of his long-held 50% by 2028, marked as having no
+  test because the posts do not define Minimal AGI.
+- *Mensch, CNBC's article on its interview of 2026-09-29.* 2 rows (`mensch-2026-04` and `-05`).
+- *Brynjolfsson, his quoted words in his own lab's release of 2026-07-13.* 1 row
+  (`brynjolfsson-2026-02`).
+
+Several quotes from recordings rest on a Whisper transcription alone and carry `asr_unverified`:
+all of Hanson's, Russell's, Ng's Bloomberg rows, Cowen's a16z rows and Altman's. For the other
+recordings (Marcus, Kokotajlo, Kai-Fu Lee) both transcripts carry every quoted word. Where the
+blind second coder read a passage so that the count would have treated it differently (protected
+by a timeline or a claim about the present, or not), the first code is kept and the note says so:
+`marcus-2026-34`, `-49`, `-50`, `-52`; `kokotajlo-2026-28`, `-36`, `-37`, `-44`;
+`suleyman-2026-35`; `kaifulee-2026-25`; `russell-2026-02a` and `-02b`. If you read any of those the other way, that person's
+count is redone.
+
+Settled already, no rows:
+
+- *Kokotajlo, the AI Futures Project's "Q3.5 Timelines Update" (2026-11-10), and Narayanan, "The
+  missing quadrant in responses to AI" (2026-11-10).* Both were settled by A37 on 2026-11-20: Eli
+  Lifland and Sayash Kapoor lead them, and both are on the panel candidates list.
+- *METR's TH2 task suite (2026-11-20).* Already the open question of what follows METR's series in
+  the pace part (A24, and the proposal of 2026-11-11). Left as it is.
+- *Schmidhuber, post on X of about 2026-09-23.* Older than his latest row (2026-11-19), so noted.
+- *LeCun, Evident AI Symposium talk (2026-10-27).* Older than his latest row (2026-11-17), so
+  noted.
+- *Musk's forecast of 2026-08-31* ("anything digital ... by the end of next year") is already on
+  the claims page (`2026-09-01-musk-ai-anything-digital-end-of-next-year`).
+- *Narayanan, "Steering AI Beyond Automation" (2026-10-14).* The text's byline is "By Gabriel
+  Unger and Arvind Narayanan", so Unger leads and nothing is coded; Unger is added to the panel
+  candidates list.
+
+Waiting for me (nothing added; the agent's recommendation in brackets; ruled the same day, in the
+next block):
+
+- *Stanford's AI100 report, "AI Goes Mainstream" (2026-11).* The report's own citation dates it
+  November 2026, which settles the date at month precision. Whether a five-yearly review of AI
+  as a whole by a study panel is the events list's kind of report is mine to say.
+  (Recommendation: add it, dated 2026-11, beside the International AI Safety Report.)
+- *Joint statement of the National Cyber Director, the NSA and CISA, 2026-12-02*, that a US
+  frontier model solved long-unsolved problems bearing on cryptography, with the NSA's advice to
+  move to post-quantum cryptography. (Recommendation: no row. It is an agency statement and
+  advisory, not a law, an order or a declaration.)
+- *First Page Sage's estimate of 2026-11-19 that AI does 63.2% of frontier AI research work.*
+  (Recommendation: context only, not a second source for the "AI doing the improving" part: a
+  marketing firm's modelled estimate, with no stated schedule.)
+- *Aschenbrenner, Situational Awareness LP's investor letter of 2026-11-24.* Its full text is
+  public on gwern.net, signed by him, but the cover marks it confidential. Twelve rows are
+  drafted and held, among them half of AI research automated by June 2027 and "full-on
+  superintelligence in 2028". (Recommendation: take them in; the words are his and are public.)
+- *Hassabis, the RSA's upload of 2026-12-03.* It is a cut of his Albert Medal speech of
+  2026-09-11, an event already in the record, so by the rule it is old words. Two rows are
+  drafted and held. (Recommendation: take them in, and correct `hassabis-2026-20`, which is
+  from the prepared speech, not an answer in an interview.)
+- *Amodei's post on X of 2026-12-06* backing "a truly global, verifiable pause that included
+  China". (Recommendation: leave it out: it is about policy alone, with no capability, timing or
+  consequence in view.)
+- *Legg's claim.* May his own definition of Minimal AGI, from Google DeepMind's podcast of
+  2025-12-11, supply its test? If so it waits for 2027 instead of being marked as having no test.
+- *Brynjolfsson's "We Must Act Now" statement (2026-07-13)*, which he organised and signed first,
+  with more than 200 others ("AI may become radically more powerful over the next 10 years").
+  The record has never coded a signed letter as a statement. (Recommendation: not a statement
+  row; consider it for the events list as an open letter.)
+- *Recordings found but not taken in*, because their quotes need YouTube's own captions as well
+  as Whisper and the route that captures them was refused: Narayanan on The Ezra Klein Show
+  (2026-10-09; the New York Times page refuses, the show's own video is PoDop1H64-s); Musk's
+  Tablet Magazine interview "God Coded" (2026-12-01, Tablet's own video); Suleyman's Axios
+  interview video (2026-12-02; it overlaps his four rows from Axios's articles, so match them);
+  Mensch's CNBC interview of 2026-11-17 (cnbc.com); Tegmark on Al Jazeera (2026-08-16; no
+  transcript and no full video found). (Recommendation: a session that can capture the captions
+  takes them in.)
+- *Passages about regulation alone.* The Hanson and Russell intakes did not count passages that
+  are only about what should be done, with no capability, timing or consequence in view, because
+  tip intake step 4 does not list them. Counting them would change which passages those counts
+  keep. (Recommendation: confirm the reading, so every count uses it.)
+- *Smaller points.* Altman's "in 2027 ... people realize" what working with AI lets them do is
+  left off the claims page as a forecast about people, not AI. Kai-Fu Lee's "40% would be a very
+  conservative estimate" carries no span of his own, so it is not a claim. Mollick's 13 other
+  posts since 2025-12-11 and Kai-Fu Lee's four 2026 sources already on the claims page have no
+  statement rows, so a full pass of each would redo their counts. `kokotajlo-2026-03` (the Q2.5
+  update, posted by Brendan Halstead) may be a piece he did not lead (A37). For "Steering AI
+  Beyond Automation", the session took the byline in the text, not the newsletter's author
+  field, as deciding who leads; that reading is mine to confirm.
+
+No news post is written for any of these.
+
+**2026-12-11, my rulings on the items waiting from the intake above ("All as recommended, and the
+Q2.5 section counts"):**
+
+- *Stanford's AI100 report, "AI Goes Mainstream".* Added to the events list, dated 2026-11
+  (`ai100-2026-report`), beside the International AI Safety Report. A review of AI as a whole,
+  written jointly by a standing study panel, is the list's kind of report. Its date comes from
+  the report's own citation (search log `events-030`).
+- *The joint statement of the National Cyber Director, the NSA and CISA (2026-12-02).* No row.
+- *First Page Sage's 63.2%.* Context only, not a second source.
+- *Aschenbrenner's investor letter.* The twelve held rows are taken in (`aschenbrenner-2026-01`
+  to `-12`, without `-09`). The words are his and the full text is publicly readable, so the
+  confidential mark on the cover does not keep them out. His first 2026 count (search log
+  `aschenbrenner-034`) leaves out one passage (`-09`). Each row was coded a second time blind
+  before it went in, and the differences are in its notes.
+- *Hassabis, the RSA's upload of 2026-12-03.* The two held rows are taken in
+  (`hassabis-2026-25` and `-28`, dated 2026-09 like the speech), and his count continues (search
+  log `hassabis-235`) without removing any row. `hassabis-2026-20` is corrected: the line is from
+  his prepared speech, so its source type is a talk and it was unprompted, not an interview
+  answer. Its quote was checked against a second transcript, which carries every quoted word.
+- *Amodei's post of 2026-12-06 backing a global pause.* Left out.
+- *Legg's claim.* There was no recommendation on this one, so the claims method decides it as
+  written: the bar uses the speaker's own definition only if the same source gives one. The
+  posts of 2026-11-25 do not define Minimal AGI, and the thread links to no definition. Its only
+  link goes to the DeepMind Institute's home page, which does not use the term. So the claim stays
+  marked as having no test anyone could check. This is the session's reading of the method, not
+  a separate ruling of mine.
+- *Brynjolfsson's "We Must Act Now" statement.* Not a statement row. It meets rule 1 of the
+  events list (A22): 242 people signed it, among them Yoshua Bengio, Yann LeCun, Jeff Dean and
+  staff of Anthropic and OpenAI. So it is added as an open letter, dated 2026-07-13 from the
+  release that announced it (`we-must-act-now-statement-2026`, search log `events-031`).
+- *The five recordings* (Narayanan on The Ezra Klein Show, Musk's Tablet interview, Suleyman's
+  Axios video, Mensch's CNBC interview of 2026-11-17, Tegmark on Al Jazeera) go to a later
+  session that can capture YouTube's own captions. They are not in this intake.
+- *Passages only about what should be done.* Confirmed: a passage only about what should be done,
+  with no capability, timing or consequence in view, is not counted in the every-third count.
+  A passage counts if any capability, timing or consequence of AI is in view, even when
+  its main point is policy, and a doubtful passage counts. Every count in this intake was checked
+  against that reading on 2026-12-11, and six were redone:
+  - Amodei (`amodei-137`): his post's opening on who should govern AI is not counted, so
+    `amodei-2026-18` comes out and `amodei-2026-23` (misuse and loss of control) goes in.
+  - Marcus (`marcus-155`): two passages on what companies and Congress should do are not
+    counted. So `marcus-2026-38`, `-45`, `-51` and `-56` come out, and `-41`, `-46`, `-53` and
+    `-59` go in.
+  - Suleyman (`suleyman-097`): "If we can't align it, we should not build it" is not counted.
+    So `suleyman-2026-33` and `-38` come out, and `-34` and `-39` go in.
+  - Hanson (`hanson-095`) and Russell (`russell-140`): their intakes had left out passages that
+    were mainly about policy but had a consequence of AI in view, such as Hanson's "militaries in
+    the world are quite eager to use and apply AI" and Russell's "a system that's going to destroy
+    the world". Those now count. For Hanson, `hanson-2026-15`, `-16` and `-19` come out and `-20`
+    to `-23` go in. For Russell, `russell-2026-14`, `-15` and `-17` to `-20` come out and `-22` to
+    `-30` go in.
+  - Tegmark (`tegmark-087`) is unchanged: his two answers on treating AI companies like other
+    industries each name a harm of AI.
+  Each new row was coded a second time blind, with the differences in its notes. No row that
+  was on the site before this intake is removed by the recount. Three close calls stay counted:
+  Mollick's `mollick-2026-02` (how far organisations should take people out of the work), Ng's
+  answer at 03:58 of his Bloomberg interview (who is liable, with "It is a normal technology") and
+  Kai-Fu Lee's `kaifulee-2026-12` (governments taking over a model, inside an answer on whether
+  reaching AGI first wins everything). Each also says something about what AI is or will do, so
+  each counts.
+- *Smaller points.* Altman's "people realize" stays off the claims page. Kai-Fu Lee's "40%" is
+  not a claim. The byline in the text, not a newsletter's author field, decides who leads.
+  Full passes of Mollick's and Kai-Fu Lee's other sources are later tasks.
+- *The Q2.5 post (`kokotajlo-2026-03`).* It counts as Kokotajlo's. The byline lists Brendan
+  Halstead first, but the quoted words are in a section headed with Kokotajlo's own name
+  ("Updated forecasts: Daniel"). A section signed by one person is that person's own words, like
+  a speaker's turn in a written dialogue, which A37 already counts. A dated note under A37 in
+  `docs/amendments.md` says so. The row stays counted.
+
+I ruled nothing on the twelve rows where the blind second coder would have changed what the
+count protects. They keep their first codes, as the block above says.
+
+No news post is written for any of these.
