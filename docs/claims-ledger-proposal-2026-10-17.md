@@ -1,5 +1,10 @@
 # Proposal: a dated-claims ledger per person, scored against delivery
 
+**Settled 2026-10-17: adopted as amendment A27, then widened by A30 and changed by A31
+(2026-10-19) from a scorecard into a record of what the industry's leaders predict, with no hit
+rate. The method in force is `docs/claims-ledger-method.md`. This file is kept as the record of
+what was proposed. (Status note added 2026-12-11.)**
+
 *Written 2026-10-17 by the agent at John's request, relayed through the master session the same
 day. Nothing is built and no record changes with this document: the panel, the statements, the
 scored series, the thresholds, the definition and the verdict all stay as they are, and the
