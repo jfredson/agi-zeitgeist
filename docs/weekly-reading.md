@@ -669,7 +669,8 @@ Settled already, no rows:
   Unger and Arvind Narayanan", so Unger leads and nothing is coded; Unger is added to the panel
   candidates list.
 
-Waiting for me (nothing added; the agent's recommendation in brackets):
+Waiting for me (nothing added; the agent's recommendation in brackets; ruled the same day, in the
+next block):
 
 - *Stanford's AI100 report, "AI Goes Mainstream" (2026-11).* The report's own citation dates it
   November 2026, which settles the date at month precision. Whether a five-yearly review of AI
@@ -719,5 +720,55 @@ Waiting for me (nothing added; the agent's recommendation in brackets):
   update, posted by Brendan Halstead) may be a piece he did not lead (A37). For "Steering AI
   Beyond Automation", the session took the byline in the text, not the newsletter's author
   field, as deciding who leads; that reading is mine to confirm.
+
+No news post is written for any of these.
+
+**2026-12-11, my rulings on the items waiting from the intake above ("All as recommended, and the
+Q2.5 section counts"):**
+
+- *Stanford's AI100 report, "AI Goes Mainstream".* Added to the events list, dated 2026-11
+  (`ai100-2026-report`), beside the International AI Safety Report. A review of AI as a whole,
+  written jointly by a standing study panel, is the list's kind of report. Its date comes from
+  the report's own citation (search log `events-030`).
+- *The joint statement of the National Cyber Director, the NSA and CISA (2026-12-02).* No row.
+- *First Page Sage's 63.2%.* Context only, not a second source.
+- *Aschenbrenner's investor letter.* The twelve held rows are taken in (`aschenbrenner-2026-01`
+  to `-12`, without `-09`). The words are his and the full text is publicly readable, so the
+  confidential mark on the cover does not keep them out. His first 2026 count (search log
+  `aschenbrenner-034`) leaves out one passage (`-09`). Each row was coded a second time blind
+  before it went in, and the differences are in its notes.
+- *Hassabis, the RSA's upload of 2026-12-03.* The two held rows are taken in
+  (`hassabis-2026-25` and `-28`, dated 2026-09 like the speech), and his count continues (search
+  log `hassabis-235`) without removing any row. `hassabis-2026-20` is corrected: the line is from
+  his prepared speech, so its source type is a talk and it was unprompted, not an interview
+  answer. Its quote was checked against a second transcript, which carries every quoted word.
+- *Amodei's post of 2026-12-06 backing a global pause.* Left out.
+- *Legg's claim.* There was no recommendation on this one, so the claims method decides it as
+  written: the bar uses the speaker's own definition only if the same source gives one. The
+  posts of 2026-11-25 do not define Minimal AGI, and the thread links to no definition. Its only
+  link goes to the DeepMind Institute's home page, which does not use the term. So the claim stays
+  marked as having no test anyone could check. This is the session's reading of the method, not
+  a separate ruling of mine.
+- *Brynjolfsson's "We Must Act Now" statement.* Not a statement row. It meets rule 1 of the
+  events list (A22): 242 people signed it, among them Yoshua Bengio, Yann LeCun, Jeff Dean and
+  staff of Anthropic and OpenAI. So it is added as an open letter, dated 2026-07-13 from the
+  release that announced it (`we-must-act-now-statement-2026`, search log `events-031`).
+- *The five recordings* (Narayanan on The Ezra Klein Show, Musk's Tablet interview, Suleyman's
+  Axios video, Mensch's CNBC interview of 2026-11-17, Tegmark on Al Jazeera) go to a later
+  session that can capture YouTube's own captions. They are not in this intake.
+- *Passages only about what should be done.* Confirmed: a passage only about what should be done,
+  with no capability, timing or consequence in view, is not counted in the every-third count.
+  The counts in this intake were checked against this reading. REGULATION_RESULT
+- *Smaller points.* Altman's "people realize" stays off the claims page. Kai-Fu Lee's "40%" is
+  not a claim. The byline in the text, not a newsletter's author field, decides who leads.
+  Full passes of Mollick's and Kai-Fu Lee's other sources are later tasks.
+- *The Q2.5 post (`kokotajlo-2026-03`).* It counts as Kokotajlo's. The byline lists Brendan
+  Halstead first, but the quoted words are in a section headed with Kokotajlo's own name
+  ("Updated forecasts: Daniel"). A section signed by one person is that person's own words, like
+  a speaker's turn in a written dialogue, which A37 already counts. A dated note under A37 in
+  `docs/amendments.md` says so. The row stays counted.
+
+I ruled nothing on the twelve rows where the blind second coder would have changed what the
+count protects. They keep their first codes, as the block above says.
 
 No news post is written for any of these.

@@ -1446,6 +1446,14 @@ of four). Each byline was opened on 2026-12-11. LeCun's 2026 busy-year count had
 `lecun-2026-04`, so it was redone without it (search log `lecun-135`). Kokotajlo's 2026 count is
 unchanged (`kokotajlo-042`). The 2016 and 2021 years of Russell and Walsh were not busy years.
 
+*A section signed by one author (ruled 2026-12-11).* A section of a jointly written piece signed
+by one author counts as that author's own words. Such a section is like a speaker's turn in a
+written dialogue, which this amendment already counts for the speaker. The case that raised it is
+Daniel Kokotajlo's `kokotajlo-2026-03`, from the AI Futures Project's "Q2.5 2026 Timelines
+Update" on LessWrong (2026-08-16). The post's byline lists Brendan Halstead first, but the quoted
+words are in a section headed with Kokotajlo's own name ("Updated forecasts: Daniel"). So the row
+stays counted, and his 2026 count is unchanged.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
