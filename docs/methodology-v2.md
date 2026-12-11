@@ -8,7 +8,7 @@ Status: frozen for the seed phase. Changes require an amendment entry.
 
 *(Added under amendment A31, decided 2026-10-19.)*
 
-My ruling of 2026-10-19, in his words: "The goal is to make a tracker of the Zeitgeist
+My ruling of 2026-10-19, in my words: "The goal is to make a tracker of the Zeitgeist
 around AGI and the Singularity. We need to track both the traditional academics who have been
 talking about this for decades as well as the new industry leaders who are actually making it
 happen but tend to run way out in front of their skis with their predictions. Both of these are
@@ -138,15 +138,30 @@ Shown separately, each normalized within itself; never combined into an index. W
 
 ## 10. Reliability and reproducibility
 
-**How coding is checked (plain-language note, 2026-10-03).** This is a one-person
-project, and coding is fully model-based: no human codes the posts. Three AI models from
-different companies (Anthropic, Google and OpenAI) code the same sample independently,
-without seeing each other's codes. The final code for each field is the one at least two of
-them agree on; where none agree, it is marked unresolved. Agreement between each pair is
-published, and any field the models can't code consistently is left out of the figures and
-listed as unreliable. Models from different companies can still share blind spots, so this
-is a disclosed limitation: there is no human coder. It replaces the two-person double-coding
-described below wherever the two conflict.
+**How coding is checked, as it is actually done (rewritten 2026-12-10, amendment A40).** This is
+a one-person project, and no human codes anything in the record. Two kinds of material are coded,
+and they are checked in different ways.
+
+- **The panel's statements** (stream E, `data/statements.csv`, 966 rows on 2026-12-10) are found
+  and coded by Claude, an AI model made by Anthropic, under the codebook's written rules; the
+  `coder` field names the run. The rows taken in through tip intake, the weekly reading and the
+  video search (amendments A29, A32 and A35) are coded a second time, blind, by a separate session
+  of the same model, with every disagreement written in the row's notes: 170 of the 966 rows carry
+  such a note on 2026-12-10. The rows of the full collection of October 2026 were coded once. The
+  three-model check planned for them (amendment A28, item 5) was deferred on 2026-10-12 and has not
+  been run. The seed phase's human check (A14, ruling 13: 30 statements for me to code blind, in
+  `data/double-coding/`) was set up and never coded, so the pass check of section 12 was not met.
+  A second coding by the same model shares that model's blind spots, so for most of the panel's
+  rows the only check is that the rules are written down and every row quotes its words.
+- **The forum posts** (the vanguard pilot of stream F, `data/vanguard/`) are coded by three AI
+  models from different companies (Anthropic, Google and OpenAI), each without seeing the others'
+  codes. The final code for each field is the one at least two of them agree on; where none
+  agree, it is marked unresolved. Agreement between each pair is published, and any field the
+  models cannot code consistently is left out of the figures and listed as unreliable. Models from
+  different companies can still share blind spots.
+
+These are disclosed limitations, and they replace the two-person double-coding described below
+wherever the two conflict.
 
 A stratified subset of every coded stream is double-coded with dates and identities hidden where practical; disagreements and per-category agreement are published. Automated coding, if used, is validated separately by era and by source. Published with the data: sampling frames, queries, code, random seeds, source versions, retrieval dates, document identifiers, exclusions, coverage and missingness audits, and snapshots with checksums where the source permits. The README states, per table, whether a reader can reproduce it from public pages or needs the archived microdata.
 

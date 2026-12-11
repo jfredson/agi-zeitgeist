@@ -1,6 +1,10 @@
 # Draft: a measurable definition of "entering the singularity"
 
-**Status: draft for me's review, 2026-10-07. Not adopted. Not part of methodology
+**Settled 2026-10-08: adopted in changed form as amendment A19 (`docs/amendments.md`), which
+made `docs/singularity-entry-definition.md` the test. This draft is kept as the record of what
+was first proposed. (Status note added 2026-12-11.)**
+
+**Status when written: draft for my review, 2026-10-07. Not adopted. Not part of methodology
 version 2.** Written after I noticed that a top comment on r/accelerate ("any
 prediction made right now about the next 5 years is gonna look stupid in retrospect")
 matches one of the standard definitions of the singularity, and asked whether the idea

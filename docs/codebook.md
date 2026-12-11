@@ -1,7 +1,8 @@
 # Codebook, version 2
 
 How each coded unit is coded. Written 2026-09-30 and revised 2026-10-01 (amendment A14),
-2026-10-12 (amendment A28) and 2026-10-18 (amendment A29, tip intake) from `docs/methodology-v2.md`
+2026-10-12 (amendment A28), 2026-10-18 (amendment A29, tip intake), 2026-10-21 (A32, the `tip_missed`
+tag) and 2026-11-20 (A37, lead authors) from `docs/methodology-v2.md`
 section 2, which is the authority; this file turns its rules into decisions with
 examples. Changes go in `docs/amendments.md` first.
 

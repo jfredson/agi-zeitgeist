@@ -166,7 +166,7 @@ rows, and a link to the tracker. Rules:
 - Once the Sentient Horizons Outreach process is ratified (`outreach/` in the
   sentient-horizons repository, proposed 2026-10-17), a note is posted as one of its trials:
   stated before posting, with what came back recorded there.
-- Claude drafts; I edit and posts. Nothing is posted automatically.
+- Claude drafts; I edit and post. Nothing is posted automatically.
 
 ### 7. Hand over
 

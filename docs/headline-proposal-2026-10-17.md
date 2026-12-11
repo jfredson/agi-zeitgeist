@@ -1,5 +1,9 @@
 # Proposal: a headline that measures distance, not a verdict
 
+**Settled 2026-10-17: adopted as amendment A25 (`docs/amendments.md`). A25's "version two" (a
+computed chance and year) was dropped on 2026-12-10 by A39. This file is kept as the record of
+what was proposed. (Status note added 2026-12-11.)**
+
 *Written 2026-10-17 by the agent at my request, relayed through the master session the same
 afternoon. Nothing scored changes with this document: the frozen definition, the thresholds file,
 the scored series and the verdict's wording all stay as they are. The numbered decisions at the

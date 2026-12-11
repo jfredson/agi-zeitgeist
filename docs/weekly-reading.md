@@ -6,7 +6,7 @@ Equation's scan procedure (`docs/scan-procedure.md`, decided 2026-09-19, audited
 2026-10-06). It answers a question I asked on 2026-10-16: how would a report like the
 Anthropic Institute's expectations-gap survey, published that day, be caught by future scans
 instead of by chance? The decisions at the end each carry a confidence and an alternative, as
-the siblings' do, and the schedule is a proposal until I rules on it.
+the siblings' do, and the schedule was a proposal until I ruled on it.
 
 This is a working document, so it uses the project's own words (leg, gauge, row, verdict,
 scanner). The scanner is the fresh Claude session that follows
@@ -56,13 +56,13 @@ It **may not**:
   mark a row so that the site scores it (for leg C that means never ending an id in
   `-rd-leads` for a row that is not the R&D Automation Index itself);
 - add a row with new question wording as though it were a repeat of an existing series;
-- add a speaker, a statement by a panel member, or an AI release that amendment A21's rule
-  does not admit;
+- add a speaker, or an AI release that amendment A21's rule does not admit. A statement by a
+  panel member is added only through part 4, under the tip intake steps (amendment A41);
 - change the window, the parts or the verdicts of the reading; those change by editing this
   document, which is mine.
 
 Anything it wants to do outside those limits becomes a `flagged` item: what it would have
-added, the record it rests on, and why it stopped. I rules after the fact.
+added, the record it rests on, and why it stopped. I rule after the fact.
 
 ## The rule that matters most: a measurement is not the series
 
@@ -443,7 +443,7 @@ ruled yet unless the line says so.
     moved to a cloud routine in the same slot on my ruling of 2026-10-18, first run
     2026-10-19 (see "The schedule").*
 14. **The scheduled run writes no worklog entry.** Moderate confidence; The Upgrade Tree
-    Decided the same on 2026-10-16 (the record is the log, and the Monday digest reads it).
+    decided the same on 2026-10-16 (the record is the log, and the Monday digest reads it).
     Alternative: one `progress` entry per run in the AGI Zeitgeist project. Cheap, but
     fifty-two near-identical entries a year would bury the real ones.
 15. **A first audit after four readings**, me reading every scanner item to date. High
