@@ -1,5 +1,11 @@
 # Proposal: Tesla's Optimus robot, and where it fits in the tracker family
 
+**Settled: amendment A33 (`docs/amendments.md`) records the robot table beside part D, and the
+news post went up as `docs/news/2026-10-21-tesla-starts-making-optimus-how-the-tracker-counts-robots.md`.
+The file paths for the proposed amendment and the news draft named below are from before
+those were merged. This file is kept as the record of what was proposed. (Status note added
+2026-12-11.)**
+
 **Status: a proposal, written 2026-10-21 by the agent, at John's request of the same day. Nothing
 here is entered. No claim file, search-log row, table or page changes until John says yes. The
 draft entries below are written so that they can be copied in as they stand.**

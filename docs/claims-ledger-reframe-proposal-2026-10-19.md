@@ -7,9 +7,9 @@ recommendation). Amendment A31 records the decision. I answered the Huang questi
 separately, "Yes", to the recommendation. This file is kept as the record of what was proposed; the method and the page are
 built from A31.
 
-## my rulings, 2026-10-19
+## My rulings, 2026-10-19
 
-All three were given in his words and relayed by the master session.
+All three are in my own words, relayed by the master session.
 
 1. **What the ledger is for.** "The goal is not to score people on their success at
    predicting the future, the goal is to track the zeitgeist of what these people are saying

@@ -71,8 +71,8 @@ Every file holds one `[claim]` table with these fields.
 | `due_basis` | yes | The words or the sum that gave the year. |
 | `due_date` | no | A full date, where the words name a point earlier than the end of the year ("by September of 2026" gives `2026-09-30`; "in June" gives the last day of June). |
 | `due_early` | no | Where the claim is a range of years, the earlier end, so the page can show the claim was already late against it. |
-| `is_goal` | no | `true` where the words are a stated goal, not a forecast ("we have set internal goals of ...; we may totally fail"). Admitted and scored like any other claim; the page marks it. |
-| `has_probability` | no | `true` where the speaker gave a number ("a 50% chance"). Kept, scored, flagged, and left out of the plain count. |
+| `is_goal` | no | `true` where the words are a stated goal, not a forecast ("we have set internal goals of ...; we may totally fail"). Admitted and given its verdict like any other claim; the page marks it. |
+| `has_probability` | no | `true` where the speaker gave a number ("a 50% chance"). Kept, given its verdict and flagged; the page marks it as a stated chance. |
 | `restates` | no | The id of an earlier claim by the same person that this one repeats with a changed date or condition. |
 | `repeated_on` | no | Dates on which the same person repeated this claim unchanged. |
 | `status` | yes | One of the five words below. |
@@ -158,8 +158,9 @@ A claim is admitted when all four are true. The test never looks at whether it c
    named chief scientist speaking for it.** A claim counts only if it was made while the
    person held that role. A claim made before or after it, or in a gap between two such roles,
    is left out, and the search-log row that found it says why. Each claim's `notes` name the
-   role that applied. The fifteen figureheads are listed under "Order of work". Tesla counts as
-   such a company for Elon Musk's claims as its chief executive from 2019 to 2021 (ruled by me
+   role that applied. The fifteen figureheads are listed under "Order of work". For Elon Musk,
+   Tesla counts as such a company for the years 2019 to 2021, when he had left OpenAI's board
+   and Tesla, where he was chief executive, was his only qualifying role (ruled by me
    2026-10-19).
 2. **The words look forward and are about AI**: they say AI will do, reach or ship something,
    or that it will not by a stated date (see "Readings ruled by me" below). A company's
@@ -195,7 +196,7 @@ recommended (`docs/reviews/claims-ledger-check-2026-10-19.md`):
    ledger reads it the same way, as the first third, so the tenth of the month, and flags it for
    me.
 2. **A forecast that something will not happen by a date is a claim.** "Not in the next two
-   years", "not before 2030", "it will take at least a decade" are scored at the stated date:
+   years", "not before 2030", "it will take at least a decade" are judged at the stated date:
    it came true if there is no public record of the thing by then, and did not if there is.
    The test names the thing in the speaker's words; `due` is the stated date.
 3. **"A few years" and "as little as X" are undated.** "A few years" names no length; "could be
@@ -212,11 +213,11 @@ recommended (`docs/reviews/claims-ledger-check-2026-10-19.md`):
 
 | word | meaning |
 |---|---|
-| `not_yet_due` | The due date has not passed: 31 December of the due year, or `due_date` where the words name an earlier point. Shown, not scored. A claim stays `not_yet_due` until its date passes even where the thing has already happened; the notes may say what has been seen so far, and the verdict is entered when the date passes. |
+| `not_yet_due` | The due date has not passed: 31 December of the due year, or `due_date` where the words name an earlier point. Shown, with no verdict yet. A claim stays `not_yet_due` until its date passes even where the thing has already happened; the notes may say what has been seen so far, and the verdict is entered when the date passes. |
 | `hit` | By the due date, every condition in `bar` was met, shown by a dated primary record of the event itself (the release, the count, the demonstration), not by an argument that it had become possible (given by the managing session on 2026-10-19). For a forecast that something will not happen, a hit is no public record of the thing by the date (reading 2 above). |
 | `missed` | The due date has passed and the bar was not met, or only part of it was. The record says which condition failed. A near miss is a miss with the gap named; there is no "partly". |
-| `withdrawn` | The speaker later said the claim no longer holds: a retraction, not a new date. **Counted as missed in every total.** The word is kept apart only so the page can show that they took it back, and when. A claim the speaker re-dates is not withdrawn: it is a changed repeat (see Restatements), and the earlier claim keeps its own due date and gets its verdict then (decided 2026-10-19). |
-| `unfalsifiable` | The claim has a date but no bar an outsider could test, or its only judge is the speaker ("we will have an internal system I would call AGI"). Decided at entry, when `bar` is written; shown and counted apart, left out of the rate, and a bar is never supplied after the fact. This is the rule the leg B ledger uses for its "no bar" rows. |
+| `withdrawn` | The speaker later said the claim no longer holds: a retraction, not a new date. **Treated as missed.** The word is kept apart only so the page can show that they took it back, and when. A claim the speaker re-dates is not withdrawn: it is a changed repeat (see Restatements), and the earlier claim keeps its own due date and gets its verdict then (decided 2026-10-19). |
+| `unfalsifiable` | The claim has a date but no bar an outsider could test, or its only judge is the speaker ("we will have an internal system I would call AGI"). Decided at entry, when `bar` is written; shown apart, and a bar is never supplied after the fact. This is the rule the leg B ledger uses for its "no bar" rows. |
 
 Verdicts are entered by hand and dated. Nothing scores a claim automatically.
 
@@ -255,25 +256,25 @@ Verdicts are entered by hand and dated. Nothing scores a claim automatically.
 - Where the claim itself is a range of years ("2027 to 2034"), `due` is the later end and
   `due_early` the earlier, so the page can show the claim was already late against its early end.
 - A point year with a spread beside it ("roughly human-level AGI in 2025", with a stated range
-  to 2036) is scored at the point year, and the spread is a second claim with its own due year.
+  to 2036) is judged at the point year, and the spread is a second claim with its own due year.
   Otherwise a speaker could always say the range was the claim.
 - A month or a quarter in the words ("in June", "by September of 2026", "in Q1") sets
   `due_date` to the last day of it.
 - A **goal** ("we have set internal goals of X by Y; we may totally fail") is a dated public
   commitment with the hedge in the speaker's own words. It is admitted, marked `is_goal`, and
-  scored like any other claim.
+  given its verdict like any other claim.
 - A **condition** in the words ("assuming we get regulatory approvals") is kept in
-  `prediction` and `bar`. The claim is still scored on its date; the verdict says whether the
+  `prediction` and `bar`. The claim is still judged on its date; the verdict says whether the
   condition held, so a reader can weigh it.
 
 ## Numbers given as chances
 
-A claim that states a probability ("a 50% chance by 2035") cannot be scored by one outcome. It is
+A claim that states a probability ("a 50% chance by 2035") cannot be settled by one outcome. It is
 entered, flagged `has_probability`, given its note like any other, and marked as a stated chance
 on the page. (Until amendment A31 such claims were kept out of the plain count behind a hit rate;
 there is no rate now.) Hedge
 words ("probably", "I'd be very surprised if not") are not probabilities: those claims are
-scored at face value with the hedge written in `prediction`.
+judged at face value with the hedge written in `prediction`.
 
 ## Restatements
 
