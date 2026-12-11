@@ -6,6 +6,18 @@ their source is archived and listed in `sources/manifest.csv`, and the list is r
 panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
 review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
+## Gabriel Unger (added 2026-12-11)
+
+- **Who:** economist at the Stanford Digital Economy Lab.
+- **What:** the lead author of "Steering AI Beyond Automation"
+  (https://www.normaltech.ai/p/steering-ai-beyond-automation, 2026-10-14), a post on Arvind
+  Narayanan's newsletter whose text opens "By Gabriel Unger and Arvind Narayanan", although the
+  newsletter's own author field names only Narayanan. Under A37 the post gives no row for
+  Narayanan. Whether the byline in the text or the author field decides who leads is put to me
+  in the rulings of 2026-12-11 (`docs/weekly-reading.md`).
+- **How it came in:** flagged by the weekly reading of 2026-12-07 (item panel-narayanan); read
+  and archived by the intake of 2026-12-11 (search log `narayanan-061` onward).
+
 ## Eli Lifland (added 2026-11-20)
 
 - **Who:** forecaster at the AI Futures Project; a co-author of AI 2027.
