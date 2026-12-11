@@ -1558,17 +1558,18 @@ Applies to: `docs/weekly-reading.md` ("What the scanner may and may not do") and
 Was: part 4 (A32) told the reading to take in a new statement by the tip intake steps, but the
 list of what the reading may not do still forbade adding "a statement by a panel member". From
 the first reading with part 4 (2026-10-26) to the reading of 2026-12-07, no reading took in a
-single statement. Every new statement was flagged instead, and the statements file has no row
-retrieved after 2026-11-09, the date of the last ruling on flagged items. Four readings flagged 42
-items that were never ruled on.
+single statement. Every new statement was flagged instead, and the statements file on `main` has
+no row retrieved after 2026-11-09. The flags of 2026-11-23 were ruled on 2026-11-26 and taken in
+by pull request 72, which waits to be merged. The flags of 2026-11-16, 2026-11-30 and 2026-12-07,
+34 items, have had no ruling.
 
 Now: the may-not list allows a statement by a panel member through part 4, and part 4 says that
 taking a readable statement in is the normal outcome, coded under the codebook and coded a second
 time blind, as tip intake does. A busy year is no longer a reason to flag: the reading applies the
 every-third count and takes in the rows it keeps. A statement is flagged only when its words
 cannot be got or two readings are possible. A new dated forecast by an industry leader is still
-flagged for the claims ledger, and the reading still never writes a claim file. The 42 flagged
-items of 2026-11-16 to 2026-12-07 are taken in by a separate session under these rules.
+flagged for the claims ledger, and the reading still never writes a claim file. The 34 unruled
+items are taken in by a separate session under these rules, on top of pull request 72.
 
 Why: A32's promise that every person's new words are found whether or not I read them was kept in
 the searching and broken in the recording. A record that stops growing while the site says every
