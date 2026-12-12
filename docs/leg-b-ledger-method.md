@@ -1,8 +1,10 @@
 # Leg B ledger: method for scoring the 2016 survey's milestone forecasts
 
-**Status: method written 2026-10-09 by the agent, before any ledger row was built. Every
-choice below is the agent's own and I can reverse any of them. Changing a rule after the
-ledger is built is an amendment entry, never a quiet edit.**
+**Status: method written 2026-10-09 by the agent, before any ledger row was built. I ruled on
+it on 2026-10-12 ("all as recommended"), so the choices below are the agent's proposals with my
+approval (amendment A23 lists the rulings). From 2026-12-11 the ledger is re-read twice a year
+(amendment A43, "When the ledger is read again" below). Changing a rule after the ledger is built
+is an amendment entry, never a quiet edit.**
 
 ## What this ledger is for
 
@@ -108,6 +110,23 @@ Rows with no bar are listed but not scored.
 - The same counts split by forecast lead: under five years, five to ten years, and ten years
   or more. A forecast horizon in the definition's sense would show up as forecasts going
   wrong past some lead. With 32 yes-or-no events this is a description, not a measurement.
+
+## When the ledger is read again
+
+Added 2026-12-11 (amendment A43). The ledger was built once, on 2026-10-09, and eleven of its
+milestones were not yet due then. So it is read again twice a year, in January and July, in the
+same month as the panel review (A42), starting January 2027. A reading:
+
+- searches again for a demonstration of every milestone not marked arrived, under the rules
+  above, and records any new one with its source and date;
+- scores every milestone whose forecast date has passed since the last reading;
+- moves the "found by" date in the third verdict, and the elapsed time used for milestones not
+  yet arrived, to the date of the reading;
+- re-runs `scripts/leg_b_ledger.py` and writes a dated note beside `docs/leg-b-ledger-2026-10.md`
+  saying what moved.
+
+A reading changes rows only by these rules. It never changes a verdict's meaning or the survey's
+figures.
 
 ## Files
 

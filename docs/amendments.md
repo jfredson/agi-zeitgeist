@@ -1607,3 +1607,25 @@ mine.
 
 Not changed: nobody joins the panel by this amendment, and A18's rule that a panel change needs an
 amendment stands.
+
+## 2026-12-11: the forecasts ledger is read again twice a year
+
+Decided by: me, in the third Drift Review sitting on this project, choosing the review's
+recommended option ("Twice a year, with panel").
+
+### A43. The forecasts ledger is read again in January and July
+
+Applies to: `docs/leg-b-ledger-method.md` (new section "When the ledger is read again").
+
+Was: the ledger that scores the 2016 expert survey's milestone forecasts was built once, on
+2026-10-09, and nothing said when it would be read again. Eleven of its 32 milestones were not
+yet due then, and they fall due over the coming years, so the ledger would go out of date without
+anyone deciding that it should.
+
+Now: the ledger is read again twice a year, in January and July, in the same month as the panel
+review (A42), starting January 2027. A reading searches again for every milestone not yet
+arrived, scores every milestone whose forecast date has passed, and writes a dated note on what
+moved.
+
+Not changed: the scoring rules, the verdicts and the survey's figures. The ledger still does not
+feed the forecasts part of the singularity test (A23's ruling of 2026-10-12).
