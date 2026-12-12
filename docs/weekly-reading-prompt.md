@@ -178,7 +178,7 @@ Up to two more fetches per person to read a candidate. Log every one in step 5 w
 what `scripts/panel_status.py` reads to say through what date each person was searched.
 
 **Keep the run within one session.** Hand the people to subagents in batches of about eight, in
-file order, each batch told to run the six searches per person and return, for every search,
+file order, each batch told to run every search in steps 1 to 7 above for each person and return, for every search,
 the query, where it ran and a one-line result, plus any candidate: a source (address, date,
 speaker) where the person speaks about AI's possibility, timing, present capability,
 self-improvement or consequences. The subagents do not write files. You log and decide.
@@ -201,7 +201,9 @@ latest row and not more than a year old. Anything older is `noted`.
   outcome, not an exception (amendment A41): a new statement you can read and code is a `new-row`.
   In a busy year (more than ten statements for the person that year, methodology section 3),
   apply the every-third count as earlier rulings did, logging the count as its own search-log
-  row, and take in the rows it keeps.
+  row, and take in the rows it keeps. A passage only about what should be done, with no
+  capability, timing or consequence of AI in view, is not a candidate and is not counted (tip
+  intake step 4).
 - `flagged`: a new statement you cannot take in as the rules require: the words cannot be got
   (no transcript, a paywall, a page that refuses), or two readings are possible. Also every
   new dated forecast by one of the fifteen industry leaders, `for_john` naming the source, so a
