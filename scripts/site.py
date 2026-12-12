@@ -1762,7 +1762,7 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
 <p>The trial run on the past is done. On October 9th, 2026 the test was run on the years 1995 to 2019, and it said "not yet" in every quarter, as it should. That pass rests entirely on the economy part. Neither pattern the trial was expected to show was confirmed: that the internet boom would trip only part B, and that the years when today's AI methods took off would trip only part A (<a href="/method/singularity-test/#tried-on-the-past">the trial in full</a>).</p>
 <p>Two pieces the test still needs before it is complete.</p>
 <ol>
-<li><b>The record of old predictions, for part B.</b> Predictions of the measure in part A, starting with the dates researchers gave in a 2016 survey, set against what then happened. Until it exists, part B cannot be scored.</li>
+<li><b>The record of old predictions, for part B.</b> Forecasts of the measure in part A, set against what then happened. Nobody has built that record yet, so part B cannot be scored. The dates researchers gave in a 2016 survey are checked separately, and they show which way forecasts missed, but they cannot score this part, because they are forecasts of single milestones, not of that measure (<a href="/method/singularity-test/#b-have-forecasts-stopped-working">part B in full</a>).</li>
 <li><b>A second source for part C</b> that is not a company talking about itself.</li>
 </ol>
 </section>
