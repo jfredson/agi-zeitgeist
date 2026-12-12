@@ -42,7 +42,7 @@ When the regular searches did not find something I sent in, the reason is writte
 
 ## Busy years
 
-Where a person made more than ten statements in one year, every statement that gives a timeline is kept, and so is every statement about whether today's systems already have an ability or are already improving themselves. The rest are kept one in every three, counted in date order from the first. Statements are counted by passage, so one long interview can make a busy year on its own. When a statement from that year turns up later, the count is redone, and every count is written in the search log.
+Where a person made more than ten statements in one year, every statement that gives a timeline is kept, and so is every statement about whether today's systems already have an ability or are already improving themselves. The rest are kept one in every three, counted in date order from the first. Statements are counted by passage, so one long interview can make a busy year on its own. When a statement from that year turns up later, the count is redone, and every count is written in the search log. A passage only about what should be done about AI, with nothing in it about what AI can do, when it will come or what it will bring, is not a statement (see [what is not a statement](/method/statements/#how-statements-are-found)), so it is not counted toward the ten or the one in three.
 
 ## Pieces written by several people
 
