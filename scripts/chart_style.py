@@ -80,11 +80,18 @@ def long_date(iso):
     return f"{d.day} {d:%B %Y}"
 
 
+def prose_date(iso):
+    """A date as it is written in sentences: "December 7th, 2026"."""
+    d = date.fromisoformat(iso)
+    suffix = "th" if 11 <= d.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+    return f"{d:%B} {d.day}{suffix}, {d.year}"
+
+
 def freshness(speaker_ids, log=None):
     """The sentence every chart or headline that compares people carries (A32, item 3)."""
     d = searched_through(set(speaker_ids), log)
-    return (f"Every person here searched for new words through {long_date(d)}." if d
-            else "Not every person here has been searched for new words this year.")
+    return (f"Each person's new words were searched for through {prose_date(d)}." if d
+            else "Not every person's new words have been searched for this year.")
 
 
 def figure(w=10, h=6, **kw):

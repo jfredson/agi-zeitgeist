@@ -34,6 +34,8 @@ A video counts only if the person is heard speaking in it, on their own channel,
 
 **Counting.** Each distinct passage of an essay, talk or interview is its own statement, so one interview can give several. Where one passage makes separate claims about separate abilities, it gives one statement for each. An interview recorded well before it was published is dated by when it was published.
 
+**What is not a statement.** A passage only about what should be done about AI, such as regulation, a pause, or who should govern it, is not recorded when nothing in it is about what AI can do, when it will come or what it will bring. A passage counts if any of those is in view, even when its main point is policy, and a passage that could be read either way counts.
+
 **Busy years.** Where a person made more than ten statements in one year, all of the following are kept: every statement that gives a timeline, and every statement about whether today's systems already have an ability or are already improving themselves. The rest are kept one in every three, counted in date order from the first, and the count is written in the search log. The busy-year count is redone whenever a statement from that year is found later.
 
 **Pieces written by several people.** A piece written jointly with others counts as one person's own words only when that person is its lead author, the first named in its byline. A forecast in a group piece is the group's wording, and the people named after the first may not have chosen it. A written conversation in which each turn names its speaker counts like an interview, each person for their own turns.

@@ -189,8 +189,8 @@ part 4 in `docs/weekly-reading-prompt.md`.
 
 After part 4, `scripts/panel_status.py` prints the date through which every panel member has
 been searched, anyone overdue (not searched in the last eight days), and how the tips are spread
-across people. Every chart and headline that compares people states the first of these ("every
-person here searched for new words through ..."), computed from the search log at each build,
+across people. Every chart and headline that compares people states the first of these ("each
+person's new words were searched for through ...", worded so since 2026-12-11), computed from the search log at each build,
 and a comparison is not shared while anyone in it is overdue.
 
 **What it costs.** The reading runs as a cloud routine on my Claude plan, not on the API, so

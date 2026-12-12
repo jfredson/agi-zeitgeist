@@ -1184,6 +1184,10 @@ def copy_data():
         shutil.copy2(src, dst)
     for lic in ("LICENSE-DATA", "LICENSE"):
         shutil.copy2(ROOT / lic, out / (lic + ".txt"))
+    # the claims ledger's flat table is built here, not after, so that the index below lists it
+    # (Drift Review sitting 4, 2026-12-11: it was downloadable but missing from this page).
+    claims_csv(load_claims(all_claims=True))
+    files = sorted(out.rglob("*.csv"))
     # an index page, since the asset host does not list folders: the main tables first, each said
     # in a line, then the working files from the forum trial runs and the double-checking.
     main = {"statements.csv": "every statement by the experts traced so far, with its date, its words and a link to where it was said",
@@ -1195,16 +1199,16 @@ def copy_data():
             "claims.csv": "the claims ledger as one table: each dated prediction by a person on the list, in their words, with its test and its verdict",
             "wide_list_candidates.csv": "the wider list of well-known people the experts were chosen from, and where each name came from"}
     size = lambda f: f"{f.stat().st_size // 1024 + 1} KB"  # noqa: E731
-    li = lambda f, what="": (f'<li><a href="{esc(f.relative_to(DATA).as_posix())}">{esc(f.relative_to(DATA).as_posix())}</a> ({size(f)})'  # noqa: E731
+    li = lambda f, what="": (f'<li><a href="{esc(f.relative_to(out).as_posix())}">{esc(f.relative_to(out).as_posix())}</a> ({size(f)})'  # noqa: E731
                              + (f': {esc(what)}' if what else "") + "</li>")
-    first = [f for f in files if f.relative_to(DATA).as_posix() in main]
-    first.sort(key=lambda f: list(main).index(f.relative_to(DATA).as_posix()))
+    first = [f for f in files if f.relative_to(out).as_posix() in main]
+    first.sort(key=lambda f: list(main).index(f.relative_to(out).as_posix()))
     rest = [f for f in files if f not in first]
     body = (f'<div class="prose narrow"><p>Every table behind the site, as it stood when the site was last built. Each row carries a link to where its number came from. '
             f'Free to reuse with credit (<a href="LICENSE-DATA.txt">the licence</a>). Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href=\"https://agizeitgeist.com/\">agizeitgeist.com</a>. How to cite a version is on <a href="/about/#cite">the About page</a>.</p>'
-            f'<h2>The main tables</h2><ul>{"".join(li(f, main[f.relative_to(DATA).as_posix()]) for f in first)}</ul>'
+            f'<h2>The main tables</h2><ul>{"".join(li(f, main[f.relative_to(out).as_posix()]) for f in first)}</ul>'
             f'<h2>Working files</h2><p>The rest are working files: the forum posts and how each of three AI systems sorted them in each trial run, '
-            f'and the samples used to double-check the sorting of statements. They are kept so that every step can be checked; the plain account is on the <a href="/">home page</a>.</p>'
+            f'and the samples used to double-check the sorting of statements. They are kept so that every step can be checked; the plain account of how each part of the site is made is on <a href="/method/">the How it works pages</a>.</p>'
             f'<ul>{"".join(li(f) for f in rest)}</ul></div>')
     (out / "index.html").write_text(shell(f"Download the data | {SITE_TITLE}", "Every CSV table behind the AGI Zeitgeist Tracker, under CC BY 4.0.", body,
                                           pacific_today().isoformat(), git_commit(), canonical_path="/data/", eyebrow="Data", h1="Download the data"), encoding="utf-8")
@@ -1718,7 +1722,7 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
 
 <h3 id="leg-a">A. Is AI getting better faster and faster?</h3>
 <p><em>The idea, from the inventor Ray Kurzweil: AI gets better faster and faster, so the time it takes to double is itself shrinking.</em></p>
-<p>The measure is how long a job the best AI can finish on its own. METR, a research group that tests AI systems, gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. Most tests of AI are maxed out within a year or two; this one keeps rising, which is why it was chosen. That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))} Since September 2026 METR has stopped updating this series, and its tests cannot measure past 16 hours, which the best system has already passed, so the question of what replaces it is open. I have asked METR whether it plans a successor to the series (<a href="{amendment_url('A24')}">the note in the changelog</a>). If the source is replaced, the replacement has to run alongside the old one, with the overlap published, before it counts here, and the switch is a dated entry in the changelog; that was <a href="/method/singularity-test/#if-a-measure-stops">written into the rules</a> before the series stopped, so a swap cannot move the line.</p>
+<p>The measure is how long a job the best AI can finish on its own. METR, a research group that tests AI systems, gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. Most tests of AI are maxed out within a year or two; this one keeps rising, which is why it was chosen. That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))} Since September 2026 METR has stopped updating this series, and its tests cannot measure past 16 hours, which the best system has already passed, so the question of what replaces it is open. I have asked METR whether it plans a successor to the series (<a href="{amendment_url('A24')}">the note in the changelog</a>). On November 20th, 2026, METR published <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">a harder set of tasks</a>, scored together with the old ones, and whether this part follows it is still to be decided. If the source is replaced, the replacement has to run alongside the old one, with the overlap published, before it counts here, and the switch is a dated entry in the changelog; that was <a href="/method/singularity-test/#if-a-measure-stops">written into the rules</a> before the series stopped, so a swap cannot move the line.</p>
 <figure class="fig"><a href="leg-a-time-horizon.png" title="Open the chart full size"><img src="leg-a-time-horizon.png" alt="The longest programming job each AI system gets right half the time, from 2019 to 2026, and how many days that length took to double"></a>
 <figcaption>Filled dots were the best system on the day they came out; hollow dots were not. METR says its tests cannot measure reliably beyond 16 hours, so a year that includes such a reading is drawn hollow in the lower chart and not scored. The latest best system is {esc(latest['name'])}, at {latest['value']/60:.0f} hours, {latest['date'].strftime('%B %Y')}. The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
 <details><summary>Every system measured ({len(a_pts)}) and every twelve-month window</summary>
@@ -1929,7 +1933,6 @@ def main():
     n_docs = render_method(built, git_commit())
     n_news = render_news(built, git_commit())
     n_data = copy_data()
-    claims_csv(load_claims(all_claims=True))
     (SITE / "data" / "headline.json").write_text(json.dumps(headline, indent=2), encoding="utf-8")
     disagree_page(built, git_commit())
     about_page(sc, built, git_commit())
