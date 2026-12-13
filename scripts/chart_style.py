@@ -76,8 +76,8 @@ def searched_through(speaker_ids, log=None, year=None):
 
 
 def long_date(iso):
-    d = date.fromisoformat(iso)
-    return f"{d.day} {d:%B %Y}"
+    """Every date on the site is spelled as prose spells it, "December 7th, 2026" (John, 2026-12-13)."""
+    return prose_date(iso)
 
 
 def prose_date(iso):

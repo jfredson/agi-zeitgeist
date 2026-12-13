@@ -43,7 +43,7 @@ class RecentNews(unittest.TestCase):
 
     def test_date_written_out_and_title_escaped(self):
         html = zsite.recent_news(DATED, OPENER, OPENER["slug"])
-        self.assertIn('<time datetime="2026-11-10">10 November 2026</time>', html)
+        self.assertIn('<time datetime="2026-11-10">November 10th, 2026</time>', html)
         self.assertIn("Post 10 &amp; more", html)
 
     def test_a_labelled_navigation_region_headed_recent_news(self):
