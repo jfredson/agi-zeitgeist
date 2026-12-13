@@ -6,6 +6,45 @@ their source is archived and listed in `sources/manifest.csv`, and the list is r
 panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
 review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
+## Alan D. Thompson (added 2026-12-13)
+
+- **Who:** AI consultant who publishes LifeArchitect.ai and the newsletter The Memo; on no tier
+  of `data/speakers.csv` and not in `data/wide_list_candidates.csv`. His site has come up once
+  before, as a third-party collection of Kurzweil video quotes (search log `kurzweil-090`,
+  `kurzweil-115`, `kurzweil-119`), never as a speaker.
+- **What:** his page "Alan's conservative countdown to AGI" (https://lifearchitect.ai/agi/), a
+  gauge he moves by his own judgment as named systems appear, reached 100% with the label
+  "Realized in lab: Dec/2026". The page's newest entry reads "100%: 2026-era frontier models
+  including Gemini 4 Next (Krypton + Cobalt): AGI realized in lab." It defines AGI as "a machine
+  that performs at the level of an average (median) human", and adds "a slightly stricter
+  definition for AGI that includes the ability to act on the physical world via embodiment". The
+  last step he counts, fine-motor assembly such as putting together IKEA furniture, is taken as
+  available in the lab: the same entry says "there is no public IKEA assembly demonstration yet"
+  and "Public availability will follow gradually, as with past innovations." The gold plaque
+  image on the page carries his line "...the weight of evidence establishes that artificial
+  general intelligence (a system performing at the level of an average human across fields) is
+  now available in lab." (read from the image in the Reddit post below, not from page text).
+- **Date:** month precision, December 2026. The entry names Google test code of 2026-12-05,
+  and the Reddit post below shows the gauge at 100% on 2026-12-13.
+- **How it came in:** a tip from John on 2026-12-13, a screenshot of an r/singularity post by
+  u/LionLikeMan, "Alan's conservative countdown to AGI finally reached 100% !" (flair "the
+  Singularity is Nearer"; an image post of the gauge and plaque), posted about 12:20 Pacific on
+  2026-12-13, with 94 points and 70 comments 36 minutes after posting.
+- **The post and the vanguard sub-series:** not coded. Under the vanguard amendment
+  (`docs/amendments/2026-10-02-vanguard-stream.md`, section 1) a post sent in by hand enters the
+  forum record only if the quarter's sampling picks it: the top 20 posts of 2026Q4 by score, or
+  the quarter's random draw. For scale, the 20th post of 2026Q3 scored 3,176, out of 5,729 posts
+  that quarter (`data/vanguard/r-singularity-pilot-sample.csv`).
+- **Not archived yet:** the page was read on 2026-12-13 through a fetch tool that returns
+  excerpts rather than the whole page (its host was refused to the shell, and reddit.com was
+  refused to the fetch tool), so no copy is in `sources/` and no line is in
+  `sources/manifest.csv`. The post's own permalink was not recovered. Both are for the next
+  intake run from the Mac: save the page under `sources/articles/` with its manifest line, and
+  add the permalink here.
+- **Why it may matter for a panel review:** a running public verdict that AGI has arrived, of
+  the kind r/singularity amplifies. It is one man's gauge, not an outside test, and on its own it
+  moves no figure.
+
 ## Gabriel Unger (added 2026-12-11)
 
 - **Who:** economist at the Stanford Digital Economy Lab.
