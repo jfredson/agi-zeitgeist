@@ -777,7 +777,7 @@ def render_news(built, commit):
         recent = recent_news(dated, opener, p["slug"])
         body_html = f'<div class="post-layout">{article}{recent}</div>' if recent else article
         page = shell(f"{fm.get('title', p['slug'])} | {SITE_TITLE}", fm.get("summary", ""), body_html, built, commit,
-                     canonical_path=f"/news/{p['slug']}/", eyebrow=f"News · {long_date(fm['date'])} · {kind}", h1=fm.get("title", p["slug"]),
+                     canonical_path=f"/news/{p['slug']}/", eyebrow=f"News · {prose_date(fm['date'])} · {kind}", h1=fm.get("title", p["slug"]),
                      lede=(None if fm.get("kind") == "start-here" else esc(fm.get("summary", ""))), active="/news/", image=card)
         (out_root / p["slug"]).mkdir(exist_ok=True)
         (out_root / p["slug"] / "index.html").write_text(page, encoding="utf-8")
@@ -785,7 +785,7 @@ def render_news(built, commit):
     if opener:
         fm = opener["fm"]
         items += (f'<div class="opener"><span class="k">Start here</span><h3><a href="/news/{opener["slug"]}/">{esc(fm["title"])}</a></h3>'
-                  f'<p>{esc(fm.get("summary", ""))}</p><p class="meta">{long_date(fm["date"])} · about {round(opener["words"] / 100) * 100:,} words · <a href="/news/{opener["slug"]}/">read it</a></p></div>')
+                  f'<p>{esc(fm.get("summary", ""))}</p><p class="meta">{prose_date(fm["date"])} · about {round(opener["words"] / 100) * 100:,} words · <a href="/news/{opener["slug"]}/">read it</a></p></div>')
     if dated:
         items += '<ul class="news-list">' + "".join(
             f'<li class="news-item"><time datetime="{p["fm"]["date"]}">{p["fm"]["date"]}</time><span class="kind">{esc(NEWS_KINDS.get(p["fm"].get("kind"), ""))}</span>'
@@ -831,7 +831,7 @@ def recent_news(dated, opener, current_slug, count=RECENT_NEWS_COUNT):
     if not recent:
         return ""
     items = "".join(
-        f'<li><p class="side-news-meta"><time datetime="{p["fm"]["date"]}">{long_date(p["fm"]["date"])}</time></p>'
+        f'<li><p class="side-news-meta"><time datetime="{p["fm"]["date"]}">{prose_date(p["fm"]["date"])}</time></p>'
         f'<a class="side-news-title" href="/news/{p["slug"]}/">{esc(p["fm"]["title"])}</a></li>' for p in recent)
     start = (f' · New here? <a href="/news/{opener["slug"]}/">Start with where the test stands</a>.'
              if opener and opener["slug"] != current_slug else "")
@@ -840,18 +840,13 @@ def recent_news(dated, opener, current_slug, count=RECENT_NEWS_COUNT):
             f'<ul class="side-news-list">{items}</ul><p class="side-news-foot"><a href="/news/">All news</a>{start}</p></nav>')
 
 
-def long_date(iso):
-    d = date.fromisoformat(iso)
-    return f"{d.day} {d:%B %Y}"
-
-
 def provenance(built, commit):
     """The plain-language provenance clause of the attribution line (design standard, section 8)."""
     n_statements = len(read("statements.csv"))  # tip rows count like any other (A32)
     n_world = len(read("world_measures.csv"))
     posts = DATA / "vanguard" / "full-run-posts.csv"
     n_posts = (sum(1 for _ in posts.open(encoding="utf-8")) - 1) if posts.exists() else 0
-    return (f"Last built {long_date(built)} (version {esc(commit)}) from {n_statements} expert statements, "
+    return (f"Last built {prose_date(built)} (version {esc(commit)}) from {n_statements} expert statements, "
             f"{n_world} measurements of AI and the economy and {n_posts} community posts.")
 
 
@@ -1298,7 +1293,7 @@ def verdict_note(c):
     tracker"): whether its date has passed, and what happened. Never totalled anywhere."""
     end = c["due_date"] if isinstance(c.get("due_date"), date) else date(c["due"], 12, 31)
     passed = end < pacific_today()
-    when = f'Its date passed on {end.strftime("%-d %B %Y")}' if passed else "Its date has not come"
+    when = f'Its date passed on {prose_date(end.isoformat())}' if passed else "Its date has not come"
     src = f' (<a href="{esc(c["verdict_source"])}">where this is shown</a>)' if c.get("verdict_source") else ""
     if c["status"] == "hit":
         return f"{when}; it came true. {esc(c['verdict_why'])}{src}"
@@ -1369,7 +1364,7 @@ def claims_page(sc, claims, built, commit):
             if c.get("restates"):
                 marks.append(f'<a class="chip" href="#{esc(c["restates"])}">restates an earlier claim</a>')
             quote = (f'&ldquo;{esc(c["quote"])}&rdquo;' if c.get("quote") else f'<span class="dim">{esc(c["reported_as"])}</span>')
-            due = f'for {c["due"]}' + (f' (by {c["due_date"].strftime("%-d %B %Y")})' if c.get("due_date") else "") + (f', or as early as {c["due_early"]}' if c.get("due_early") else "")
+            due = f'for {c["due"]}' + (f' (by {prose_date(c["due_date"].isoformat())})' if c.get("due_date") else "") + (f', or as early as {c["due_early"]}' if c.get("due_early") else "")
             items.append(f'<li id="{esc(c["id"])}"><span class="mono">{said(c)}</span> {" ".join(marks)}<br>'
                          f'{quote} (<a href="{esc(c["source_url"])}">the source</a>; {esc(c["occasion"])}) &middot; {esc(due)}<br>'
                          f'<span class="dim"><b>What it says:</b> {esc(c["prediction"])} <b>What would show it:</b> {esc(c["bar"])}</span><br>'
@@ -1541,7 +1536,7 @@ def side_news():
     if len(dated) < NEWS_MIN_POSTS:
         return ""
     items = "".join(
-        f'<li><p class="side-news-meta"><time datetime="{p["fm"]["date"]}">{long_date(p["fm"]["date"])}</time>'
+        f'<li><p class="side-news-meta"><time datetime="{p["fm"]["date"]}">{prose_date(p["fm"]["date"])}</time>'
         f'<span class="kind">{esc(NEWS_KINDS.get(p["fm"].get("kind"), ""))}</span></p>'
         f'<a class="side-news-title" href="/news/{p["slug"]}/">{esc(p["fm"]["title"])}</a></li>' for p in dated[:NEWS_ON_HOME])
     foot = f'<p class="side-news-foot">New here? <a href="/news/{opener["slug"]}/">Start with where the test stands</a>.</p>' if opener else ""
@@ -1586,7 +1581,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <p class="kicker">The four pillars of the singularity</p>
 <div class="conds">{rows}</div>
 <p class="fresh">Each bar shows how far that measure has come since {sc['reference_year']} toward the line where it would count.</p>
-<p class="fresh">Scored {long_date(built)} from public numbers. <a href="{AMENDMENTS_URL}">Track the changes here.</a></p>
+<p class="fresh">Scored {prose_date(built)} from public numbers. <a href="{AMENDMENTS_URL}">Track the changes here.</a></p>
 </div>
 <div class="land-side">
 <aside class="card">
@@ -1870,7 +1865,7 @@ def method_section(sc, built, commit):
 <p>Everything on the home page is worked out from tables anyone can <a href="/data/">download</a>, and every row in those tables links to where it came from. What people said and expected is kept in <a href="/data/statements.csv">one set of tables</a>, and what the world actually did (how good AI got, what the companies reported, how the economy grew) in <a href="/data/world_measures.csv">another</a>; the two are never mixed. Every search that was run to find a quote is <a href="/data/search_log.csv">written down</a>, so that someone else can run it again. The rules are set out in plain words on four pages: <a href="/method/singularity-test/">how the singularity test works</a>, <a href="/method/statements/">how a statement is found and sorted</a>, <a href="/method/leaders/">how the industry leaders' predictions are recorded</a> and <a href="/method/keeping-current/">how the record is kept up to date</a>. The full working files, with the history of every rule and every change, are in <a href="{WORKING_FILES}" rel="noopener">the project's public repository</a>.</p>
 <p>Most statements are found by the same fixed searches, run for every person on the panel. Some I come across myself, in an interview or an article, and send in; these are taken in the same way as any other, coded by the same rules, and count in every figure, and each is marked "added from a tip" (<a href="/method/keeping-current/#added-from-a-tip">the full list, with how many each person has</a>). So that what I happen to read does not decide whose words are on the record, every person on the panel is searched for new statements every week (from 26 October 2026), and every chart that compares people says how recently all of them were searched. When the searches miss something I sent in, a better search is added automatically and run for everyone from the next week, not only for that person; searches are only ever added, and each one is listed on <a href="/method/keeping-current/#searches-added-from-tips">a list of its own</a> with its date and the tip that prompted it. <a href="/method/keeping-current/#statements-i-send-in">How tips are taken in</a>.</p>
 <p>I wrote the rules for finding and sorting statements, and I decided every rule and every line of the test; Claude, an AI model made by Anthropic, did the searching and sorting by those rules. The forum posts were sorted by three AI systems from three companies with no person checking them, and systems from different companies can still share blind spots.</p>
-<p class="cite" id="cite">Cite as: Fredrickson, J. A. (2026). <em>AGI Zeitgeist Tracker</em> [dataset]. Version of {built} ({esc(commit)}). {SITE_URL}. Data under <a href="/data/LICENSE-DATA.txt">CC BY 4.0</a>; scripts under MIT. The charts are pictures; the table linked beside each one holds the numbers drawn. The test's lines were fixed on {long_date(sc['adopted'])}; <a href="{REPO}/blob/main/docs/singularity-entry-definition.md#7-record-of-the-rulings-2026-10-08">the record of that decision</a>.</p>
+<p class="cite" id="cite">Cite as: Fredrickson, J. A. (2026). <em>AGI Zeitgeist Tracker</em> [dataset]. Version of {built} ({esc(commit)}). {SITE_URL}. Data under <a href="/data/LICENSE-DATA.txt">CC BY 4.0</a>; scripts under MIT. The charts are pictures; the table linked beside each one holds the numbers drawn. The test's lines were fixed on {prose_date(sc['adopted'])}; <a href="{REPO}/blob/main/docs/singularity-entry-definition.md#7-record-of-the-rulings-2026-10-08">the record of that decision</a>.</p>
 </section>"""
 
 

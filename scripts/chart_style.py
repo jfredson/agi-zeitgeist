@@ -75,11 +75,6 @@ def searched_through(speaker_ids, log=None, year=None):
     return min(latest.values())
 
 
-def long_date(iso):
-    d = date.fromisoformat(iso)
-    return f"{d.day} {d:%B %Y}"
-
-
 def prose_date(iso):
     """A date as it is written in sentences: "December 7th, 2026"."""
     d = date.fromisoformat(iso)
