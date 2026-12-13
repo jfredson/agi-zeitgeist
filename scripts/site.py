@@ -788,7 +788,7 @@ def render_news(built, commit):
                   f'<p>{esc(fm.get("summary", ""))}</p><p class="meta">{long_date(fm["date"])} · about {round(opener["words"] / 100) * 100:,} words · <a href="/news/{opener["slug"]}/">read it</a></p></div>')
     if dated:
         items += '<ul class="news-list">' + "".join(
-            f'<li class="news-item"><time datetime="{p["fm"]["date"]}">{p["fm"]["date"]}</time><span class="kind">{esc(NEWS_KINDS.get(p["fm"].get("kind"), ""))}</span>'
+            f'<li class="news-item"><time datetime="{p["fm"]["date"]}">{long_date(p["fm"]["date"])}</time><span class="kind">{esc(NEWS_KINDS.get(p["fm"].get("kind"), ""))}</span>'
             f'<h3><a href="/news/{p["slug"]}/">{esc(p["fm"]["title"])}</a></h3><p>{esc(p["fm"].get("summary", ""))}</p></li>' for p in dated) + "</ul>"
     else:
         items += '<p class="empty">No post yet. The first is written the day something of note moves.</p>'
