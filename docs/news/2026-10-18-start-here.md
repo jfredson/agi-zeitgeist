@@ -33,7 +33,7 @@ The four parts each come from a well-known thinker:
 
 The test's answer, as of 18 October 2026, is ["Not yet."](/) All four parts would have to cross their lines and stay across for a year, and none of them has.
 
-A plain "not yet" says nothing about whether anything is moving, so the top of the home page also gives the average of how far the three measurable parts have come towards their own lines: [32 percent](/status.json). The pace is 43 percent of the way. AI's share of the research is 52 percent of the way, because 26 is a little over half of its line of 50. The economy is at 0 percent: growth of 2.9 percent is below the economy's own long-run average, so it has come none of the way ([the four parts](/#singularity)). The economy is always named beside the average, because the test needs every part to cross, so the slowest part holds the answer back. The 32 percent is not a forecast. With the economy at zero, the test as a whole has not begun to pass.
+A plain "not yet" says nothing about whether anything is moving, so the top of the home page also gives the average of how far the three measurable parts have come toward their own lines: [32 percent](/status.json). The pace is 43 percent of the way. AI's share of the research is 52 percent of the way, because 26 is a little over half of its line of 50. The economy is at 0 percent: growth of 2.9 percent is below the economy's own long-run average, so it has come none of the way ([the four parts](/#singularity)). The economy is always named beside the average, because the test needs every part to cross, so the slowest part holds the answer back. The 32 percent is not a forecast. With the economy at zero, the test as a whole has not begun to pass.
 
 If current trends simply continued, AI's share of the research would cross its line in 2027 and the pace somewhere between 2028 and 2048, but the economy would not cross at all ([the four parts](/#singularity)). On current trends, then, the test is not met.
 
@@ -51,7 +51,7 @@ Every Monday morning, from 19 October 2026, a scheduled check reads the past wee
 
 The biggest open question is METR's answer, or a new version of its measurements, which would settle what the pace part is scored on from here.
 
-AI's share of the research sits closest to its line, but it rests on only two figures from Anthropic so far, under 1 percent in February 2026 and 26 percent in August ([the company's page](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The next figure will show whether it is still climbing towards half.
+AI's share of the research sits closest to its line, but it rests on only two figures from Anthropic so far, under 1 percent in February 2026 and 26 percent in August ([the company's page](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The next figure will show whether it is still climbing toward half.
 
 For the economy, the [World Bank](https://www.worldbank.org/) has not yet published a figure for 2026. When it does, the economy part will move off zero only if growth beats its own long-run average ([the four parts](/#singularity)).
 

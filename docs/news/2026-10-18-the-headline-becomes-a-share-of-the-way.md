@@ -2,7 +2,7 @@
 title: The home page now shows how far each part of the test has come, beside its answer
 date: 2026-10-18
 kind: headline-moved
-summary: A bare "not yet" says nothing about whether anything is moving. The top of the home page now also shows how far each part of the test has come towards its line, always beside the part furthest behind, the economy, at zero. The answer itself has not changed.
+summary: A bare "not yet" says nothing about whether anything is moving. The top of the home page now also shows how far each part of the test has come toward its line, always beside the part furthest behind, the economy, at zero. The answer itself has not changed.
 records: [A25]
 before: "Not yet, and nothing more"
 after: "Not yet, and 32 percent of the way, with the economy at 0"
@@ -25,7 +25,7 @@ Until 17 October 2026, the top of the home page said "Not yet." and nothing else
 
 ## What the Top of the Page Says Now
 
-On 17 October 2026 I added a number under the answer ([the change and my reasons, in the site's changelog](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md#a25-the-headline-average-and-the-on-current-trends-sentence)). Each part has its own line to cross, and the number is the average of how far the parts have come towards their lines: [32 percent](/status.json). The pace of AI's improvement is 43 percent of the way to its line, the share of AI research done by AI is 52 percent, and the economy is at 0, because its growth is still below its own long-run average. The forecasts part cannot be scored yet, so the average is over the other three.
+On 17 October 2026 I added a number under the answer ([the change and my reasons, in the site's changelog](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md#a25-the-headline-average-and-the-on-current-trends-sentence)). Each part has its own line to cross, and the number is the average of how far the parts have come toward their lines: [32 percent](/status.json). The pace of AI's improvement is 43 percent of the way to its line, the share of AI research done by AI is 52 percent, and the economy is at 0, because its growth is still below its own long-run average. The forecasts part cannot be scored yet, so the average is over the other three.
 
 Under the number, one sentence says where each part would go if current trends simply continued: AI's share of the research would cross its line in 2027, the pace somewhere between 2028 and 2048, and the economy not at all. So on current trends the test is not met ([the home page](/)).
 

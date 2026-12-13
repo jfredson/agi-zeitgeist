@@ -542,14 +542,14 @@ def chart_claims_moved(claims=None, phone=False):
             "Each mark is one forecast of AGI, superintelligence or AI better than people at most things, in their own terms, "
             "at a day it was said (across) and the year it named (up).\n"
             "Dot: a year (hollow: known only from news reports). Bar: a range. Down-pointing triangle: a year it would come by. "
-            "Orange: not before that year. Grey line: 'this year'.", 50), fontsize=9.5, color=INK_2, ha="left", va="top")
+            "Orange: not before that year. Gray line: 'this year'.", 50), fontsize=9.5, color=INK_2, ha="left", va="top")
         fig.text(0.05, 0.1 / h, wrap(
             "Nearer, held or later compares the nearest year named (a range by its nearer end) on the first and the latest day, "
             "a year or more counting as a move. " + cs.freshness(people) + " Source: agizeitgeist.com/data", 56), fontsize=8.5, color=INK_2, ha="left", va="bottom")
         return save(fig, "claims-moved-phone.png")
     titles(fig, title,
            "Each mark is one forecast of AGI, superintelligence or AI better than people at most things, in their own terms, at a day it was said (repeats included) and the year it named.\n"
-           "Dot: a year (hollow: known only from news reports). Bar: a range. Down-pointing triangle: a year it would come by. Orange: not before that year. Grey line: 'this year'.",
+           "Dot: a year (hollow: known only from news reports). Bar: a range. Down-pointing triangle: a year it would come by. Orange: not before that year. Gray line: 'this year'.",
            "Nearer, held or later compares the nearest year named (a range by its nearer end) on the first and the latest day, a year or more counting as a move; terms can change between days."
            + "\n" + cs.freshness(people) + " Source: agizeitgeist.com/data")
     return save(fig, "claims-moved.png")

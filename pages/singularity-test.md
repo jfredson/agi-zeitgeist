@@ -72,7 +72,7 @@ Each part's reading is turned into a share of the way from its starting point in
 
 Where the two ends of a range differ, the sentence gives both, never a single year.
 
-**What I never give** is a date, or a chance by a date, for when the whole test is met. If part B is right, forecasts are exactly what stops working, so a forecast of the whole test would undercut the test. A trend line for one part, labelled "on current trends", is a reading of past data, and it does not claim to know when the whole test will be met. The answer to the test is watched for, not forecast.
+**What I never give** is a date, or a chance by a date, for when the whole test is met. If part B is right, forecasts are exactly what stops working, so a forecast of the whole test would undercut the test. A trend line for one part, labeled "on current trends", is a reading of past data, and it does not claim to know when the whole test will be met. The answer to the test is watched for, not forecast.
 
 ## When the answer changes
 

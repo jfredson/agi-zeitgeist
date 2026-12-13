@@ -970,7 +970,7 @@ def shell(title, description, body, built, commit, *, canonical_path="/", backdr
 <span class="footer-brand">{SITE_TITLE}</span>
 <p class="footer-tag">{TAGLINE}</p>
 <p class="footer-links">{links}</p>
-<p class="footer-meta">© {year} <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>. {provenance(built, commit)} Free to reuse with credit (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>); code under the MIT licence. Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href="https://agizeitgeist.com/">agizeitgeist.com</a>.</p>
+<p class="footer-meta">© {year} <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>. {provenance(built, commit)} Free to reuse with credit (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>); code under the MIT license. Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href="https://agizeitgeist.com/">agizeitgeist.com</a>.</p>
 <p class="footer-parent"><a href="https://sentient-horizons.com/projects/" rel="noopener">A Sentient Horizons project.</a></p>
 </div></div></footer>
 {SHELL_SCRIPT}
@@ -1164,7 +1164,7 @@ def disagree_page(built, commit):
 <h2>What happens to it</h2>
 <p>I rule on it. Some disagreements change the record; some are answered and left as they are. Either way the issue records the ruling and the reason.</p>
 <p>A corrected statement gets a dated note in its row that cites the issue; the search that found it stays in the search log. A changed measure, line or rule is a dated amendment with its reason, never a quiet edit, because the test's lines were fixed before the numbers were looked at. A new reading is a row added with its source. The expert panel is fixed, so that it cannot drift toward the story; adding or removing a person is an amendment too.</p>
-<p>The repository is at <a href="{REPO}" rel="noopener">github.com/jfredson/agi-zeitgeist</a>. Readers also talk it over at <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>: say which number or claim you think is wrong and link a source; a ruling still goes through an issue. The data is free to reuse with credit (CC BY 4.0) and the scripts are under the MIT licence; <a href="/data/">how to cite</a> is on the data page.</p>
+<p>The repository is at <a href="{REPO}" rel="noopener">github.com/jfredson/agi-zeitgeist</a>. Readers also talk it over at <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>: say which number or claim you think is wrong and link a source; a ruling still goes through an issue. The data is free to reuse with credit (CC BY 4.0) and the scripts are under the MIT license; <a href="/data/">how to cite</a> is on the data page.</p>
 </section>"""
     out = SITE / "disagree"
     out.mkdir(exist_ok=True)
@@ -1205,7 +1205,7 @@ def copy_data():
     first.sort(key=lambda f: list(main).index(f.relative_to(out).as_posix()))
     rest = [f for f in files if f not in first]
     body = (f'<div class="prose narrow"><p>Every table behind the site, as it stood when the site was last built. Each row carries a link to where its number came from. '
-            f'Free to reuse with credit (<a href="LICENSE-DATA.txt">the licence</a>). Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href=\"https://agizeitgeist.com/\">agizeitgeist.com</a>. How to cite a version is on <a href="/about/#cite">the About page</a>.</p>'
+            f'Free to reuse with credit (<a href="LICENSE-DATA.txt">the license</a>). Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href=\"https://agizeitgeist.com/\">agizeitgeist.com</a>. How to cite a version is on <a href="/about/#cite">the About page</a>.</p>'
             f'<h2>The main tables</h2><ul>{"".join(li(f, main[f.relative_to(out).as_posix()]) for f in first)}</ul>'
             f'<h2>Working files</h2><p>The rest are working files: the forum posts and how each of three AI systems sorted them in each trial run, '
             f'and the samples used to double-check the sorting of statements. They are kept so that every step can be checked; the plain account of how each part of the site is made is on <a href="/method/">the How it works pages</a>.</p>'
