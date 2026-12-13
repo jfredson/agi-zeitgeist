@@ -74,7 +74,8 @@ def card(path: Path, out: Path):
     for ln in lines:
         d.text((72, y), ln, font=f, fill=INK); y += int(size * 1.2)
     when = date.fromisoformat(fm["date"])
-    kicker = f"NEWS · {when.day} {when:%B %Y} · {KINDS.get(fm.get('kind'), fm.get('kind', ''))}".upper()
+    suffix = "th" if 11 <= when.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(when.day % 10, "th")
+    kicker = f"NEWS · {when:%B} {when.day}{suffix}, {when.year} · {KINDS.get(fm.get('kind'), fm.get('kind', ''))}".upper()
     d.text((72, H - 150), kicker, font=font(SANS, 20, 1), fill=SEPIA)
     numbers = f"{fm['before']} to {fm['after']}" if fm.get("before") and fm.get("after") else fm.get("after", "")
     f_num = font(SANS, 24); yy = H - 112

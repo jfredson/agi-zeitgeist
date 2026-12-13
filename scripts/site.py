@@ -841,8 +841,8 @@ def recent_news(dated, opener, current_slug, count=RECENT_NEWS_COUNT):
 
 
 def long_date(iso):
-    d = date.fromisoformat(iso)
-    return f"{d.day} {d:%B %Y}"
+    """Every date on the site is spelled as prose spells it, "December 7th, 2026" (John, 2026-12-13)."""
+    return prose_date(iso)
 
 
 def provenance(built, commit):
@@ -1298,7 +1298,7 @@ def verdict_note(c):
     tracker"): whether its date has passed, and what happened. Never totalled anywhere."""
     end = c["due_date"] if isinstance(c.get("due_date"), date) else date(c["due"], 12, 31)
     passed = end < pacific_today()
-    when = f'Its date passed on {end.strftime("%-d %B %Y")}' if passed else "Its date has not come"
+    when = f'Its date passed on {prose_date(end.isoformat())}' if passed else "Its date has not come"
     src = f' (<a href="{esc(c["verdict_source"])}">where this is shown</a>)' if c.get("verdict_source") else ""
     if c["status"] == "hit":
         return f"{when}; it came true. {esc(c['verdict_why'])}{src}"
@@ -1369,7 +1369,7 @@ def claims_page(sc, claims, built, commit):
             if c.get("restates"):
                 marks.append(f'<a class="chip" href="#{esc(c["restates"])}">restates an earlier claim</a>')
             quote = (f'&ldquo;{esc(c["quote"])}&rdquo;' if c.get("quote") else f'<span class="dim">{esc(c["reported_as"])}</span>')
-            due = f'for {c["due"]}' + (f' (by {c["due_date"].strftime("%-d %B %Y")})' if c.get("due_date") else "") + (f', or as early as {c["due_early"]}' if c.get("due_early") else "")
+            due = f'for {c["due"]}' + (f' (by {prose_date(c["due_date"].isoformat())})' if c.get("due_date") else "") + (f', or as early as {c["due_early"]}' if c.get("due_early") else "")
             items.append(f'<li id="{esc(c["id"])}"><span class="mono">{said(c)}</span> {" ".join(marks)}<br>'
                          f'{quote} (<a href="{esc(c["source_url"])}">the source</a>; {esc(c["occasion"])}) &middot; {esc(due)}<br>'
                          f'<span class="dim"><b>What it says:</b> {esc(c["prediction"])} <b>What would show it:</b> {esc(c["bar"])}</span><br>'
