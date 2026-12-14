@@ -1005,6 +1005,11 @@ def text_date(value):
     return value
 
 
+def statement_order(sid):
+    """Sort key that puts altman-2026-99 before altman-2026-100: numbers compared as numbers."""
+    return re.sub(r"\d+", lambda m: m.group().zfill(4), sid or "")
+
+
 def not_lead_author_list():
     """The statements and predictions kept out of every figure because they come from a piece written jointly
     with others that the person did not lead (amendment A37, John 2026-11-20). Written from the data."""
@@ -1019,7 +1024,7 @@ def not_lead_author_list():
         return head + "<p>None at present.</p>"
     items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
-                    for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
+                    for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
                      f'{esc(c["prediction"])} <a href="{esc(c["source_url"])}" rel="noopener">Source</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
@@ -1041,7 +1046,7 @@ def added_from_tips():
         return head + "<p>None at present.</p>" + searches_added()
     items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
-                    for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
+                    for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
                      f'{esc(c["prediction"])} <a href="/claims/#{esc(c["id"])}">On the claims page</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
