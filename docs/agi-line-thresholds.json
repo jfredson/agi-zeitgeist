@@ -1,0 +1,30 @@
+{
+  "_what": "Frozen values for the AGI line (docs/agi-line-definition.md). Proposed 2026-12-13 under amendment A44; nothing reads this file yet. Changing any value is an amendment entry in docs/amendments.md.",
+  "proposed": "2026-12-13",
+  "decided_by": "mixed",
+  "amendment": "A44",
+  "persistence_quarters": 4,
+  "all_axes_in_one_system": true,
+  "public_evidence_only": true,
+  "physical_skill": "shown beside the line, not scored",
+  "availability": {
+    "measure": "ARC-AGI, score on the ARC Prize Foundation's own neutral setup (the leaderboard's Standard column)",
+    "version": "ARC-AGI-3 as a stand-in until ARC-AGI-4 launches; the switch to ARC-AGI-4 is an amendment made before its launch",
+    "human_bar": "ARC's own published bar: 100% on ARC's scale, matching the median person who finished each level",
+    "threshold_percent": 100,
+    "counts_provider_adapter_results": false,
+    "cost_limit_usd": null,
+    "cost_limit_note": "Not frozen: ARC's testing policy caps a run at $10,000, but its ARC-AGI-3 leaderboard lists Standard runs costing more. Open for John. The cost of each counted run is recorded beside its score.",
+    "reading_2026_12_13": {"best_system": "Claude Fable 5.2", "score_percent": 81.2, "cost_usd": 21900, "status": "below the line"}
+  },
+  "integration": {
+    "status": "not yet measurable",
+    "watched": ["Princeton HAL agent reliability tracker (hal.cs.princeton.edu/reliability)"]
+  },
+  "depth": {
+    "status": "not yet measurable",
+    "watched": ["Continual Learning Bench (arXiv 2606.05661)"],
+    "excluded": "METR task-length measure: already used by part A of the singularity test"
+  },
+  "prediction": "Depth is the last axis to clear (position #35, 'formed, then frozen'). If depth clears first, the prediction is wrong."
+}
