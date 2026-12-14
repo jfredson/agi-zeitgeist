@@ -88,7 +88,8 @@ project, https://agizeitgeist.com/ (CC BY 4.0).
 2. Log your search first: add a row to `data/search_log.csv` with the exact query,
    where you searched, and the date.
 3. Add the statement to `data/statements.csv`:
-   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order.
+   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order (three digits once a person's year
+     passes 99 rows, as Altman's 2026 did on 2026-12-13).
    - The quote is verbatim, 60 words or fewer, from the linked source.
    - Code the version 2 fields (target capability, frames, endorsement, affect, agency
      and the rest) and the timeline fields as the codebook says. Endorsement needs a

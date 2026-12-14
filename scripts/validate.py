@@ -283,9 +283,10 @@ def check_statements(rows, speakers):
         elif not valid_date(r["date"], r["date_precision"]):
             err(f, i, f"date {r['date']!r} is not a valid {r['date_precision']} date")
         # A one-letter suffix marks one row per capability of a split statement (A15).
-        m = re.match(r"^(.+)-(\d{4})-(\d{2})([a-z]?)$", sid or "")
+        # The number has two digits, or three once a person's year passes 99 rows (Altman's 2026, 2026-12-13).
+        m = re.match(r"^(.+)-(\d{4})-(\d{2,3})([a-z]?)$", sid or "")
         if not m:
-            err(f, i, f"statement_id {sid!r} is not <speaker>-<YYYY>-<NN>[a-z]")
+            err(f, i, f"statement_id {sid!r} is not <speaker>-<YYYY>-<NN or NNN>[a-z]")
         else:
             if m.group(1) != r["speaker_id"]:
                 err(f, i, f"statement_id {sid!r} does not start with speaker_id")
