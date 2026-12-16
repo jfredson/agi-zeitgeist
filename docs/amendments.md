@@ -1436,6 +1436,24 @@ Narayanan is third in his (Kapoor is first), and Legg is last in his (Tim Genewe
 Lifland, Kapoor and Genewein are not on the panel, so they are listed in
 `docs/panel-candidates.md` for the next panel review.
 
+*Four rows the backward pass missed (found 2026-12-11, in the Drift Review's check of pull request
+72).* Each comes from a piece whose byline puts someone else first, so each now carries
+`not_lead_author`, stays in the file and is left out of every figure, count and chart: Stuart
+Russell's `russell-2016-03` (MIT Technology Review, byline Allan Dafoe first), Toby Walsh's
+`walsh-2021-02` (The Conversation, Liz Sonenberg first), Daniel Kokotajlo's `kokotajlo-2026-01`
+(LessWrong, Eli Lifland first) and Yann LeCun's `lecun-2026-04` (arXiv 2602.23643, LeCun third
+of four). Each byline was opened on 2026-12-11. LeCun's 2026 busy-year count had included
+`lecun-2026-04`, so it was redone without it (search log `lecun-135`). Kokotajlo's 2026 count is
+unchanged (`kokotajlo-042`). The 2016 and 2021 years of Russell and Walsh were not busy years.
+
+*A section signed by one author (ruled 2026-12-11).* A section of a jointly written piece signed
+by one author counts as that author's own words. Such a section is like a speaker's turn in a
+written dialogue, which this amendment already counts for the speaker. The case that raised it is
+Daniel Kokotajlo's `kokotajlo-2026-03`, from the AI Futures Project's "Q2.5 2026 Timelines
+Update" on LessWrong (2026-08-16). The post's byline lists Brendan Halstead first, but the quoted
+words are in a section headed with Kokotajlo's own name ("Updated forecasts: Daniel"). So the row
+stays counted, and his 2026 count is unchanged.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
@@ -1590,14 +1608,37 @@ mine.
 Not changed: nobody joins the panel by this amendment, and A18's rule that a panel change needs an
 amendment stands.
 
+## 2026-12-11: the forecasts ledger is read again twice a year
+
+Decided by: me, in the third Drift Review sitting on this project, choosing the review's
+recommended option ("Twice a year, with panel").
+
+### A43. The forecasts ledger is read again in January and July
+
+Applies to: `docs/leg-b-ledger-method.md` (new section "When the ledger is read again").
+
+Was: the ledger that scores the 2016 expert survey's milestone forecasts was built once, on
+2026-10-09, and nothing said when it would be read again. Eleven of its 32 milestones were not
+yet due then, and they fall due over the coming years, so the ledger would go out of date without
+anyone deciding that it should.
+
+Now: the ledger is read again twice a year, in January and July, in the same month as the panel
+review (A42), starting January 2027. A reading searches again for every milestone not yet
+arrived, scores every milestone whose forecast date has passed, and writes a dated note on what
+moved.
+
+Not changed: the scoring rules, the verdicts and the survey's figures. The ledger still does not
+feed the forecasts part of the singularity test (A23's ruling of 2026-10-12).
+
 ## 2026-12-11: a year in review joins the kinds of news post
 
 Decided by: me. On 2026-11-15 I ruled that all five tracker sites get the same "year in review" kind
 of news post, so that each can look back over its year. This site's news check has carried the kind
 since then, on the branch that holds the first one, but no amendment recorded it, while the weekly
-review was given one (A38). This amendment records it.
+review was given one (A38). This amendment records it. (It was first written as A43 on its branch;
+the forecasts-ledger amendment took that number on the main branch the same day, so this one is A44.)
 
-### A43. A year in review joins the kinds of news post
+### A44. A year in review joins the kinds of news post
 
 Applies to: `scripts/check_news.py`, `scripts/news_cards.py`, `scripts/site.py`.
 

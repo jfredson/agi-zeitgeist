@@ -61,7 +61,7 @@ summary, last written on 2026-10-19, had fallen seven weeks behind the record.)
 | `scripts/panel_status.py` | the weekly reading's two checks (A32): the date through which every panel member has been searched, anyone overdue, and how tips are spread across people |
 | `scripts/validate.py` | checks every row: codes, dates, sources, links between files, every reading record in `data/readings/` and every claim file in `data/claims/` |
 | `scripts/charts.py` | builds the charts from the CSV files |
-| `scripts/site.py` | builds `site/index.html` (public copy written under the public-writing rule: no project language, every idea built from scratch; see the Sentient Horizons design standard, section 1a), the leg A to D figures, `site/status.json`, the rendered documents (`site/docs/`, via pandoc), the data copies (`site/data/`) and `site/sitemap.xml`, the list of every page the build made (added 2026-10-31; `site/robots.txt` names it) |
+| `scripts/site.py` | builds `site/index.html` (public copy written under the public-writing rule: no project language, every idea built from scratch; see the Sentient Horizons design standard, section 1a), the leg A to D figures, `site/status.json`, the pages on how the site works (`pages/*.md` to `site/method/`, via pandoc; since 2026-12-11 the working documents in `docs/` stay in the repository and are not published, and `worker/index.js` forwards their old addresses), the data copies (`site/data/`) and `site/sitemap.xml`, the list of every page the build made (added 2026-10-31; `site/robots.txt` names it) |
 | `site/` | the static site; serve locally with `python3 -m http.server 8765 --directory site` |
 | `wrangler.jsonc`, `worker/` | how the site is published: a Cloudflare Worker serving `site/` at agizeitgeist.com (`npx wrangler deploy`) |
 
@@ -74,11 +74,11 @@ Cite a specific commit: the data changes as rows are added, and a commit pins th
 version you used. To cite a single statement, give its `statement_id`
 (e.g. `hinton-2023-02`) along with the commit.
 
-**Licence.** The data in `data/` is under Creative Commons Attribution 4.0 (CC BY 4.0,
+**License.** The data in `data/` is under Creative Commons Attribution 4.0 (CC BY 4.0,
 see [`LICENSE-DATA`](LICENSE-DATA)): reuse it freely, with credit. The scripts in
-`scripts/`, which also build the site, are under the MIT licence (see [`LICENSE`](LICENSE));
+`scripts/`, which also build the site, are under the MIT license (see [`LICENSE`](LICENSE));
 the site's text, like the data, is under CC BY 4.0. When you reuse the
-data, cite it as above, with the commit you used and a link to the licence, and please
+data, cite it as above, with the commit you used and a link to the license, and please
 credit it as: *AGI Zeitgeist Tracker*, by John Andrew Fredrickson, a Sentient Horizons
 project, https://agizeitgeist.com/ (CC BY 4.0).
 
@@ -88,7 +88,8 @@ project, https://agizeitgeist.com/ (CC BY 4.0).
 2. Log your search first: add a row to `data/search_log.csv` with the exact query,
    where you searched, and the date.
 3. Add the statement to `data/statements.csv`:
-   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order.
+   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order (three digits once a person's year
+     passes 99 rows, as Altman's 2026 did on 2026-12-13).
    - The quote is verbatim, 60 words or fewer, from the linked source.
    - Code the version 2 fields (target capability, frames, endorsement, affect, agency
      and the rest) and the timeline fields as the codebook says. Endorsement needs a

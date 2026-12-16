@@ -142,6 +142,12 @@ Read the whole source. A candidate is any passage that bears on possibility, tim
 capability, self-improvement or consequences, under codebook section 0's unit rule and
 amendment A15's one-row-per-capability rule. Section 3's busy-year rule applies to the
 person's year as a whole, and amendment A26 (reworded by A34 on 2026-10-24) keeps every statement on the "now" question.
+A passage only about what should be done (regulation, a pause, who should govern AI), with no
+capability, timing or consequence of AI in view, is not a candidate, so it is not coded and is
+not counted in a busy year's every-third count. A passage counts if any capability, timing or
+consequence of AI is in view, even when its main point is policy, and a doubtful passage counts.
+I confirmed this reading on 2026-12-11 ("Passages only about what should be done" under my
+rulings of that day in `docs/weekly-reading.md`).
 Skip the cold-open montage of an episode when it repeats passages from the body; code the
 passage where it is said in full.
 

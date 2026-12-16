@@ -36,9 +36,9 @@ I think robots matter here because most of the economy is still physical. Goods 
 
 ## How we will treat it
 
-The score does not change. The economy part is still scored on the World Bank's figure alone, and nothing a company says about robots moves it ([the rules of the test](/docs/singularity-entry-definition)).
+The score does not change. The economy part is still scored on the World Bank's figure alone, and nothing a company says about robots moves it ([the rules of the test](/method/singularity-test/)).
 
-Beside the score, I will now show measured evidence that machines are doing paid physical work. It goes in a table under the economy part, the way the AI-research part already shows figures that are not scored ([the change, A33](/docs/amendments)). Three kinds of figure go in that table, each marked for what it is:
+Beside the score, I will now show measured evidence that machines are doing paid physical work. It goes in a table under the economy part, the way the AI-research part already shows figures that are not scored ([the change, A33](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md#a33-machines-doing-paid-physical-work-are-shown-beside-part-d-not-scored)). Three kinds of figure go in that table, each marked for what it is:
 
 - **A count made by someone other than the robot's maker.** That means a trade body's census, a government survey or a regulator's register. The [International Federation of Robotics](https://en.wikipedia.org/wiki/International_Federation_of_Robotics), for example, counted 542,000 factory robots installed around the world in 2024. It does not yet count humanoid robots on their own ([its report for 2024](https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years)).
 - **A customer's own published figures**, such as hours of work or tasks done by robots in its operations, in an annual report or a filing.
@@ -53,7 +53,7 @@ Musk has put dates on Optimus several times, and the claims page keeps each one 
 - On August 19th, 2021, announcing the robot, he said Tesla would "probably have a prototype sometime next year". On September 30th, 2022, a prototype walked on stage ([the prediction](/claims/#2021-08-19-musk-tesla-bot-prototype-next-year)).
 - On July 23rd, 2024, he said Tesla would ramp up production in 2026 and "at that point we'll be providing Optimus robots to uh, outside customers" ([the prediction](/claims/#2024-07-23-musk-optimus-outside-customers-2026)).
 - On January 29th, 2025, he said several thousand robots would be built that year. On January 28th, 2026, he said Optimus was still "not in usage in our factories in a material way" ([the prediction](/claims/#2025-01-29-musk-several-thousand-optimus-this-year)).
-- On October 22nd, 2025, he said a third version of the robot would probably be unveiled in the first three months of 2026. In April 2026 he pushed the unveiling back towards the start of production ([the prediction](/claims/#2025-10-22-musk-optimus-v3-unveil-q1)).
+- On October 22nd, 2025, he said a third version of the robot would probably be unveiled in the first three months of 2026. In April 2026 he pushed the unveiling back toward the start of production ([the prediction](/claims/#2025-10-22-musk-optimus-v3-unveil-q1)).
 - On April 22nd, 2026, he said Optimus would probably "be useful outside of Tesla sometime next year". On October 21st, 2026, he put deliveries to outside companies "around the end of next year", which is the same year ([the prediction](/claims/#2026-04-22-musk-optimus-useful-outside-tesla-next-year)).
 - Also on October 21st, 2026, he said Tesla may release a video within "a month or two" of Optimus "doing things that um that are not pre-programmed" ([the prediction](/claims/#2026-10-21-musk-optimus-video-not-pre-programmed)).
 

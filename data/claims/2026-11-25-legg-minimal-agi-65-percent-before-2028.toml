@@ -1,0 +1,26 @@
+[claim]
+id = "2026-11-25-legg-minimal-agi-65-percent-before-2028"
+speaker_id = "legg"
+when = "2026-11-25"
+when_note = "The posts' timestamps, 18:59 and 19:25 universal time (the same day in London, where he is based)."
+occasion = "Two replies on X, in the thread under his post 'Economics of AGI debate', answering @iruletheworldmo's 'have your timelines updated at all?' and a follow-up asking for an exact percentage"
+source_kind = "own_words"
+source_url = "https://x.com/ShaneLegg/status/2125665607840346357"
+source_locator = "the reply 2125665607840346357 ('over 50% likely') and the reply 2125672365061267760 ('65%'), whose last sentence is quoted after the '...'"
+checked_how = "Read both posts and the reply chain up to the opening post through the public fxtwitter API (api.fxtwitter.com) on 2026-12-11; x.com does not load for automated fetches. OfficeChai's report of 2026-11-26 quotes the same words."
+quote = "I now think it's over 50% likely that we'll have Minimal AGI before 2028. We're getting close now. ... ATM, I'd estimate 65%."
+statement_id = "legg-2026-02"
+prediction = "A chance of over 50%, about 65% 'at the moment', that 'Minimal AGI' arrives before 2028, that is by the end of 2027. He says he expects a better idea after talking the next day to someone tracking 'the key metrics'."
+kind = "timing"
+bar = "None in the source: the posts do not define 'Minimal AGI', and the thread links to no definition (its only link, in the opening post's article on a debate about the economics of AGI, goes to the DeepMind Institute's home page). His definition and test given on Google DeepMind's podcast of 2025-12-11 (an agent that can at least do the cognitive things people can typically do, checked by a task suite and a month or two of searching for a failure) are in another source and are not borrowed, as the ledger takes a test only from the claim's own source."
+due = 2027
+due_basis = "'before 2028': no later than 2027-12-31."
+has_probability = true
+restates = "2010-12-10-legg-human-level-agi-mean-2028"
+status = "unfalsifiable"
+verdict_why = "Names a stage, Minimal AGI, that the posts do not define, so under my reading of 2026-10-19 no outsider test exists in the source; it is also a stated chance. Decided at entry."
+search_ids = ["legg-082", "legg-083", "legg-084", "legg-085", "legg-086"]
+notes = "Role at the time: co-founder of Google DeepMind and its chief AGI scientist (his X profile reads 'Chief AGI Scientist & Co-Founder, Google DeepMind'), counted as a founder in the company's leadership as in his earlier claims (a judgement in the open points for me). A changed repeat of his long-held 50% chance of AGI by 2028: the chance is raised to over 50%, about 65%, and the date is put as before 2028 rather than by 2028; his term is 'Minimal AGI', the name he gave on 2025-12-11 to the level he earlier called AGI. Close to 2025-12-11-legg-minimal-agi-about-two-years (about two years from December 2025, also due 2027), which is a point guess, not a chance. Whether his podcast definition may supply the test here, since 'Minimal AGI' is his own coined term, is a question for me; with it, the claim would carry the same bar as 2025-12-11-legg-minimal-agi-about-two-years and be not_yet_due. Search ids follow the brief's numbering in the person's ordinary series, not a '-claims-' series. The quote is word for word the quote of statement legg-2026-02; it differs from the statement's only in that the validator reads a quote holding '...' as one span, which the statement's own '...' breaks."
+arrives = "agi"
+arrives_term = "Minimal AGI"
+form = "by"

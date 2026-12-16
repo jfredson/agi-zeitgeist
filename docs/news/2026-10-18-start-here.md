@@ -2,14 +2,14 @@
 title: "Are we in the singularity? Where the test stands, and what to watch"
 date: 2026-10-18
 kind: start-here
-summary: People have argued for decades about whether machines will one day outrun us. This site follows what the academics and the people building AI have said, and how their talk has moved, and sets a test of whether the singularity has begun. As of 18 October 2026 the test says not yet.
+summary: People have argued for decades about whether machines will one day outrun us. This site follows what the academics and the people building AI have said, and how their talk has moved, and sets a test of whether the singularity has begun. As of October 18th, 2026 the test says not yet.
 sources:
   - label: The numbers as they stand
     url: https://agizeitgeist.com/status.json
   - label: The test's rules
-    url: https://agizeitgeist.com/docs/singularity-entry-definition
+    url: https://agizeitgeist.com/method/singularity-test/
   - label: Every dated change to the method
-    url: https://agizeitgeist.com/docs/amendments
+    url: https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md
 ---
 
 For decades people have argued about whether machines will one day outrun us. The singularity is the name for that moment: machines getting smarter so quickly that the world changes faster than anyone can keep up with. The step before it is artificial general intelligence, or AGI, a machine that can do most of the thinking work a person can. Some say it is decades away, some say it is already starting, and the trouble is agreeing on what would count as an answer.
@@ -20,7 +20,7 @@ The talk has moved a long way. [Geoffrey Hinton](https://en.wikipedia.org/wiki/G
 
 ## Why the Test Needs Four Parts
 
-Each of the classic descriptions of the singularity, taken alone, gives false alarms. A fast decade in any industry looks like runaway progress. A company can say its AI now does its own research, and nobody outside can check. Every new technology makes old forecasts look foolish, the internet included. So the test asks for several signs at once, and adds one that is measured outside the AI world: whether the world's economy has started growing far faster than it ever has. I set the line each part has to cross [on 8 October 2026](/docs/singularity-entry-definition), before looking at where the numbers stood, so that I could not move the lines to suit the answer.
+Each of the classic descriptions of the singularity, taken alone, gives false alarms. A fast decade in any industry looks like runaway progress. A company can say its AI now does its own research, and nobody outside can check. Every new technology makes old forecasts look foolish, the internet included. So the test asks for several signs at once, and adds one that is measured outside the AI world: whether the world's economy has started growing far faster than it ever has. I set the line each part has to cross [on October 8th, 2026](/method/singularity-test/), before looking at where the numbers stood, so that I could not move the lines to suit the answer.
 
 The four parts each come from a well-known thinker:
 
@@ -31,27 +31,27 @@ The four parts each come from a well-known thinker:
 
 ## Where the Numbers Stand
 
-The test's answer, as of 18 October 2026, is ["Not yet."](/) All four parts would have to cross their lines and stay across for a year, and none of them has.
+The test's answer, as of October 18th, 2026, is ["Not yet."](/) All four parts would have to cross their lines and stay across for a year, and none of them has.
 
-A plain "not yet" says nothing about whether anything is moving, so the top of the home page also gives the average of how far the three measurable parts have come towards their own lines: [32 percent](/status.json). The pace is 43 percent of the way. AI's share of the research is 52 percent of the way, because 26 is a little over half of its line of 50. The economy is at 0 percent: growth of 2.9 percent is below the economy's own long-run average, so it has come none of the way ([the four parts](/#singularity)). The economy is always named beside the average, because the test needs every part to cross, so the slowest part holds the answer back. The 32 percent is not a forecast. With the economy at zero, the test as a whole has not begun to pass.
+A plain "not yet" says nothing about whether anything is moving, so the top of the home page also gives the average of how far the three measurable parts have come toward their own lines: [32 percent](/status.json). The pace is 43 percent of the way. AI's share of the research is 52 percent of the way, because 26 is a little over half of its line of 50. The economy is at 0 percent: growth of 2.9 percent is below the economy's own long-run average, so it has come none of the way ([the four parts](/#singularity)). The economy is always named beside the average, because the test needs every part to cross, so the slowest part holds the answer back. The 32 percent is not a forecast. With the economy at zero, the test as a whole has not begun to pass.
 
 If current trends simply continued, AI's share of the research would cross its line in 2027 and the pace somewhere between 2028 and 2048, but the economy would not cross at all ([the four parts](/#singularity)). On current trends, then, the test is not met.
 
 ## The Most Interesting News So Far
 
-**The pace part has lost its source.** A check of the sources on 16 October 2026 found that [METR's page of measurements](https://metr.org/time-horizons/) now says it is no longer actively updated, as of 8 September 2026. METR also says its tests cannot measure jobs longer than 16 hours, and the best AI has already passed that. Without a replacement, the pace part will soon have nothing current to measure. The test's rules say a replacement must be named first, with a stretch of time where old and new overlap so they can be compared. On 17 October 2026 I wrote to METR to ask whether a new version is planned, and if not, which public measure they would point to. No answer is on the record yet ([every dated change to the method](/docs/amendments)).
+**The pace part has lost its source.** A check of the sources on October 16th, 2026 found that [METR's page of measurements](https://metr.org/time-horizons/) now says it is no longer actively updated, as of September 8th, 2026. METR also says its tests cannot measure jobs longer than 16 hours, and the best AI has already passed that. Without a replacement, the pace part will soon have nothing current to measure. The test's rules say a replacement must be named first, with a stretch of time where old and new overlap so they can be compared. On October 17th, 2026 I wrote to METR to ask whether a new version is planned, and if not, which public measure they would point to. No answer is on the record yet ([every dated change to the method](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md)).
 
-**The economy is the part that keeps the test honest.** I also [ran the test on the years 1995 to 2019](/docs/backward-test-method), years when the test ought to say no, to see whether it would give a false alarm. It did not, but only because of the economy. The pace measure only starts in 2019, so I used a rougher stand-in for it, and the stand-in would have crossed the pace line on its own in 2014. I added the economy part on 8 October 2026 because it is the only part measured outside the AI field, knowing that it reacts years after the technology and so will usually be the part furthest behind. It is what stops the test from finding a singularity that exists only on paper.
+**The economy is the part that keeps the test honest.** I also [ran the test on the years 1995 to 2019](/method/singularity-test/#tried-on-the-past), years when the test ought to say no, to see whether it would give a false alarm. It did not, but only because of the economy. The pace measure only starts in 2019, so I used a rougher stand-in for it, and the stand-in would have crossed the pace line on its own in 2014. I added the economy part on October 8th, 2026 because it is the only part measured outside the AI field, knowing that it reacts years after the technology and so will usually be the part furthest behind. It is what stops the test from finding a singularity that exists only on paper.
 
 ## How to Follow It
 
-Every Monday morning, from 19 October 2026, a scheduled check reads the past week from the site's sources. It can add new figures and flag things for me to decide, but it never changes how anything is scored ([how the weekly check works](/docs/weekly-reading)). When it finds something that moves a number you follow, I will write it up here and say why it matters, and a quiet week gets no post. [The method](/about/#method) says how the record was built and who did what. Think a number here is wrong? [Here's how to tell me, and what happens next](/disagree/).
+Every Monday morning, from October 19th, 2026, a scheduled check reads the past week from the site's sources. It can add new figures and flag things for me to decide, but it never changes how anything is scored ([how the weekly check works](/method/keeping-current/#the-weekly-search)). When it finds something that moves a number you follow, I will write it up here and say why it matters, and a quiet week gets no post. [The method](/about/#method) says how the record was built and who did what. Think a number here is wrong? [Here's how to tell me, and what happens next](/disagree/).
 
 ## What to Watch For
 
 The biggest open question is METR's answer, or a new version of its measurements, which would settle what the pace part is scored on from here.
 
-AI's share of the research sits closest to its line, but it rests on only two figures from Anthropic so far, under 1 percent in February 2026 and 26 percent in August ([the company's page](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The next figure will show whether it is still climbing towards half.
+AI's share of the research sits closest to its line, but it rests on only two figures from Anthropic so far, under 1 percent in February 2026 and 26 percent in August ([the company's page](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The next figure will show whether it is still climbing toward half.
 
 For the economy, the [World Bank](https://www.worldbank.org/) has not yet published a figure for 2026. When it does, the economy part will move off zero only if growth beats its own long-run average ([the four parts](/#singularity)).
 
