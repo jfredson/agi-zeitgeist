@@ -3,7 +3,7 @@ title: "2026 on the AGI Zeitgeist: AI began doing a real share of AI research, t
 date: 2026-12-29
 status: held
 kind: year-in-review
-summary: At one AI company, the share of research led by its own AI went from under 1 percent to 26 percent in six months, which moved one part of the AGI Zeitgeist's test for the singularity to 52 percent of the way to its line. Several leaders of the AI companies said that AGI, or the singularity, is already here or close, and by the end of the year some of them were asking for limits on AI improving itself. The world economy grew at its usual pace. In 2027 some of the boldest dates the industry's leaders have named come due.
+summary: At one AI company, the share of research led by its own AI went from under 1 percent to 26 percent in six months, which moved one part of the AGI Zeitgeist's test for the singularity to 52 percent of the way to its line. Several leaders of the AI companies said that AGI, or the singularity, is already here or close, and by the end of the year some of them were asking for limits on AI improving itself. Forecasts for the world economy's growth in 2026 stayed near its usual pace. In 2027 some of the boldest dates the industry's leaders have named come due.
 records: [A, C, D, A19, A25, A27, A30, A31, A32]
 after: "Where the test stands: 32 percent of the way. Are we in the singularity? Not yet."
 sources:
