@@ -1630,15 +1630,67 @@ moved.
 Not changed: the scoring rules, the verdicts and the survey's figures. The ledger still does not
 feed the forecasts part of the singularity test (A23's ruling of 2026-10-12).
 
+## 2026-12-16: a source I send in is captured first and routed afterward
+
+Decided by: me, in a review session on 2026-12-16, on a session's proposal
+(`docs/intake/proposal-2026-12-16.md`). I took the first recommendation on decision 4 and the
+reviewing session's changed recommendation on decisions 1, 2 and 3 ("Yes, with that change";
+"Keep them separate"; "Yes, session weekly"; "Yes, cue required").
+
+### A44. The intake queue
+
+Applies to: `docs/intake/queue.csv` (new), `docs/intake/proposal-2026-12-16.md` (new),
+`docs/tip-intake.md` (the trigger cues) and `scripts/validate.py` (a check of the queue).
+
+Was: a link sent with the cue `zeitgeist:` started tip intake at once, in whatever session caught
+it (A29, A32). On 2026-12-16 three sources sent from a phone were each handled to the end in the
+chat they arrived in. The questions they raised for me were scattered across those chats, and
+one session proposed a route the vanguard amendment forbids before anyone had settled the route.
+
+Now:
+
+1. A cue starts capture only. The session that catches the link reads the source, records who is
+   speaking and whether they are on a tier, suggests a route, and adds one row to
+   `docs/intake/queue.csv`. It codes nothing and adds nothing to `data/`.
+2. A session at the Mac settles the route itself when an existing procedure already covers the
+   source and no question is open, and records that it did (`ruled_by` is `agent`). A row waits
+   for me only when it raises a question about the method, the codebook or the panel, or when
+   carrying it out would start a new series or change a headline number, a stage or a prediction.
+3. The weekly reading's flagged items are not copied into the queue. They stay in the reading's
+   own file, and my rulings on them stay in `docs/weekly-reading.md`. One sitting reads both.
+4. A session holds a sitting on the queue each week, after the weekly reading. The rows that
+   wait for me come to me as one list in the weekly digest.
+5. A link counts as capture only with one of the three cues in `docs/tip-intake.md`. A link
+   with no cue is not captured.
+
+Not changed: how a tip is counted (A32: at once, in every figure, marked "added from a tip"),
+the tip intake steps themselves, the frozen panel (A18), the vanguard sub-series' rule that a
+post enters only through its sampling, and what the weekly reading may and may not do. The queue
+is a working list and no figure reads it.
+
+Why: a question that is mine should reach me once, on one list, and a source that raises no
+question should not wait for me at all.
+
+Two notes on the sources that prompted this:
+
+- The row `anthropic_institute-2026-10-agent-work-volume` in `data/world_measures.csv` (added
+  2026-12-16, commit `8e55f18`) starts a series the file did not have: the monthly volume of work
+  done by Anthropic's internal agents. A weekly reading would have flagged it, not added it. It
+  was added because I asked for it to be documented, and it is shown beside the "AI doing the
+  improving" part and never scored.
+- The search-log line for the AI 2027 Tracker check was given the id `kokotajlo-tip-2026-12-16`.
+  It is renumbered `kokotajlo-049`, because tip intake step 3 says ids continue the person's
+  series. Only the id changed.
+
 ## 2026-12-11: a year in review joins the kinds of news post
 
 Decided by: me. On 2026-11-15 I ruled that all five tracker sites get the same "year in review" kind
 of news post, so that each can look back over its year. This site's news check has carried the kind
 since then, on the branch that holds the first one, but no amendment recorded it, while the weekly
 review was given one (A38). This amendment records it. (It was first written as A43 on its branch;
-the forecasts-ledger amendment took that number on the main branch the same day, so this one is A44.)
+the forecasts-ledger amendment took that number on the main branch the same day, so this one became A44. On 2026-12-16 the intake-queue amendment took A44 on the main branch, so this one is now A45.)
 
-### A44. A year in review joins the kinds of news post
+### A45. A year in review joins the kinds of news post
 
 Applies to: `scripts/check_news.py`, `scripts/news_cards.py`, `scripts/site.py`.
 
