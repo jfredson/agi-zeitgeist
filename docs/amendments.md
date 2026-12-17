@@ -1812,3 +1812,99 @@ met and he joins. Not covered by the check: his journalism at The Register and B
 posts on X before 2018, and one 2015 podcast that has no transcript. If a statement on arrival
 dated before 2018 is later found in any of those, his place in the cohort is reviewed. His
 collection (301 statements, 2018 to 2026) entered the record with pull request 97.
+
+## 2026-12-17: no claim is judged before the evidence that would settle it is out
+
+Decided by: me, on 2026-12-17, in a brief written in a planning chat and carried out by a session
+the same day. The number A48 is taken by the year-in-review amendment on a branch not yet merged
+(`claude/year-end-2026-post`), so this one is A49.
+
+### A49. A claim past its date waits for its deciding source, at most 90 days
+
+Applies to: `docs/claims-ledger-method.md` (the field table, the status words, and a new section
+"Waiting for the evidence"), `scripts/validate.py`, `scripts/site.py`, `scripts/claims_due.py`
+(new), `docs/weekly-reading.md`, `docs/weekly-reading-prompt.md`, and every claim file in
+`data/claims/` that is due in 2026 or later or carries a verdict.
+
+Was: when a claim's date passed, its verdict was entered straight away, whether or not the source
+that would settle it had published anything since. Several of Dario Amodei's claims about
+Anthropic fall due on 2026-12-31, and Anthropic has published no new figures since August 2026,
+though I expect it to before the year ends. A miss entered on 1 January would have been a verdict
+on missing data, not on the claim.
+
+Now:
+
+1. **A sixth status word, `awaiting_evidence`,** apart from `not_yet_due` (the date has not come)
+   and `missed`. It is never counted as a miss in any figure, count or summary.
+2. **A new field, `deciding_source`:** the source whose publication would settle the claim, such
+   as Anthropic's own reporting on how much of its code AI writes. It is filled for every claim due
+   in 2026 or later and for older claims where the source is plain.
+3. **A grace window.** A claim past its due date stays `awaiting_evidence` until its deciding
+   source publishes a figure dated after the due date, or until 90 days after the due date,
+   whichever comes first. At 90 days it is judged on the best evidence there is.
+4. **A new field, `evidence_as_of`:** the date of the newest evidence a verdict rests on. Required
+   on every verdict, hit or miss, and on a withdrawal.
+5. **The misses already entered were read again** against rules 3 and 4 (below). None was changed.
+6. **This applies to every kind of evidence,** not only Anthropic's.
+7. **Figures:** any figure that draws on verdicts shows `awaiting_evidence` in a color of its own
+   and carries the caption "as of <date>".
+
+How it is carried out:
+
+- `scripts/claims_due.py --apply` moves every claim whose date has passed and that is still
+  `not_yet_due` to `awaiting_evidence`. It changes that one line of the file and never enters a
+  verdict. The weekly reading runs it, which is the one change the reading may make to a claim
+  file, and flags each waiting claim whose deciding source has published or whose grace window has
+  ended. The first claims to move are the 31 due on 2026-12-31; their grace window ends on
+  2027-03-31.
+- `scripts/validate.py` refuses a testable claim due in 2026 or later with no `deciding_source`;
+  a verdict with no `evidence_as_of`; an `awaiting_evidence` claim before its date or after its
+  grace window; and a miss entered inside the grace window on evidence dated no later than the
+  due date.
+- Each claim's note on the claims page now ends "Judged on evidence as of <date>", and a claim
+  waiting for evidence says what source it waits for and the last day it can wait.
+
+Readings by the session, which I can overturn:
+
+- **`unfalsifiable` claims get no `deciding_source`.** They have no test an outsider could run, so
+  no source could settle them. 88 claims due in 2026 or later are of this kind.
+- **Rule 7 has nothing to apply to yet.** Since amendment A31 no figure, count or summary draws on
+  verdicts: the two claims figures draw the forecasts only. The rule is written into the method
+  for any figure made later, and the "as of" date is carried by each claim's note.
+- **The forecasts ledger for the 2016 expert survey (leg B) is not changed.** It records whether
+  each milestone has been shown and when, and its "late" is worked out from a stated "as of" date
+  every time it is run, so it already carries the date of its evidence.
+- **"The verdict date" in rule 5 is read as `verdict_on`,** which for most misses is the due date
+  itself. Where a verdict rests on finding no record of the thing, `evidence_as_of` is the date of
+  the newest search that found none.
+- **A miss whose grace window has already ended is left as it is,** even where its newest evidence
+  is older than its due date. All three misses due in 2026 are of this kind.
+- **The deciding source follows the claim's test, not the speaker's company.** Where a test was
+  written as all code everywhere, as for Amodei's "essentially all of the code" claim due
+  2026-12-31, the deciding source is a measure across programming generally, and Anthropic's own
+  figures alone cannot settle it.
+
+**The misses read again under rule 5, 2026-12-17.** Rule 5 asks for every miss whose evidence is
+more than 60 days older than the verdict date, or whose speaker or company publicly disputed the
+outcome with a figure. Three meet it. None is changed; each waits for my ruling.
+
+1. `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months` (AI writing 90 percent
+   of code by late 2025): the evidence, Redwood Research's estimate of 2025-10-22, is 70 days older
+   than the verdict date, 2025-12-31. He also said at Dreamforce in October 2025 that 90 percent was
+   "absolutely true" within Anthropic and some companies it works with.
+2. `2024-02-20-suleyman-hallucinations-largely-eliminated-next-year` (made-up facts largely gone
+   from AI answers by the end of 2025): the evidence, the European Broadcasting Union's study of
+   2025-10-22, is 70 days older than the verdict date, 2025-12-31. He said in the Financial Times on
+   2026-02-12 that hallucinations "have been largely eliminated", with no figure.
+3. `2024-07-23-zuckerberg-meta-ai-most-used-by-end-of-year` (Meta AI the most used assistant by
+   the end of 2024): Meta disputed the outcome with a figure, saying on 2025-01-29 that Meta AI was
+   used by more people than any other assistant, with more than 700 million monthly users. The
+   miss stands on there being no outside count that compares the assistants.
+
+Close to the line, not listed above: `2023-06-10-suleyman-hallucinations-largely-eliminated-by-june-2025`,
+whose speaker said in February 2026 that it had come true but gave no figure, and whose evidence
+is dated the same day as its verdict.
+
+Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
+and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
+`awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.
