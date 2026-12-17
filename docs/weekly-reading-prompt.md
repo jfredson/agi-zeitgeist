@@ -208,7 +208,15 @@ latest row and not more than a year old. Anything older is `noted`.
   (no transcript, a paywall, a page that refuses), or two readings are possible. Also every
   new dated forecast by one of the fifteen industry leaders, `for_john` naming the source, so a
   session can add it to the claims ledger under `docs/claims-ledger-method.md`. The reading never
-  writes a claim file.
+  writes a claim file, with the one exception below.
+
+**Then run `python3 scripts/claims_due.py --apply`** (amendment A49). It moves every claim whose
+date has passed and that is still `not_yet_due` to `awaiting_evidence`, changing that one line of
+the file and nothing else; that is the only change the reading makes to a claim file. It then lists
+the claims waiting for evidence. For each one whose deciding source (its `deciding_source`) has
+published a figure dated after the claim's due date, and for each whose 90-day grace window has
+ended, write a `flagged` item naming the claim and the source, so a session can enter the verdict
+by hand. The reading never enters a verdict.
 
 **Then run `python3 scripts/panel_status.py`.** It prints the date through which every panel
 member has been searched, anyone overdue (not searched in the last eight days), and how tips are
