@@ -6,6 +6,80 @@ their source is archived and listed in `sources/manifest.csv`, and the list is r
 panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
 review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
+## Jack Clark (added 2026-12-16)
+
+- **Who:** a co-founder of Anthropic and its head of public benefit; he leads the Anthropic
+  Institute and writes the newsletter Import AI
+  (https://en.wikipedia.org/wiki/Jack_Clark_(AI_policy_expert); Anthropic's events page lists him
+  as "Co-founder and Head of Public Benefit"). He is credited with research direction on the
+  Anthropic Institute report "Evidence from scaling agents at Anthropic"
+  (https://www.anthropic.com/institute/scaling-agents, 2026-12-15), which is already in the record
+  as a measure, not as a statement (search log `anthropic_institute-006`).
+- **Where he stands on the lists:** on no tier of `data/speakers.csv`, and he has no row in
+  `data/statements.csv`. His name is on the frozen wide list (`data/wide_list_candidates.csv`,
+  from TIME100 AI 2023), which the intake queue's triage note missed when it said "not on any
+  tier". No wide-list statement has been collected for anyone yet (`speakers.csv` has no `wide`
+  row), so he is listed here and nothing is coded. Whether tip intake step 2 should instead take
+  one light-capture statement from him as a wide-list name is a question for John.
+- **What he said:** the BBC reports him saying that the work taking all of his time at Anthropic
+  is "preparing for the singularity, which we basically think started this summer". The "we" is
+  Anthropic. As evidence he pointed to recent mathematics results made with AI. The BBC also
+  quotes him saying that mathematics is now running far ahead of people's ability to understand
+  the advances, and reports, in its own words and not his, that he expects a run of similar
+  discoveries across the sciences. The exact wording of every quotation is in the archived
+  article.
+- **Date and occasion:** 2026-12-15, day precision. The BBC says he spoke in London at a
+  conference that Anthropic organized, and does not name it. Anthropic's events page lists "The
+  Anthropic Dialogues: The year ahead", London, 2026-12-15, 8:00 am to 3:00 pm GMT, with Clark as
+  a speaker (https://www.anthropic.com/events/the-anthropic-dialogues-the-year-ahead). That this
+  is the conference is an inference from the date, the city and the speaker list. The BBC's
+  picture shows him on a stage; which session the words come from is not known.
+- **The two replies, in the same article:** Gina Neff, professor of responsible AI at Queen Mary
+  University of London, called the term science fiction and said that what is needed is
+  transparency and accountability from the companies, and wider democratic control over the
+  choices. Stephanie Hare, an author and broadcaster, said AI has been doing things people do not
+  understand for years, but that as she understands the word the singularity means AI surpassing
+  all humans at all tasks, and that this is far off. Both are paraphrased here; their words are in
+  the archived article. Neither is on any tier of `data/speakers.csv` or in
+  `data/wide_list_candidates.csv`.
+- **Source:** BBC News, Zoe Kleinman, "Point at which humans can no longer keep pace with AI has
+  begun, Anthropic says", 2026-12-15 (https://www.bbc.com/news/articles/cq1436k00yvlo). No
+  primary source is public: on 2026-12-16 there was no recording, transcript or Anthropic
+  write-up of the talk. Every quotation is therefore the BBC's text, not checked against a
+  recording, and the two-transcript check of tip intake step 1 could not be run.
+- **Archived:** the BBC article's page text, as
+  `sources/articles/2026-12-15-clark-bbc-news-cq1436k00yvlo.md`, with its line in
+  `sources/manifest.csv`.
+- **How it came in:** a tip from John on 2026-12-16 (intake queue row `2026-12-16-03`), ruled by
+  him the same day: archive the primary source, add Clark here, and draft a news post for his
+  read.
+- **Searches run, 2026-12-16** (listed here, not in `data/search_log.csv`, because he has no
+  speaker id): web searches for `Jack Clark Anthropic London "singularity" "started this
+  summer"`; `Anthropic London conference December 2026 Jack Clark talk video "preparing for the
+  singularity"`; `Anthropic event London 15 December 2026 Jack Clark keynote singularity
+  mathematics "running far ahead"`; `Jack Clark singularity London` limited to youtube.com,
+  anthropic.com and jack-clark.net; `"Anthropic Dialogues" London December 2026`; `"The Anthropic
+  Dialogues" "The year ahead" London livestream recording Jack Clark youtube`; and one naming the
+  Guardian, the Financial Times, the Times, Transformer and Sky. Pages opened: the BBC article;
+  Anthropic's event page (its livestream section was hidden and held no video); the videos and
+  live tabs of Anthropic's YouTube channel (no recording of the event); jack-clark.net (newest
+  issue Import AI 484, 2026-12-07, nothing on the talk); Fortune's report of a media roundtable
+  he gave in London the same day
+  (https://fortune.com/2026/12/15/anthropic-cofounder-jack-clark-responds-critics-regulatory-capture-dangerous-social-contract/),
+  which does not mention the singularity; and a Sky News interview published on 2026-12-15 before
+  the opening keynote (https://www.youtube.com/watch?v=4JYEDaWYfY0, 24:52), whose automatic
+  captions hold neither "singularity" nor "this summer". Every other report found repeats the
+  BBC.
+- **Leads not followed:** the search results mention, without a source I opened, that he said
+  something similar at the International Monetary Fund and World Bank meetings in October 2026
+  and in a post on X. Neither was read, and neither is claimed here. The Sky News interview has
+  him on AI doing science in 2027 and was not archived.
+- **Why it may matter for a panel review:** a co-founder of a company building the most capable
+  AI says, as the company's view and not only his own, that the singularity has already begun,
+  and dates it to the summer of 2026. That is a direct answer to the question this site asks,
+  from inside a frontier lab. It is one man's statement in one news report, and on its own it
+  moves no figure.
+
 ## Alan D. Thompson (added 2026-12-13)
 
 - **Who:** AI consultant who publishes LifeArchitect.ai and the newsletter The Memo; on no tier
