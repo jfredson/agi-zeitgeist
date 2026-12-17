@@ -20,7 +20,10 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 
 - **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort, on
   condition that his newsletter issues dated before 2018 hold no AGI timeline statement
-  (amendment A47). He stays on this list until that check and his collection are done.
+  (amendment A47). The check was run on 2026-12-16 and found no such statement, and on
+  2026-12-17 I ruled the condition met (the dated note under A47). He is on the panel as
+  `clark` in `data/speakers.csv` since pull request 97, and this entry is kept as the record of
+  how he came in.
 
 - **Who:** a co-founder of Anthropic and its head of public benefit; he leads the Anthropic
   Institute and writes the newsletter Import AI
