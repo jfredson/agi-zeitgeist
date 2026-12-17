@@ -15,6 +15,10 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   says the lead author of a jointly written piece is listed here when on no tier.
 - **How it came in:** found missing from this list by the panel review of December 2026
   (`docs/panel-review-2026-12.md`, section 5), which did not assess him.
+- **Correction, 2026-12-17:** "named first" on the Q2.5 update describes the LessWrong copy,
+  which sits under his account. The blog's own byline reads Eli Lifland, Daniel Kokotajlo,
+  Brendan Halstead, and under the note of 2026-12-17 to amendment A37 the blog's byline decides.
+  So he is third on that post and second on the Q3.5 update, and leads neither.
 
 ## Jack Clark (added 2026-12-16)
 
@@ -153,7 +157,9 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 ## Eli Lifland (added 2026-11-20)
 
 - **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort (amendment
-  A47). He stays on this list until his collection is done.
+  A47). His collection (128 statements, 2021 to 2026) entered the record with pull request 96
+  on 2026-12-17. He is on the panel as `lifland` in `data/speakers.csv`, and this entry is kept
+  as the record of how he came in.
 - **Who:** forecaster at the AI Futures Project; a co-author of AI 2027.
 - **What:** the lead author of "Q3.5 Timelines Update: Looks Like the Intelligence Explosion
   Will Happen in 2027 After All" (https://blog.aifutures.org/p/q35-timelines-update-looks-like-the,

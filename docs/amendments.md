@@ -1454,6 +1454,21 @@ Update" on LessWrong (2026-08-16). The post's byline lists Brendan Halstead firs
 words are in a section headed with Kokotajlo's own name ("Updated forecasts: Daniel"). So the row
 stays counted, and his 2026 count is unchanged.
 
+*Which byline decides (ruled 2026-12-17).* When a piece is published on its publisher's own
+site and also posted elsewhere, and the two name different people first, the publisher's own
+page decides who leads. A copy on a forum sits under the account of whoever posted it, which
+says who posted the copy and not who led the writing. The case that raised it is the AI Futures
+Project, whose blog (blog.aifutures.org) and whose copies on LessWrong name different people
+first for five posts. Three of the blog's bylines were opened on 2026-12-17: "Grading AI 2027's
+2025 Predictions" (2026-02-12; Eli Lifland, Daniel Kokotajlo), "Q2.5 2026 Timelines Update:
+Uplift and Revenue" (2026-08-16; Eli Lifland, Daniel Kokotajlo, Brendan Halstead) and
+"Analyzing SB 27: Keeping Human Control of AI Act" (2026-12-09; Eli Lifland first of five).
+Eli Lifland's collection (pull request 96, amendment A47) was made on the blog's bylines, so
+his rows from these posts stay counted. The note above says the Q2.5 post's byline lists
+Brendan Halstead first; that was the account the LessWrong copy sits under, and on the blog
+Lifland is first. `kokotajlo-2026-03` is not affected, because it rests on a section signed
+with Kokotajlo's own name. No existing row changes.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
