@@ -91,8 +91,11 @@ and list the lead author below if they are on no tier.
 Check `data/speakers.csv`:
 
 - **Core panel or 2020s cohort:** go on.
-- **Wide list:** go on only if the person has no row yet for the era the statement falls in
-  (light capture is one statement per person per era, methodology section 3).
+- **Wide list:** the wide list's collection has not started, and I ruled on 2026-12-16 that it
+  does not start now (amendment A47). Until it starts, treat a wide-list name like a person on
+  no tier: do not code, and add them to `docs/panel-candidates.md`. Once it has started: go on
+  only if the person has no row yet for the era the statement falls in (light capture is one
+  statement per person per era, methodology section 3).
 - **Not on any tier:** do not code. Add the person, the source and the date to
   `docs/panel-candidates.md` for the next panel review (a panel change needs an amendment,
   A18). The source is still archived.
