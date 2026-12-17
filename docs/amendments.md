@@ -1454,6 +1454,21 @@ Update" on LessWrong (2026-08-16). The post's byline lists Brendan Halstead firs
 words are in a section headed with Kokotajlo's own name ("Updated forecasts: Daniel"). So the row
 stays counted, and his 2026 count is unchanged.
 
+*Which byline decides (ruled 2026-12-17).* When a piece is published on its publisher's own
+site and also posted elsewhere, and the two name different people first, the publisher's own
+page decides who leads. A copy on a forum sits under the account of whoever posted it, which
+says who posted the copy and not who led the writing. The case that raised it is the AI Futures
+Project, whose blog (blog.aifutures.org) and whose copies on LessWrong name different people
+first for five posts. Three of the blog's bylines were opened on 2026-12-17: "Grading AI 2027's
+2025 Predictions" (2026-02-12; Eli Lifland, Daniel Kokotajlo), "Q2.5 2026 Timelines Update:
+Uplift and Revenue" (2026-08-16; Eli Lifland, Daniel Kokotajlo, Brendan Halstead) and
+"Analyzing SB 27: Keeping Human Control of AI Act" (2026-12-09; Eli Lifland first of five).
+Eli Lifland's collection (pull request 96, amendment A47) was made on the blog's bylines, so
+his rows from these posts stay counted. The note above says the Q2.5 post's byline lists
+Brendan Halstead first; that was the account the LessWrong copy sits under, and on the blog
+Lifland is first. `kokotajlo-2026-03` is not affected, because it rests on a section signed
+with Kokotajlo's own name. No existing row changes.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
@@ -1781,3 +1796,19 @@ What the review itself warned of, kept here so a later reader can weigh it: two 
 added two months after the freeze, and one of them came to notice through a striking statement
 sent in as a tip. That is the kind of drift the freeze was meant to prevent. I ruled for the
 additions with that warning in front of me.
+
+**Dated note, 2026-12-17: the check on Jack Clark's condition, and its result.** Every post on
+his site jack-clark.net dated before 2018 was read on 2026-12-16: 78 posts, which are his
+newsletter Import AI's issues 1 to 74 and 19.5, and three earlier posts (search log `clark-001`
+to `clark-033`). No statement of his own was found on whether or when
+AGI, human-level AI or superintelligence arrives. The closest passage is in issue 18, dated
+2016-11-29 (https://jack-clark.net/2016/11/29/import-ai-issue-18-snoopers-charterai-mxnet-and-microsofts-quantum-computer-bet/):
+"Most AI experts have their own workable theories for how to build super-intelligence AI
+systems, but are usually held back by the relatively meager capabilities of modern computers and
+a lack of the right sort of data. We're moving into an era where both of this scarcities will be
+less severe, so we can expect development here." I read that sentence on 2026-12-17 and ruled
+that it expects progress and makes no statement about arrival or a date, so the condition is
+met and he joins. Not covered by the check: his journalism at The Register and Bloomberg, his
+posts on X before 2018, and one 2015 podcast that has no transcript. If a statement on arrival
+dated before 2018 is later found in any of those, his place in the cohort is reviewed. His
+collection (301 statements, 2018 to 2026) entered the record with pull request 97.
