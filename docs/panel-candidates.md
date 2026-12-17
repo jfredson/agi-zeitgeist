@@ -3,8 +3,8 @@
 People heard on the questions the tracker asks who are not on any tier of `data/speakers.csv`.
 Tip intake step 2 (`docs/tip-intake.md`) and amendment A29 send them here: they are not coded,
 their source is archived and listed in `sources/manifest.csv`, and the list is read at the next
-panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
-review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
+panel review. The panel is reviewed twice a year (amendment A42); the first review is held in
+December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in July 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
 ## Jack Clark (added 2026-12-16)
 

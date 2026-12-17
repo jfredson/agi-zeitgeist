@@ -1681,3 +1681,49 @@ Two notes on the sources that prompted this:
 - The search-log line for the AI 2027 Tracker check was given the id `kokotajlo-tip-2026-12-16`.
   It is renumbered `kokotajlo-049`, because tip intake step 3 says ids continue the person's
   series. Only the id changed.
+
+## 2026-12-16: Anthropic's capability scores are shown, and the first panel review is held now
+
+Decided by: me, on 2026-12-16, after the first sitting on the intake queue. My words: "Show the
+scores as context rows. Don't leave anything for the January review as we are essentially
+starting that process now. My pipeline starts in January so we need to have everything finished
+before the end of the year".
+
+### A45. Anthropic's capability index scores are context rows, shown and never scored
+
+Applies to: `data/world_measures.csv` and `data/speakers.csv`.
+
+Was: the record held no score from Anthropic's capability index (the Anthropic Epoch
+Capabilities Index, which gives one number per AI model for how capable it is overall). Intake
+queue row `2026-12-16-04` asked whether its published scores belong beside METR's task lengths,
+and the assessment (`docs/pace-successor-aeci-assessment-2026-12-16.md`) set out three options.
+
+Now: the published scores go into `data/world_measures.csv` as context rows. They are shown and
+never scored, like the robot rows of A33 and the company self-reports beside the "AI doing the
+improving" part. Each row says that the company computed the score, that it is a dated copy of a
+scale that is refitted, and whether the model is public or internal.
+
+Not changed: the pace part still reads only METR's series. The index is not named as what
+replaces that series; that question stays open under A24. No conversion from a score to hours of
+task length is recorded, because Anthropic publishes none.
+
+Why: the scores are the only public numbers on some models, and readers meet them in the news.
+Showing them with their limits stated is more use than silence, and scoring them would let a
+company's own measure of its own models move the test.
+
+### A46. The first panel review is held in December 2026
+
+Applies to: A42 (the panel is reviewed twice a year) and `docs/panel-candidates.md`.
+
+Was: the first panel review was set for January 2027 (A42).
+
+Now: the first review is held in December 2026, and nothing is left waiting for January. The
+review document is `docs/panel-review-2026-12.md`. Whatever it changes is recorded by its own
+amendment, as A18 requires. The next review is in July 2027, so the twice-yearly rhythm of A42
+stands.
+
+Not changed: nobody joins or leaves the panel by this amendment.
+
+A note on the forecasts ledger: A43 sets its first re-read for January 2027, "in the same month
+as the panel review". The session carrying out this ruling read my words as bringing that re-read
+forward to December 2026 as well. That is the session's reading, and I can say otherwise.
