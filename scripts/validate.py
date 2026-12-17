@@ -902,6 +902,74 @@ def check_added_searches(tables):
     return len(rows)
 
 
+QUEUE = DATA.parent / "docs" / "intake" / "queue.csv"
+QUEUE_HEADER = ["intake_id", "captured", "url", "seen_via", "title", "outlet", "published", "speakers",
+                "panel_status", "suggested_route", "triage_note", "john_questions", "status",
+                "ruled_route", "ruled_by", "ruling", "ruled_date", "outcome"]
+QUEUE_STATUS = {"new", "ruled", "done", "dropped"}
+QUEUE_ROUTES = {"tip_intake", "panel_candidate", "event", "world_measure", "vanguard_note",
+                "news_post", "method_question", "no_row"}
+
+
+def check_intake_queue():
+    """Every row of docs/intake/queue.csv, the list of sources sent in by hand (A44, John 2026-12-16).
+    The queue is a working list, not part of the record: a new row has no ruling yet; a ruled, done or
+    dropped row says which route, who settled it (john or agent) and when; a done row says what handled it."""
+    f = "docs/intake/queue.csv"
+    if not QUEUE.exists():
+        return 0
+    with QUEUE.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != QUEUE_HEADER:
+            errors.append(f"{f}: header is {reader.fieldnames}, expected {QUEUE_HEADER}")
+            return 0
+        rows = list(reader)
+    seen = set()
+    for i, r in enumerate(rows, start=2):
+        if None in r or any(x is None for x in r.values()):
+            err(f, i, "wrong number of columns")
+            continue
+        iid = r["intake_id"]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", iid) or not valid_date(iid[:10], "day"):
+            err(f, i, f"intake_id {iid!r} must be the capture date and a two-digit number, like 2026-12-16-01")
+        elif iid[:10] != r["captured"]:
+            err(f, i, f"intake_id {iid!r} does not start with the captured date {r['captured']!r}")
+        if iid in seen:
+            err(f, i, f"intake_id {iid!r} is used twice")
+        seen.add(iid)
+        if not valid_date(r["captured"], "day"):
+            err(f, i, f"captured {r['captured']!r} is not a date, YYYY-MM-DD")
+        if r["published"] and not valid_date(r["published"]):
+            err(f, i, f"published {r['published']!r} is not a date")
+        if not r["url"].startswith("http"):
+            err(f, i, "url must be a link that opens")
+        if r["status"] not in QUEUE_STATUS:
+            err(f, i, f"status {r['status']!r} is not one of {sorted(QUEUE_STATUS)}")
+            continue
+        for col in ("suggested_route", "ruled_route"):
+            for route in [x.strip() for x in r[col].split(";") if x.strip()]:
+                if route not in QUEUE_ROUTES:
+                    err(f, i, f"{col} names {route!r}, which is not one of {sorted(QUEUE_ROUTES)}")
+        if not r["suggested_route"].strip():
+            err(f, i, "suggested_route is empty; capture always suggests one")
+        if r["status"] == "new":
+            for col in ("ruled_route", "ruled_by", "ruling", "ruled_date", "outcome"):
+                if r[col].strip():
+                    err(f, i, f"status is new but {col} is filled in")
+        else:
+            if r["status"] != "dropped" and not r["ruled_route"].strip():
+                err(f, i, f"status is {r['status']} but ruled_route is empty")
+            if r["ruled_by"] not in {"john", "agent"}:
+                err(f, i, f"ruled_by {r['ruled_by']!r} must be john or agent")
+            if r["ruled_by"] == "john" and not r["ruling"].strip():
+                err(f, i, "a row John ruled carries the ruling in his words")
+            if not valid_date(r["ruled_date"], "day"):
+                err(f, i, f"ruled_date {r['ruled_date']!r} is not a date, YYYY-MM-DD")
+            if r["status"] == "done" and not r["outcome"].strip():
+                err(f, i, "status is done but outcome is empty; name the pull request or commit")
+    return len(rows)
+
+
 def main():
     tables = {name: read(name) for name in HEADERS}
     speakers = {r["speaker_id"] for r in tables["speakers.csv"]}
@@ -915,6 +983,7 @@ def main():
     n_claims = check_claims(tables, speakers)
     n_words = check_words(tables)
     n_added = check_added_searches(tables)
+    n_queue = check_intake_queue()
 
     # The ledger-only list never enters the opinion record (amendment A30).
     claims_only = {r["speaker_id"] for r in tables["speakers.csv"] if r["tier"] == CLAIMS_ONLY_TIER}
@@ -936,7 +1005,7 @@ def main():
         sys.exit(1)
     counts = ", ".join(f"{name} {len(rows)}" for name, rows in tables.items())
     n_readings = len(list(READINGS.glob("*.json"))) if READINGS.exists() else 0
-    print(f"OK: {counts}, readings {n_readings}, claims {n_claims}, undated words {n_words}, searches added from tips {n_added}")
+    print(f"OK: {counts}, readings {n_readings}, claims {n_claims}, undated words {n_words}, searches added from tips {n_added}, intake queue {n_queue}")
 
 
 if __name__ == "__main__":
