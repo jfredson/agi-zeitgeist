@@ -16,6 +16,27 @@ moves.
 **Three verdicts changed, and all three wait for me.** The pull request that carries this
 reading is not to be merged until I have read them.
 
+## Ruled, 2026-12-17
+
+I read the three verdict changes on 2026-12-17 and all three stand: the two-legged robot against
+the fastest runners (m19), the Putnam competition (m11) and the physical laws of a virtual world
+(m32) are "arguably arrived". Of the three, the physical-laws row is the weakest, because the
+count of 46 predefined experiments rests on a helper's reading of the paper.
+
+One gap in the robot row was closed before I ruled. This reading could not open the men's 5 km
+road record. It is 12:49, set by Berihu Aregawi in 2021
+(https://en.wikipedia.org/wiki/5K_run, read 2026-12-17). The robot's average over the half
+marathon works out at about 11:57 per 5 km. It still ran in its own lane and raced nobody, so the
+row's one unmet condition is unchanged.
+
+The three smaller questions below are settled as the reading left them: translation (m03) stays
+"not arrived", speech transcription (m08) is untouched until someone has read the 2024 study, and
+video from a new direction (m07) stays "not arrived".
+
+Merging this reading also settles its date. Holding it in December 2026 and not January 2027 was
+the session's reading of my ruling on the panel review, and I accept it. The next reading is in
+July 2027.
+
 ## The answer
 
 No forecast date passed between the first reading (2026-10-09) and this one, so no milestone

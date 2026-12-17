@@ -27,7 +27,7 @@ import re
 import shutil
 import subprocess
 import tomllib
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from zoneinfo import ZoneInfo
 
@@ -1227,13 +1227,13 @@ def copy_data():
 CLAIM_FIELDS = ["id", "speaker_id", "when", "when_note", "occasion", "source_kind", "source_url", "source_locator",
                 "checked_how", "quote", "reported_as", "statement_id", "prediction", "kind", "bar", "due", "due_early",
                 "due_date", "due_basis", "is_goal", "has_probability", "restates", "repeated_on", "status", "verdict_on",
-                "verdict_why", "verdict_source", "evidence_by", "direction", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
+                "verdict_why", "verdict_source", "evidence_by", "direction", "evidence_as_of", "deciding_source", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
                 "not_lead_author"]
 # The order John ruled: Altman and Musk (2026-10-17), then the thirteen he added on 2026-10-19 (A30),
 # Kai-Fu Lee last.
 LEDGER_ORDER = ["altman", "musk", "amodei", "huang", "hassabis", "suleyman", "sutskever", "legg", "lecun",
                 "liangwenfeng", "mensch", "zuckerberg", "pichai", "nadella", "kaifulee"]
-STATUS_WORDS = {"not_yet_due": "not yet due", "hit": "came true", "missed": "did not", "withdrawn": "took it back",
+STATUS_WORDS = {"not_yet_due": "not yet due", "awaiting_evidence": "waiting for evidence", "hit": "came true", "missed": "did not", "withdrawn": "took it back",
                 "unfalsifiable": "cannot be tested"}
 DIRECTION_WORDS = {"later": "came later than said", "not_come": "has not come", "sooner": "came sooner than said", "on_time": "came on time"}
 # One plain line on who each person is, for the page, as written HTML with the companies linked at their
@@ -1305,13 +1305,22 @@ def verdict_note(c):
     passed = end < pacific_today()
     when = f'Its date passed on {prose_date(end.isoformat())}' if passed else "Its date has not come"
     src = f' (<a href="{esc(c["verdict_source"])}">where this is shown</a>)' if c.get("verdict_source") else ""
+    # A49 (John, 2026-12-17): every verdict says how recent the evidence behind it is.
+    asof = (f" Judged on evidence as of {prose_date(c['evidence_as_of'].isoformat())}."
+            if isinstance(c.get("evidence_as_of"), date) else "")
+    if c["status"] == "awaiting_evidence":
+        grace = end + timedelta(days=90)
+        seen = f" {esc(c['verdict_why'])}" if c.get("verdict_why") else ""
+        return (f"{when}; no verdict yet, because the source that would settle it has not yet published a figure "
+                f"dated after that day. That source: {esc(c['deciding_source'].rstrip('.'))}. It is judged on the best "
+                f"evidence there is by {prose_date(grace.isoformat())} at the latest.{seen}")
     if c["status"] == "hit":
-        return f"{when}; it came true. {esc(c['verdict_why'])}{src}"
+        return f"{when}; it came true. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "missed":
         way = f" ({esc(DIRECTION_WORDS[c['direction']])})" if c.get("direction") else ""
-        return f"{when}; it did not come true as said{way}. {esc(c['verdict_why'])}{src}"
+        return f"{when}; it did not come true as said{way}. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "withdrawn":
-        return f"Taken back. {esc(c['verdict_why'])}{src}"
+        return f"Taken back. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "unfalsifiable":
         return f"{when}. It names nothing an outsider could check: {esc(c['verdict_why'])}"
     return f"{when}."
