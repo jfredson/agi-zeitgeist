@@ -1681,3 +1681,119 @@ Two notes on the sources that prompted this:
 - The search-log line for the AI 2027 Tracker check was given the id `kokotajlo-tip-2026-12-16`.
   It is renumbered `kokotajlo-049`, because tip intake step 3 says ids continue the person's
   series. Only the id changed.
+
+## 2026-12-16: Anthropic's capability scores are shown, and the first panel review is held now
+
+Decided by: me, on 2026-12-16, after the first sitting on the intake queue. My words: "Show the
+scores as context rows. Don't leave anything for the January review as we are essentially
+starting that process now. My pipeline starts in January so we need to have everything finished
+before the end of the year".
+
+### A45. Anthropic's capability index scores are context rows, shown and never scored
+
+Applies to: `data/world_measures.csv` and `data/speakers.csv`.
+
+Was: the record held no score from Anthropic's capability index (the Anthropic Epoch
+Capabilities Index, which gives one number per AI model for how capable it is overall). Intake
+queue row `2026-12-16-04` asked whether its published scores belong beside METR's task lengths,
+and the assessment (`docs/pace-successor-aeci-assessment-2026-12-16.md`) set out three options.
+
+Now: the published scores go into `data/world_measures.csv` as context rows. They are shown and
+never scored, like the robot rows of A33 and the company self-reports beside the "AI doing the
+improving" part. Each row says that the company computed the score, that it is a dated copy of a
+scale that is refitted, and whether the model is public or internal.
+
+Not changed: the pace part still reads only METR's series. The index is not named as what
+replaces that series; that question stays open under A24. No conversion from a score to hours of
+task length is recorded, because Anthropic publishes none.
+
+Why: the scores are the only public numbers on some models, and readers meet them in the news.
+Showing them with their limits stated is more use than silence, and scoring them would let a
+company's own measure of its own models move the test.
+
+### A46. The first panel review is held in December 2026
+
+Applies to: A42 (the panel is reviewed twice a year) and `docs/panel-candidates.md`.
+
+Was: the first panel review was set for January 2027 (A42).
+
+Now: the first review is held in December 2026, and nothing is left waiting for January. The
+review document is `docs/panel-review-2026-12.md`. Whatever it changes is recorded by its own
+amendment, as A18 requires. The next review is in July 2027, so the twice-yearly rhythm of A42
+stands.
+
+Not changed: nobody joins or leaves the panel by this amendment.
+
+A note on the forecasts ledger: A43 sets its first re-read for January 2027, "in the same month
+as the panel review". The session carrying out this ruling read my words as bringing that re-read
+forward to December 2026 as well. That is the session's reading, and I can say otherwise.
+
+## 2026-12-16: the first panel review
+
+Decided by: me, on 2026-12-16, on the review document `docs/panel-review-2026-12.md`, whose
+eleven decisions I ruled "As recommended". The review was held in December 2026 under A46.
+
+### A47. Two people join the 2020s cohort, and the wide list is not started
+
+Applies to: `data/speakers.csv`, `docs/methodology-v2.md` section 3, `docs/tip-intake.md` step 2
+and `docs/panel-candidates.md`.
+
+Was: the panel as frozen on 2026-10-06 (A18), with a 2020s cohort of "ten to twelve" people at
+the top of that range. Six people were on the candidates list. Tip intake step 2 told a session
+to code one statement for a wide-list name, although no wide-list statement had ever been
+collected.
+
+Now:
+
+1. **Jack Clark joins the 2020s cohort,** traced in full, on one condition: that his newsletter
+   issues dated before 2018 hold no AGI timeline statement. If they do, he does not join, because
+   the cohort is for people with no such statement before 2018. The check is run before any of
+   his statements is collected, and its result is recorded here as a dated note.
+2. **Eli Lifland joins the 2020s cohort,** traced in full.
+3. **Sayash Kapoor: no change.** His statements are made jointly with Arvind Narayanan, who is
+   on the panel, so he would add weight to one view and not a second voice.
+4. **Alan D. Thompson, Gabriel Unger and Tim Genewein: no change.** They stay on the candidates
+   list.
+5. **The cohort's range is "ten to fourteen",** up from "ten to twelve".
+6. **The wide list's light capture is not started.** One row for one name would appear in no
+   figure, and treating the other 307 names the same way is a collection of its own.
+7. **Tip intake step 2 is reworded:** until the wide list's collection starts, a wide-list name
+   is treated like a person on no tier and goes to the candidates list.
+8. **A new member is tested under the lead-author rule (A37):** only pieces the person leads or
+   signs count toward the tests for joining.
+9. **Nobody leaves and no tag changes.** No rule for leaving is written.
+10. **The first review was held on 2026-12-16.** The next is in July 2027.
+11. Brendan Halstead is added to the candidates list, and Kapoor's entry is marked as out of
+    date on where he works.
+
+Not changed: the core panel, the tests for the core and the cohort, the rule that the panel
+changes only by amendment (A18), and how any statement is found, coded or counted. A new
+member's statements are collected the way the cohort's were in October 2026 (the fixed queries
+for every year, the video search, the added searches, the person's own outlets, every search
+logged, each row coded a second time blind), and the rows enter the figures when that collection
+is merged.
+
+Why: the two who join pass the cohort's written tests in their own words, and the tests do not
+look at which way a person leans. For Lifland there is also a gap to close: under A37 the AI
+Futures Project's main forecasts go unrecorded whenever he is named first.
+
+What the review itself warned of, kept here so a later reader can weigh it: two people are
+added two months after the freeze, and one of them came to notice through a striking statement
+sent in as a tip. That is the kind of drift the freeze was meant to prevent. I ruled for the
+additions with that warning in front of me.
+
+**Dated note, 2026-12-17: the check on Jack Clark's condition, and its result.** Every post on
+his site jack-clark.net dated before 2018 was read on 2026-12-16: 78 posts, which are his
+newsletter Import AI's issues 1 to 74 and 19.5, and three earlier posts (search log `clark-001`
+to `clark-033`). No statement of his own was found on whether or when
+AGI, human-level AI or superintelligence arrives. The closest passage is in issue 18, dated
+2016-11-29 (https://jack-clark.net/2016/11/29/import-ai-issue-18-snoopers-charterai-mxnet-and-microsofts-quantum-computer-bet/):
+"Most AI experts have their own workable theories for how to build super-intelligence AI
+systems, but are usually held back by the relatively meager capabilities of modern computers and
+a lack of the right sort of data. We're moving into an era where both of this scarcities will be
+less severe, so we can expect development here." I read that sentence on 2026-12-17 and ruled
+that it expects progress and makes no statement about arrival or a date, so the condition is
+met and he joins. Not covered by the check: his journalism at The Register and Bloomberg, his
+posts on X before 2018, and one 2015 podcast that has no transcript. If a statement on arrival
+dated before 2018 is later found in any of those, his place in the cohort is reviewed. His
+collection (301 statements, 2018 to 2026) entered the record with pull request 97.

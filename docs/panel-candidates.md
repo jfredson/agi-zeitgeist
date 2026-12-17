@@ -3,10 +3,27 @@
 People heard on the questions the tracker asks who are not on any tier of `data/speakers.csv`.
 Tip intake step 2 (`docs/tip-intake.md`) and amendment A29 send them here: they are not coded,
 their source is archived and listed in `sources/manifest.csv`, and the list is read at the next
-panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
-review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
+panel review. The panel is reviewed twice a year (amendment A42); the first review is held in
+December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in July 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
+
+## Brendan Halstead (added 2026-12-16)
+
+- **Who:** a forecaster at the AI Futures Project.
+- **What:** named first on the byline of the project's "Q2.5 2026 Timelines Update"
+  (2026-08-16; search log `kokotajlo-045`, and the dated note under A37 in `docs/amendments.md`),
+  and second on its Q3.5 update of 2026-11-10 (search log `kokotajlo-044`). Tip intake step 2
+  says the lead author of a jointly written piece is listed here when on no tier.
+- **How it came in:** found missing from this list by the panel review of December 2026
+  (`docs/panel-review-2026-12.md`, section 5), which did not assess him.
 
 ## Jack Clark (added 2026-12-16)
+
+- **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort, on
+  condition that his newsletter issues dated before 2018 hold no AGI timeline statement
+  (amendment A47). The check was run on 2026-12-16 and found no such statement, and on
+  2026-12-17 I ruled the condition met (the dated note under A47). He is on the panel as
+  `clark` in `data/speakers.csv` since pull request 97, and this entry is kept as the record of
+  how he came in.
 
 - **Who:** a co-founder of Anthropic and its head of public benefit; he leads the Anthropic
   Institute and writes the newsletter Import AI
@@ -82,6 +99,7 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Alan D. Thompson (added 2026-12-13)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** AI consultant who publishes LifeArchitect.ai and the newsletter The Memo; on no tier
   of `data/speakers.csv` and not in `data/wide_list_candidates.csv`. His site has come up once
   before, as a third-party collection of Kurzweil video quotes (search log `kurzweil-090`,
@@ -121,6 +139,7 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Gabriel Unger (added 2026-12-11)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** economist at the Stanford Digital Economy Lab.
 - **What:** the lead author of "Steering AI Beyond Automation"
   (https://www.normaltech.ai/p/steering-ai-beyond-automation, 2026-10-14), a post on Arvind
@@ -133,6 +152,8 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Eli Lifland (added 2026-11-20)
 
+- **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort (amendment
+  A47). He stays on this list until his collection is done.
 - **Who:** forecaster at the AI Futures Project; a co-author of AI 2027.
 - **What:** the lead author of "Q3.5 Timelines Update: Looks Like the Intelligence Explosion
   Will Happen in 2027 After All" (https://blog.aifutures.org/p/q35-timelines-update-looks-like-the,
@@ -144,6 +165,9 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Sayash Kapoor (added 2026-11-20)
 
+- **Review of December 2026:** no change (amendment A47). The review found the line below on
+  where he works out of date; its section on him has what his own page now says
+  (`docs/panel-review-2026-12.md`).
 - **Who:** computer scientist at Princeton University; co-author with Arvind Narayanan of AI
   Snake Oil (2024) and of the newsletter now at normaltech.ai.
 - **What:** the lead author of many of the newsletter's posts, among them "The missing
@@ -157,6 +181,7 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Tim Genewein (added 2026-11-20)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** research scientist at Google DeepMind.
 - **What:** the essay "What comes after AGI?" on the DeepMind Institute's essay platform, dated
   2026-11-19 (https://institute.deepmind.com/essays/what-comes-after-agi/). It sets out four
