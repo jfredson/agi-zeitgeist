@@ -1727,3 +1727,57 @@ Not changed: nobody joins or leaves the panel by this amendment.
 A note on the forecasts ledger: A43 sets its first re-read for January 2027, "in the same month
 as the panel review". The session carrying out this ruling read my words as bringing that re-read
 forward to December 2026 as well. That is the session's reading, and I can say otherwise.
+
+## 2026-12-16: the first panel review
+
+Decided by: me, on 2026-12-16, on the review document `docs/panel-review-2026-12.md`, whose
+eleven decisions I ruled "As recommended". The review was held in December 2026 under A46.
+
+### A47. Two people join the 2020s cohort, and the wide list is not started
+
+Applies to: `data/speakers.csv`, `docs/methodology-v2.md` section 3, `docs/tip-intake.md` step 2
+and `docs/panel-candidates.md`.
+
+Was: the panel as frozen on 2026-10-06 (A18), with a 2020s cohort of "ten to twelve" people at
+the top of that range. Six people were on the candidates list. Tip intake step 2 told a session
+to code one statement for a wide-list name, although no wide-list statement had ever been
+collected.
+
+Now:
+
+1. **Jack Clark joins the 2020s cohort,** traced in full, on one condition: that his newsletter
+   issues dated before 2018 hold no AGI timeline statement. If they do, he does not join, because
+   the cohort is for people with no such statement before 2018. The check is run before any of
+   his statements is collected, and its result is recorded here as a dated note.
+2. **Eli Lifland joins the 2020s cohort,** traced in full.
+3. **Sayash Kapoor: no change.** His statements are made jointly with Arvind Narayanan, who is
+   on the panel, so he would add weight to one view and not a second voice.
+4. **Alan D. Thompson, Gabriel Unger and Tim Genewein: no change.** They stay on the candidates
+   list.
+5. **The cohort's range is "ten to fourteen",** up from "ten to twelve".
+6. **The wide list's light capture is not started.** One row for one name would appear in no
+   figure, and treating the other 307 names the same way is a collection of its own.
+7. **Tip intake step 2 is reworded:** until the wide list's collection starts, a wide-list name
+   is treated like a person on no tier and goes to the candidates list.
+8. **A new member is tested under the lead-author rule (A37):** only pieces the person leads or
+   signs count toward the tests for joining.
+9. **Nobody leaves and no tag changes.** No rule for leaving is written.
+10. **The first review was held on 2026-12-16.** The next is in July 2027.
+11. Brendan Halstead is added to the candidates list, and Kapoor's entry is marked as out of
+    date on where he works.
+
+Not changed: the core panel, the tests for the core and the cohort, the rule that the panel
+changes only by amendment (A18), and how any statement is found, coded or counted. A new
+member's statements are collected the way the cohort's were in October 2026 (the fixed queries
+for every year, the video search, the added searches, the person's own outlets, every search
+logged, each row coded a second time blind), and the rows enter the figures when that collection
+is merged.
+
+Why: the two who join pass the cohort's written tests in their own words, and the tests do not
+look at which way a person leans. For Lifland there is also a gap to close: under A37 the AI
+Futures Project's main forecasts go unrecorded whenever he is named first.
+
+What the review itself warned of, kept here so a later reader can weigh it: two people are
+added two months after the freeze, and one of them came to notice through a striking statement
+sent in as a tip. That is the kind of drift the freeze was meant to prevent. I ruled for the
+additions with that warning in front of me.
