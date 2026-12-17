@@ -62,7 +62,7 @@ def score(r, as_of, generous):
 
 
 def main():
-    as_of = date(2026, 10, 9)
+    as_of = date(2026, 12, 16)  # the latest reading (method: "When the ledger is read again")
     if "--as-of" in sys.argv:
         as_of = date.fromisoformat(sys.argv[sys.argv.index("--as-of") + 1])
     with LEDGER.open(newline="", encoding="utf-8") as fh:
