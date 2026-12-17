@@ -45,6 +45,13 @@ so, because the rule's own searches found it.
 Trigger cues for a session: `zeitgeist:` followed by a link, or "log this for the zeitgeist
 tracker", or a link to a panel member speaking about AI's future sent with a request to save it.
 
+**Changed 2026-12-16 by my ruling (amendment A44).** A cue now starts capture, not the steps
+below. The session that catches the link adds one row to `docs/intake/queue.csv` and does nothing
+else (`docs/intake/proposal-2026-12-16.md`). The steps below then run from the queue: a session at
+the Mac settles the route `tip_intake` itself for a statement by someone on a tier, without waiting
+for me, and carries it out as written here. Nothing about how a tip is counted changes: every tip
+still counts at once, in every figure (A32). A link with no cue is not captured.
+
 ## Steps
 
 ### 1. Get the primary source and archive it

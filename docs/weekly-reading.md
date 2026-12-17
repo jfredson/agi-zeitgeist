@@ -799,3 +799,13 @@ I ruled nothing on the twelve rows where the blind second coder would have chang
 count protects. They keep their first codes, as the block above says.
 
 No news post is written for any of these.
+
+**2026-12-16, on one item of the reading of 2026-12-14, ruled in the first sitting on the intake
+queue (amendment A44; queue row `2026-12-16-05`):**
+
+- *Kokotajlo, the interview in MIT Technology Review of 2026-12-09 (item `panel-kokotajlo`).* I
+  ruled "Yes to both" on the queue's two questions about it: it is taken in by tip intake. The
+  reading had flagged it only because that run was cut short before the tip-intake steps, so a
+  later reading does not flag it again.
+
+The other fourteen items that reading flagged are not ruled here.
