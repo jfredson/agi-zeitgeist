@@ -1,9 +1,9 @@
 # Proposal: Jared Kaplan joins the 2020s cohort
 
 Written 2026-12-17, on my instruction ("Propose Kaplan for the 2020s cohort"). Status:
-**PROPOSED, not ruled.** Nothing in the panel changes until I rule on the decisions at the end,
-and a ruling for him is recorded as an amendment, because the panel changes only by amendment
-(A18, the freeze).
+**RULED.** I ruled on the three decisions at the end on 2026-12-17, "Yes, as recommended", and
+amendment A50 in `docs/amendments.md` records the change, with the result of the check in decision
+2 as a dated note. The text below is the proposal as written before the ruling.
 
 ## Who he is, and how he came to notice
 
