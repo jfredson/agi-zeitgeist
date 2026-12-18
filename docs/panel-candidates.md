@@ -6,6 +6,38 @@ their source is archived and listed in `sources/manifest.csv`, and the list is r
 panel review. The panel is reviewed twice a year (amendment A42); the first review is held in
 December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in July 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
+## Jared Kaplan (added 2026-12-17)
+
+- **Who:** a co-founder of Anthropic and its chief science officer
+  (https://en.wikipedia.org/wiki/Jared_Kaplan; his X profile reads "Chief Science Officer &
+  Co-Founder @AnthropicAI"). He is the author of Anthropic's post "Measuring model capabilities
+  for pacing the frontier" (2026-12-04), whose capability scores are already in the record as
+  context rows, shown and never scored (amendment A45; search log `anthropic-001`).
+- **Where he stands on the lists:** on no tier of `data/speakers.csv`, and he has no row in
+  `data/statements.csv`. His name is on the frozen wide list (`data/wide_list_candidates.csv`,
+  from TIME100 AI 2025). The wide list is not started (amendment A47), so tip intake step 2
+  treats him as on no tier: he is listed here and nothing is coded.
+- **What he said:** an X post announcing Claude Conjectures. In it he says that over two months
+  Anthropic's biology team, working with teams of Claude agents, generated tens of thousands of
+  candidate discoveries from public genomic data; that several hundred of the most promising are
+  released; and that Anthropic is offering up to $100M in grants for outside scientists to
+  investigate them. The post makes no claim about when AGI, superintelligence or the singularity
+  arrives. Its evidence about what AI can do is the technical paper behind the release, which is
+  already read and archived (search log `anthropic-004`; intake queue rows `2026-12-17-01` and
+  `2026-12-17-02`). The exact wording is in the archived post.
+- **Date and occasion:** 2026-12-17, posted on X the day of the release
+  (https://www.anthropic.com/conjectures).
+- **Source:** https://x.com/jareddk/status/2133617308648251404. The text was read through the
+  public fxtwitter mirror, because X refuses a plain fetch, and was not compared with the page on
+  x.com.
+- **Archived:** `sources/articles/2026-12-17-kaplan-x-2133617308648251404.md`, with its line
+  in `sources/manifest.csv`.
+- **How it came in:** a tip from John on 2026-12-17 (intake queue row `2026-12-17-03`), and his
+  instruction the same day: "Add Kaplan to the panel candidates list now".
+- **For the next panel review (July 2027):** he speaks for the lab whose capability index and
+  biology results the record already holds. No search of his own statements on AGI timing has been run; the
+  review would need one to judge whether he belongs on a tier.
+
 ## Brendan Halstead (added 2026-12-16)
 
 - **Who:** a forecaster at the AI Futures Project.
