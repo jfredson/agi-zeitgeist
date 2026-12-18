@@ -1943,3 +1943,85 @@ So one claim is `awaiting_evidence` from 2026-12-17, not none as said below.
 Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
 and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
 `awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.
+
+## 2026-12-17: Jared Kaplan joins the 2020s cohort
+
+Decided by: me, on 2026-12-17, on the proposal `docs/kaplan-cohort-proposal-2026-12-17.md`, whose
+three decisions I ruled "Yes, as recommended". He came to notice through a tip the same day (intake
+queue row `2026-12-17-03`), and his statements on AGI timing were searched and read before the
+proposal was written (his entry in `docs/panel-candidates.md`).
+
+### A50. Jared Kaplan joins the 2020s cohort, and its range becomes ten to fifteen
+
+Applies to: `data/speakers.csv`, `docs/methodology-v2.md` section 3, and `docs/panel-candidates.md`.
+
+Was: a 2020s cohort of fourteen people, the top of its range of "ten to fourteen" (A47). Kaplan was
+on the candidates list, and his name is on the frozen wide list, which is not started (A47, item 6).
+
+Now:
+
+1. **Jared Kaplan joins the 2020s cohort,** traced in full, on one condition: that a check of his
+   record before 2018 finds no public statement on whether or when AGI, human-level AI or
+   superintelligence arrives. If one is found, he does not join, because the cohort is for people
+   with no such statement before 2018. The check is run before any of his statements is collected,
+   and its result is recorded here as a dated note.
+2. **The cohort's range is "ten to fifteen",** up from "ten to fourteen".
+3. **This change is made between reviews.** A42 keeps the panel fixed between the reviews of January
+   and July, and the next review is in July 2027. The reason not to wait is that the search the
+   review would need was already done and read in full on 2026-12-17, with his sources archived,
+   so a review in July would start from the same record seven months later.
+
+Not changed: the tests for the core and the cohort, the rule that the panel changes only by
+amendment (A18), the lead-author rule (A37), and how any statement is found, coded or counted. His
+statements are collected the way the cohort's were in October 2026 (the fixed queries for every
+year, the video search, the added searches, his own outlets, every search logged, each row coded a
+second time blind), and the rows enter the figures when that collection is merged. His row in
+`data/speakers.csv` is added with that collection, as Jack Clark's was.
+
+Why: he passes the cohort's written tests in his own words. In his slides for the talk "Human Level
+AI by 2030?" at Strings 2024 (2024-06-05) he says the largest AI systems "are approaching human
+level", and in an interview on Exponential View (2025-03-14) he says he expects human-level AI
+"probably sooner than 2030, probably more like in the next two to three years". The tests do not
+look at employer or at which way a person leans.
+
+What the proposal warned of, kept here so a later reader can weigh it: this is a second change
+between reviews; with Kaplan, four of the cohort's fifteen members work at Anthropic (Dario Amodei,
+Jan Leike, Jack Clark and Jared Kaplan); and he came to notice through a tip one day after A47
+warned that adding people that way is "the kind of drift the freeze was meant to prevent". I ruled
+for the addition with those warnings in front of me.
+
+**Dated note, 2026-12-17: the check on Jared Kaplan's condition, and its result.** The check found
+no public statement by him, dated before 2018-01-01, on whether or when AGI, human-level AI or
+superintelligence arrives. What was searched and read:
+
+- The fixed year queries for every year from 2014 to 2017 (`"Jared Kaplan" AGI <year>`,
+  `"Jared Kaplan" "human-level" intelligence <year>`, `"Jared Kaplan" superintelligence OR
+  singularity OR "self-improving" <year>`): twelve web searches. Every result by him was from 2019
+  or later, or was a physics paper.
+- One web search for 2010 to 2013 (`"Jared Kaplan" "artificial intelligence" 2010 OR 2011 OR 2012
+  OR 2013`), one video search limited to youtube.com (`"Jared Kaplan" interview 2017 OR 2016 OR
+  2015 OR 2014`) and one for talk listings (`"Jared Kaplan" talk "machine learning" OR "neural
+  networks" 2017 physics colloquium`). The earliest talk of his on machine learning that these
+  found is dated 2020-06-22 ("Machine Learning and How Physicists Can Think About It",
+  https://researchseminars.org/talk/QASTM/13).
+- His own pages at Johns Hopkins as the Internet Archive kept them on 2017-05-04: the home page
+  (https://web.archive.org/web/20170504054852/http://sites.krieger.jhu.edu/jared-kaplan/), which
+  calls him a theoretical physicist and lists only physics interests; the research page
+  (https://web.archive.org/web/20170504205947/http://sites.krieger.jhu.edu/jared-kaplan/research/),
+  which lists only physics questions; and his CV of August 2016
+  (https://web.archive.org/web/20170505050903/http://sites.krieger.jhu.edu/jared-kaplan/files/2016/08/JaredKaplanCVAugust2016.pdf),
+  read in full, which lists no work, talk or writing on AI.
+- Open Philanthropy's notes of a conversation with him on 2016-05-24, read in full on 2026-12-17
+  (archived as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`). They
+  are about persuading physicists to work on reducing risks from AI and hold no statement on
+  whether or when AGI arrives.
+
+His own slides of 2024 agree: he "Started working on AI in ~2018", and versions of the talk have
+been "evolving since 2019". Nothing found came close to a timeline statement, so no passage needed
+a ruling, as Clark's issue 18 did. **The condition holds as far as it was checked, and he joins.**
+Not covered by the check: his posts on X before 2018 (the account dates from 2009 and X cannot be
+searched from here), and any talk or interview before 2018 that the searches did not surface. If a
+statement on arrival dated before 2018 is later found in any of those, his place in the cohort is
+reviewed. The searches above are written into `data/search_log.csv` as `kaplan-001` onward when
+his collection adds his row to `data/speakers.csv`, because the search log takes only people on
+the panel.

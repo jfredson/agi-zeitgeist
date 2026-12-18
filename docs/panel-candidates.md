@@ -54,7 +54,12 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   line first said third, and missed Leike, who joined Anthropic in 2024 according to his row in
   `data/speakers.csv`).
 - **Proposed for the 2020s cohort, 2026-12-17,** on John's instruction:
-  `docs/kaplan-cohort-proposal-2026-12-17.md`. Not ruled.
+  `docs/kaplan-cohort-proposal-2026-12-17.md`.
+- **Ruled 2026-12-17: he joins the 2020s cohort** (amendment A50), John's words "Yes, as
+  recommended". The check of his record before 2018 found no AGI timeline statement (the dated note
+  under A50), so the condition holds as far as checked. His row in `data/speakers.csv` and his
+  statements are added by his collection, which has not been made yet. This entry is kept as the
+  record of how he came in.
 
   Later statements found, for a trace if he is ever added (all four read in full on 2026-12-17):
   - Exponential View, "'Human-level AI by 2030' – will it happen and are we ready?", a live
