@@ -140,6 +140,7 @@ CLAIM_FIELDS = {
     "not_lead_author": bool,  # from a co-written piece the person did not lead: kept, not counted (A37, John 2026-11-20)
     "deciding_source": str,  # who publishes what would settle the claim (A49, John 2026-12-17)
     "evidence_as_of": "date",  # the date of the newest evidence a verdict rests on (A49)
+    "held_until": "anydate",  # a waiting claim John has held open past its grace window, to this day (A49 note, 2026-12-17)
 }
 CLAIM_REQUIRED = ["id", "speaker_id", "when", "occasion", "source_kind", "source_url",
                   "source_locator", "checked_how", "prediction", "kind", "bar", "due",
@@ -767,8 +768,15 @@ def check_claims(tables, speakers):
                 if end >= pacific_today():
                     errors.append(f"{f}: the due date {end} has not passed, so the claim is not_yet_due, not awaiting_evidence")
                 grace = end + timedelta(days=CLAIM_GRACE_DAYS)
-                if grace < pacific_today():
+                held = c.get("held_until")
+                if isinstance(held, date):
+                    if held < pacific_today():
+                        errors.append(f"{f}: John held this claim open until {held}, and that day has passed; "
+                                      f"enter the verdict on the best evidence available (A49)")
+                elif grace < pacific_today():
                     errors.append(f"{f}: the grace window ended on {grace}; enter the verdict on the best evidence available (A49)")
+            if "held_until" in c and status != "awaiting_evidence":
+                errors.append(f"{f}: 'held_until' is only for an awaiting_evidence claim; remove it when the verdict is entered")
             ev = c.get("evidence_as_of")
             if status in CLAIM_SETTLED and isinstance(ev, date):
                 if status == "missed" and end and ev <= end and pacific_today() <= end + timedelta(days=CLAIM_GRACE_DAYS):

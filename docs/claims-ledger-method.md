@@ -81,6 +81,7 @@ Every file holds one `[claim]` table with these fields.
 | `status` | yes | One of the six words below. |
 | `verdict_on` | on `hit`, `missed`, `withdrawn` | The date the record settled it: the date of the demonstration, release or count, or of the words that withdrew it. |
 | `verdict_why` | on every status but `not_yet_due` | The reason in plain words. On a miss, which condition of the bar failed and by how much. On `unfalsifiable`, why no outsider could test it. |
+| `held_until` | only on an `awaiting_evidence` claim I hold open past its grace window | The day I held it to. Until then the claim may wait past the 90 days; after it the validator asks for the verdict. Set only on my ruling, with a dated note in the claim's notes (amendment A49, note of 2026-12-17). |
 | `evidence_as_of` | on `hit`, `missed`, `withdrawn` | The date of the newest evidence the verdict rests on: the measure, count, release or statement of a figure cited in `verdict_why`. Where the verdict rests on there being no record, the date of the newest search that found none. It is not the date of later comment that adds no fact (amendment A49). |
 | `verdict_source` | on `hit`, `missed`, `withdrawn` | The dated primary source for what happened: the maker's release, a regulator's notice, an official benchmark or competition result, the speaker's own later words. |
 | `evidence_by` | on `hit`, `missed`, `withdrawn` | `outside` (someone other than the speaker's own company measured it) or `maker` (the only evidence is the speaker's company, or the speaker, saying so). The page marks `maker`. |
@@ -241,7 +242,9 @@ so a miss entered on 1 January would have said nothing about whether he was righ
    figure dated after the due date, or 90 days have passed since the due date (the grace window).
    At the end of the grace window the claim is judged on the best evidence there is, and the
    verdict says so. A hit can still be entered at any time once the dated record of the thing
-   itself is out.
+   itself is out. I can hold a claim open past its grace window to a named day, recorded in
+   `held_until`, when a figure that could settle it is likely soon; the first was Amodei's 90
+   percent of code, held to 2026-12-31.
 3. **Every verdict carries `evidence_as_of`,** so a reader can see how recent the evidence is.
    The claim's note on the page ends "Judged on evidence as of <date>".
 4. **`awaiting_evidence` is never counted as a miss,** in any figure, count or summary. (Since
