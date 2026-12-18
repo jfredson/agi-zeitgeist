@@ -52,7 +52,7 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   him would also need the range changed in the same amendment. He would be a third member from
   Anthropic, beside Dario Amodei and Jack Clark.
 
-  Later statements found, for a trace if he is ever added (the Exponential View episode and the Guardian interview read in full, the two talks not):
+  Later statements found, for a trace if he is ever added (all four read in full on 2026-12-17):
   - Exponential View, "'Human-level AI by 2030' – will it happen and are we ready?", a live
     discussion with Azeem Azhar on 2025-03-14
     ([episode](https://www.exponentialview.co/p/human-level-ai-by-2030-will-it-happen); in the
@@ -77,10 +77,22 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
     we really don't think that's the case." This is a second statement dated 2024 or later; it
     does not change the table, which the slides already settle in his own words. The page text
     was read, not saved, so it is not in `sources/` or the manifest.
-  - "Scaling and the Road to Human-Level AI", his talk at Y Combinator's AI Startup School, 2025
-    ([video](https://www.youtube.com/watch?v=p8Jx4qvDoSo)), and a talk at the Perimeter
-    Institute listed as "Human Level AI by 2030" (2025-04-08, [PIRSA 25040074](https://pirsa.org/25040074)).
-    Neither was watched.
+  - "Human Level AI by 2030", his talk at the Perimeter Institute's Theory + AI Symposium,
+    2025-04-08 ([PIRSA 25040074](https://pirsa.org/25040074)). **Read on 2026-12-17** in a local
+    Whisper transcript of the recording. Early in the talk (about 02:47) he says, in that
+    transcript, "I think 2030 is actually kind of a long time", and that "depending on what we mean
+    by different terms", AI systems "as good as people at science" will come "sooner than 2030".
+    Later (about 22:01) he says "we're on trend for AI to comprise a large fraction of the world
+    economy by 2030". PIRSA offers no captions and a second transcript could not be made, so these
+    quotes are **not checked** against a second transcript.
+  - "Scaling and the Road to Human-Level AI", his talk and fireside chat at Y Combinator's AI
+    Startup School ([video](https://www.youtube.com/watch?v=p8Jx4qvDoSo), on YouTube from
+    2025-07-29; the date it was given was not checked). **Read on 2026-12-17** in YouTube's
+    captions. It gives no year. He says scaling "suggests a kind of smooth curve towards what I
+    expect is kind of human level AI or AGI" (17:43), and, citing the AI 2027 scenario, that "over
+    the next few years we may reach a point where AI models can do tasks that don't just take us
+    minutes or hours but days, weeks, months, years" (10:22). A local Whisper transcript of both
+    passages agrees word for word with the captions.
 
   Searches run (listed here, not in `data/search_log.csv`, because he has no speaker id): web
   searches for `"Jared Kaplan" AGI 2026`, `... AGI 2025`, `... AGI 2024`, `"Jared Kaplan"
@@ -96,6 +108,8 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 - **Archived from the search:** the Strings 2024 slides as
   `sources/articles/2024-06-05-kaplan-strings2024-human-level-ai-by-2030-slides.md`, and the
   Open Philanthropy notes as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`,
+  the two 2025 talks as `sources/transcripts/2025-04-08-kaplan-perimeter-institute-human-level-ai-by-2030-pirsa-25040074.md`
+  and `sources/transcripts/2025-07-29-kaplan-ycombinator-scaling-road-to-human-level-ai-p8Jx4qvDoSo.md`,
   the Exponential View captions as `sources/transcripts/2025-03-14-kaplan-exponential-view-human-level-ai-by-2030.md`,
   each with its line in `sources/manifest.csv`.
 
