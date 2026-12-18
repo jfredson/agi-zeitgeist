@@ -35,8 +35,54 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 - **How it came in:** a tip from John on 2026-12-17 (intake queue row `2026-12-17-03`), and his
   instruction the same day: "Add Kaplan to the panel candidates list now".
 - **For the next panel review (July 2027):** he speaks for the lab whose capability index and
-  biology results the record already holds. No search of his own statements on AGI timing has been run; the
-  review would need one to judge whether he belongs on a tier.
+  biology results the record already holds.
+- **Search of his statements on AGI timing, 2026-12-17** (on John's instruction). The table
+  applies the tier tests the review of December 2026 used (`docs/panel-review-2026-12.md`,
+  section 1). "None found" means the searches below found nothing; it is not proof.
+
+  | test | result | evidence |
+  |---|---|---|
+  | Cohort: no public AGI timeline statement before 2018 | none found, **not checked to the end** | The one pre-2018 document found, Open Philanthropy's notes of a conversation with him on 2016-05-24, is about recruiting physicists to AI research on reducing risks and holds no statement on whether or when AGI arrives (archived, read in full). His own slides of 2024 say he "Started working on AI in ~2018" and that versions of the talk have been "evolving since 2019". |
+  | Cohort: a statement dated 2024 or later | **met**, in his own words | Slides of his talk "Human Level AI by 2030?" at the physics conference Strings 2024 (2024-06-05, given on-line; [slides](https://indico.cern.ch/event/1284995/contributions/5975500/attachments/2870687/5025760/Kaplan.pdf)): "The largest AI systems are approaching human level; challenges exist for eg literally automating science, but no compelling blockers at all (in my opinion)", and, under objections, "if we'll be capable of automating knowledge work in ~5 years, shouldn't the AI share of the economy already be much larger?" |
+  | Core: a statement from 2017 or earlier | not met as searched | none found |
+  | Core: three national pieces from 2017 or earlier | not checked | |
+
+  On the frozen wide list (TIME100 AI 2025). The `frontier_lab` tag would apply. The 2020s
+  cohort holds 14 people, the top of its range of "ten to fourteen" (amendment A47), so adding
+  him would also need the range changed in the same amendment. He would be a third member from
+  Anthropic, beside Dario Amodei and Jack Clark.
+
+  Later statements found and **not read** in full, for a trace if he is ever added:
+  - Exponential View, "Are we ready for human-level AI by 2030? Anthropic's co-founder answers",
+    with Azeem Azhar, published 2025-04-01
+    ([episode](https://www.globalplayer.com/podcasts/episodes/7DrqU5c)). The episode's own
+    description says "Jared believes human-level AI is now likely to arrive in 2-3 years instead
+    of by 2030". That is the publisher's summary, not his words; no transcript was read.
+  - The Guardian, "'The biggest decision yet': Jared Kaplan on allowing AI to train itself",
+    2025-12-02 ([article](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself)).
+    Reports of it say he places a decision on letting AI train its successors between 2027 and
+    2030. The Guardian's site refused a plain fetch and the article was not read, so no wording
+    from it is used here.
+  - "Scaling and the Road to Human-Level AI", his talk at Y Combinator's AI Startup School, 2025
+    ([video](https://www.youtube.com/watch?v=p8Jx4qvDoSo)), and a talk at the Perimeter
+    Institute listed as "Human Level AI by 2030" (2025-04-08, [PIRSA 25040074](https://pirsa.org/25040074)).
+    Neither was watched.
+
+  Searches run (listed here, not in `data/search_log.csv`, because he has no speaker id): web
+  searches for `"Jared Kaplan" AGI 2026`, `... AGI 2025`, `... AGI 2024`, `"Jared Kaplan"
+  AGI 2017 OR 2016 OR 2015`, `"Jared Kaplan" "human-level" intelligence`, `"Jared Kaplan"
+  superintelligence OR singularity OR "self-improving"`, `"Jared Kaplan" interview AGI
+  timeline` limited to youtube.com, `"Jared Kaplan" physicist "artificial intelligence" 2016 OR
+  2017 Johns Hopkins`, a search for the Exponential View episode, and a search for the Guardian
+  interview. Pages opened: the Strings 2024 slides and the talk's page, the Open Philanthropy
+  notes (through the Wayback Machine, because the site answered 403), the episode page, and a
+  Chinese write-up of the same episode (woshipm.com, 2025-04-15), which repeats the description's
+  claim. Unlike the yearly searches for panel members, these were not run year by year from 2017
+  to 2026.
+- **Archived from the search:** the Strings 2024 slides as
+  `sources/articles/2024-06-05-kaplan-strings2024-human-level-ai-by-2030-slides.md`, and the
+  Open Philanthropy notes as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`,
+  each with its line in `sources/manifest.csv`.
 
 ## Brendan Halstead (added 2026-12-16)
 
