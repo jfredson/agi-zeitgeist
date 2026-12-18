@@ -70,7 +70,8 @@ of the screen). Each row then gets one of four verdicts:
    condition was not tested or was only nearly met (for example, judged by ordinary
    listeners where the milestone says expert listeners). The row names the gap.
 3. **Not arrived.** No public demonstration meeting the main capability was found by
-   9 October 2026. The nearest demonstration found is recorded, if there is one.
+   16 December 2026, the date of the latest reading (9 October 2026 at the first reading).
+   The nearest demonstration found is recorded, if there is one.
 4. **No bar.** The description sets no bar a demonstration could be checked against (for
    example, "give good answers"), so the agent cannot decide it without inventing one.
    (Called "left for me" until 2026-10-12, when I ruled that these rows stay out of
@@ -92,7 +93,8 @@ For each milestone that arrived or arguably arrived:
 - **Within a factor of two:** whether the ratio is between 0.5 and 2.
 
 For a milestone that has not arrived, the actual lead is only known to be longer than the
-time elapsed so far (10.28 years at 9 October 2026):
+time elapsed so far (10.47 years at 16 December 2026, the latest reading; 10.28 years at the
+first reading, 9 October 2026):
 
 - If its forecast date has passed, it is **late**, by at least the elapsed time minus the
   forecast lead, and its ratio is at least elapsed divided by forecast.
@@ -128,8 +130,15 @@ same month as the panel review (A42), starting January 2027. A reading:
 A reading changes rows only by these rules. It never changes a verdict's meaning or the survey's
 figures.
 
+The first of these readings was held on 2026-12-16, not in January 2027, because the first panel
+review was brought forward to December 2026 (my ruling of 2026-12-16). The session that recorded
+that ruling read it as bringing this reading forward too, and that reading of the ruling is the
+session's, not mine. Its note is `docs/leg-b-ledger-2026-12.md`.
+
 ## Files
 
 - `data/leg_b_ledger.csv`: one row per milestone, with every source and date.
 - `scripts/leg_b_ledger.py`: checks the rows against this method and prints the scores.
 - `docs/leg-b-ledger-2026-10.md`: the first reading and the questions it leaves for me.
+- `docs/leg-b-ledger-2026-12.md`: the reading of 2026-12-16, what moved, and the three verdict
+  changes waiting for me.

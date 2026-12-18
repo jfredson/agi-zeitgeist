@@ -45,6 +45,10 @@ It **may**:
   letter, a public statement, a government action, a report, or an AI release under the rule
   of amendment A21);
 - append rows to `data/search_log.csv` for every search and every fetch it ran;
+- move a claim in the claims ledger whose date has passed from `not_yet_due` to
+  `awaiting_evidence`, with `scripts/claims_due.py --apply`, and flag every claim waiting for
+  evidence whose deciding source has published or whose 90-day grace window has ended. This is the
+  one change it makes to a claim file, and it never enters a verdict (amendment A49, 2026-12-17);
 - write the reading record and the commit.
 
 It **may not**:
@@ -184,7 +188,8 @@ their own outlets, plus every search in `data/added_searches.csv` (searches adde
 and for everyone, after the regular searches missed a tip), every search logged in `data/search_log.csv` in the same columns a full pass
 uses. A new statement found this way is taken in by the tip intake steps (`docs/tip-intake.md`),
 but it is not a tip: the rule's own searches found it. A new dated forecast by an industry leader
-is flagged for the claims ledger; the reading never writes a claim file. The full instruction is
+is flagged for the claims ledger; the reading writes no claim file, apart from moving a past-due
+claim to `awaiting_evidence` (amendment A49). The full instruction is
 part 4 in `docs/weekly-reading-prompt.md`.
 
 After part 4, `scripts/panel_status.py` prints the date through which every panel member has
@@ -799,3 +804,13 @@ I ruled nothing on the twelve rows where the blind second coder would have chang
 count protects. They keep their first codes, as the block above says.
 
 No news post is written for any of these.
+
+**2026-12-16, on one item of the reading of 2026-12-14, ruled in the first sitting on the intake
+queue (amendment A44; queue row `2026-12-16-05`):**
+
+- *Kokotajlo, the interview in MIT Technology Review of 2026-12-09 (item `panel-kokotajlo`).* I
+  ruled "Yes to both" on the queue's two questions about it: it is taken in by tip intake. The
+  reading had flagged it only because that run was cut short before the tip-intake steps, so a
+  later reading does not flag it again.
+
+The other fourteen items that reading flagged are not ruled here.

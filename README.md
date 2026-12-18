@@ -48,6 +48,7 @@ summary, last written on 2026-10-19, had fallen seven weeks behind the record.)
 | `docs/singularity-entry-definition-draft-2026-10-07.md` | the three-leg draft the definition grew from, kept unchanged |
 | `docs/weekly-reading.md` | the weekly reading (2026-10-16): how the four gauges, every institution in the record and the events list are checked against the week's news; it may append rows and flag, never change what is scored |
 | `docs/tip-intake.md` | tip intake (ruled 2026-10-18, amendment A29): how a panel statement I come across enters the record; since 2026-10-21 (A32) every tip counts at once, marked "added from a tip", and every panel member is searched weekly |
+| `docs/intake/` | the intake queue (ruled 2026-12-16, amendment A44): a source I send in with a cue is captured as one row of `queue.csv`, and a weekly sitting by a session routes it to the procedure that covers it; a row waits for me only when it raises a question that is mine |
 | `docs/panel-watch/` | draft social notes on panel statements, beside the rows they cite; Claude drafts, I post |
 | `sources/manifest.csv` | archived primary sources (address, dates, checksum); the archived files themselves stay on the maintainer's machine and are not in the repository |
 | `docs/leg-c-second-source-2026-10.md` | reading note (2026-10-17): the ICLR 2026 AI-disclosure audit, read as a candidate outside-the-company measure for leg C; found to be context, not a second source |
@@ -88,7 +89,8 @@ project, https://agizeitgeist.com/ (CC BY 4.0).
 2. Log your search first: add a row to `data/search_log.csv` with the exact query,
    where you searched, and the date.
 3. Add the statement to `data/statements.csv`:
-   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order.
+   - `statement_id` is `<speaker_id>-<year>-<NN>`, numbered in date order (three digits once a person's year
+     passes 99 rows, as Altman's 2026 did on 2026-12-13).
    - The quote is verbatim, 60 words or fewer, from the linked source.
    - Code the version 2 fields (target capability, frames, endorsement, affect, agency
      and the rest) and the timeline fields as the codebook says. Endorsement needs a

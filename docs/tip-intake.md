@@ -45,6 +45,13 @@ so, because the rule's own searches found it.
 Trigger cues for a session: `zeitgeist:` followed by a link, or "log this for the zeitgeist
 tracker", or a link to a panel member speaking about AI's future sent with a request to save it.
 
+**Changed 2026-12-16 by my ruling (amendment A44).** A cue now starts capture, not the steps
+below. The session that catches the link adds one row to `docs/intake/queue.csv` and does nothing
+else (`docs/intake/proposal-2026-12-16.md`). The steps below then run from the queue: a session at
+the Mac settles the route `tip_intake` itself for a statement by someone on a tier, without waiting
+for me, and carries it out as written here. Nothing about how a tip is counted changes: every tip
+still counts at once, in every figure (A32). A link with no cue is not captured.
+
 ## Steps
 
 ### 1. Get the primary source and archive it
@@ -84,8 +91,11 @@ and list the lead author below if they are on no tier.
 Check `data/speakers.csv`:
 
 - **Core panel or 2020s cohort:** go on.
-- **Wide list:** go on only if the person has no row yet for the era the statement falls in
-  (light capture is one statement per person per era, methodology section 3).
+- **Wide list:** the wide list's collection has not started, and I ruled on 2026-12-16 that it
+  does not start now (amendment A47). Until it starts, treat a wide-list name like a person on
+  no tier: do not code, and add them to `docs/panel-candidates.md`. Once it has started: go on
+  only if the person has no row yet for the era the statement falls in (light capture is one
+  statement per person per era, methodology section 3).
 - **Not on any tier:** do not code. Add the person, the source and the date to
   `docs/panel-candidates.md` for the next panel review (a panel change needs an amendment,
   A18). The source is still archived.

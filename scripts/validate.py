@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import tomllib
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from zoneinfo import ZoneInfo
 
@@ -138,16 +138,32 @@ CLAIM_FIELDS = {
     "arrives": str, "arrives_term": str, "form": str, "not_before_year": int, "same_span": bool,
     "from_tip": bool,  # came in by tip intake; shown as "added from a tip" (A32, John 2026-10-21)
     "not_lead_author": bool,  # from a co-written piece the person did not lead: kept, not counted (A37, John 2026-11-20)
+    "deciding_source": str,  # who publishes what would settle the claim (A49, John 2026-12-17)
+    "evidence_as_of": "date",  # the date of the newest evidence a verdict rests on (A49)
+    "held_until": "anydate",  # a waiting claim John has held open past its grace window, to this day (A49 note, 2026-12-17)
 }
 CLAIM_REQUIRED = ["id", "speaker_id", "when", "occasion", "source_kind", "source_url",
                   "source_locator", "checked_how", "prediction", "kind", "bar", "due",
                   "due_basis", "status", "search_ids"]
 CLAIM_SOURCE_KINDS = {"own_words", "transcript", "printed_qa", "coverage_only"}
 CLAIM_KINDS = {"capability", "timing", "deployment"}
-CLAIM_STATUSES = {"not_yet_due", "hit", "missed", "withdrawn", "unfalsifiable"}
+CLAIM_STATUSES = {"not_yet_due", "awaiting_evidence", "hit", "missed", "withdrawn", "unfalsifiable"}
 CLAIM_SETTLED = {"hit", "missed", "withdrawn"}
 CLAIM_EVIDENCE = {"outside", "maker"}
 CLAIM_DIRECTIONS = {"later", "not_come", "sooner", "on_time"}
+# A49 (John, 2026-12-17): a claim past its date waits for its deciding source at most this long.
+CLAIM_GRACE_DAYS = 90
+CLAIM_DECIDING_FROM = 2026  # deciding_source is required on every testable claim due this year or later
+
+
+def claim_due_end(c):
+    """The day a claim's date passes: due_date where the words name one, else 31 December of due."""
+    if isinstance(c.get("due_date"), date):
+        return c["due_date"]
+    due = c.get("due")
+    if isinstance(due, int) and not isinstance(due, bool):
+        return date(due, 12, 31)
+    return None
 CLAIM_ID = re.compile(r"^(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4})-([a-z0-9_]+)-[a-z0-9-]+$")
 CLAIM_QUOTE_WORDS = 25
 # What a timing claim says arrives, and the shape of its date (amendment A31): entered by hand on
@@ -283,9 +299,10 @@ def check_statements(rows, speakers):
         elif not valid_date(r["date"], r["date_precision"]):
             err(f, i, f"date {r['date']!r} is not a valid {r['date_precision']} date")
         # A one-letter suffix marks one row per capability of a split statement (A15).
-        m = re.match(r"^(.+)-(\d{4})-(\d{2})([a-z]?)$", sid or "")
+        # The number has two digits, or three once a person's year passes 99 rows (Altman's 2026, 2026-12-13).
+        m = re.match(r"^(.+)-(\d{4})-(\d{2,3})([a-z]?)$", sid or "")
         if not m:
-            err(f, i, f"statement_id {sid!r} is not <speaker>-<YYYY>-<NN>[a-z]")
+            err(f, i, f"statement_id {sid!r} is not <speaker>-<YYYY>-<NN or NNN>[a-z]")
         else:
             if m.group(1) != r["speaker_id"]:
                 err(f, i, f"statement_id {sid!r} does not start with speaker_id")
@@ -633,8 +650,10 @@ def check_claims(tables, speakers):
     [claim] table, every field is known and of the right kind, the required ones are there, the
     id is the file name and names the speaker and the date, the speaker is on the panel or the
     ledger-only list (A30), the
-    status is one of the five words, a settled claim carries its verdict record, an
-    unfalsifiable claim says why, a claim past its due date is not still not_yet_due, a quote is
+    status is one of the six words, a settled claim carries its verdict record and the date of
+    its newest evidence, an unfalsifiable claim says why, a claim past its due date is not still
+    not_yet_due, a claim awaiting evidence is inside its grace window and a miss is not entered
+    inside that window on evidence older than the due date (A49), a quote is
     short and absent on coverage_only, a cited statement row exists and matches, a restated
     claim exists and is the same person's, no two files share an id, and every search id the
     claim names is in the search log."""
@@ -719,7 +738,7 @@ def check_claims(tables, speakers):
             errors.append(f"{f}: status must be one of {sorted(CLAIM_STATUSES)}")
         else:
             if status in CLAIM_SETTLED:
-                for field in ("verdict_on", "verdict_why", "verdict_source", "evidence_by"):
+                for field in ("verdict_on", "verdict_why", "verdict_source", "evidence_by", "evidence_as_of"):
                     if not c.get(field):
                         errors.append(f"{f}: a {status} claim needs '{field}'")
                 if isinstance(c.get("verdict_source"), str) and not URL.match(c["verdict_source"]):
@@ -732,14 +751,37 @@ def check_claims(tables, speakers):
                 errors.append(f"{f}: direction must be one of {sorted(CLAIM_DIRECTIONS)}")
             if status == "unfalsifiable" and not c.get("verdict_why"):
                 errors.append(f"{f}: an unfalsifiable claim says in verdict_why why no outsider could test it")
-            if status == "not_yet_due":
-                for field in ("verdict_on", "verdict_source", "evidence_by", "direction"):
+            end = claim_due_end(c)
+            if status in ("not_yet_due", "awaiting_evidence"):
+                for field in ("verdict_on", "verdict_source", "evidence_by", "direction", "evidence_as_of"):
                     if field in c:
-                        errors.append(f"{f}: a not_yet_due claim has no '{field}' yet")
-                if isinstance(due, int) and not isinstance(due, bool):
-                    end = c["due_date"] if isinstance(c.get("due_date"), date) else date(due, 12, 31)
-                    if end < pacific_today():
-                        errors.append(f"{f}: the due date {end} has passed, so the claim is no longer not_yet_due; enter its verdict")
+                        errors.append(f"{f}: a {status} claim has no '{field}' yet")
+            if status == "not_yet_due" and end and end < pacific_today():
+                errors.append(f"{f}: the due date {end} has passed, so the claim is no longer not_yet_due; "
+                              f"move it to awaiting_evidence (scripts/claims_due.py --apply) or enter its verdict (A49)")
+            # A49 (John, 2026-12-17): a claim past its date waits for its deciding source, at most 90 days.
+            if status != "unfalsifiable" and isinstance(due, int) and due >= CLAIM_DECIDING_FROM and not c.get("deciding_source"):
+                errors.append(f"{f}: a testable claim due in {CLAIM_DECIDING_FROM} or later needs 'deciding_source' (A49)")
+            if status == "awaiting_evidence" and end:
+                if not c.get("deciding_source"):
+                    errors.append(f"{f}: an awaiting_evidence claim names its 'deciding_source' (A49)")
+                if end >= pacific_today():
+                    errors.append(f"{f}: the due date {end} has not passed, so the claim is not_yet_due, not awaiting_evidence")
+                grace = end + timedelta(days=CLAIM_GRACE_DAYS)
+                held = c.get("held_until")
+                if isinstance(held, date):
+                    if held < pacific_today():
+                        errors.append(f"{f}: John held this claim open until {held}, and that day has passed; "
+                                      f"enter the verdict on the best evidence available (A49)")
+                elif grace < pacific_today():
+                    errors.append(f"{f}: the grace window ended on {grace}; enter the verdict on the best evidence available (A49)")
+            if "held_until" in c and status != "awaiting_evidence":
+                errors.append(f"{f}: 'held_until' is only for an awaiting_evidence claim; remove it when the verdict is entered")
+            ev = c.get("evidence_as_of")
+            if status in CLAIM_SETTLED and isinstance(ev, date):
+                if status == "missed" and end and ev <= end and pacific_today() <= end + timedelta(days=CLAIM_GRACE_DAYS):
+                    errors.append(f"{f}: a miss resting on evidence from {ev}, not after the due date {end}, waits as "
+                                  f"awaiting_evidence until {end + timedelta(days=CLAIM_GRACE_DAYS)} (A49)")
             if status in ("hit", "missed") and isinstance(c.get("verdict_on"), date) and isinstance(due, int) and not isinstance(due, bool):
                 end = c["due_date"] if isinstance(c.get("due_date"), date) else date(due, 12, 31)
                 if status == "missed" and c["verdict_on"] < end:
@@ -901,6 +943,74 @@ def check_added_searches(tables):
     return len(rows)
 
 
+QUEUE = DATA.parent / "docs" / "intake" / "queue.csv"
+QUEUE_HEADER = ["intake_id", "captured", "url", "seen_via", "title", "outlet", "published", "speakers",
+                "panel_status", "suggested_route", "triage_note", "john_questions", "status",
+                "ruled_route", "ruled_by", "ruling", "ruled_date", "outcome"]
+QUEUE_STATUS = {"new", "ruled", "done", "dropped"}
+QUEUE_ROUTES = {"tip_intake", "panel_candidate", "event", "world_measure", "vanguard_note",
+                "news_post", "method_question", "no_row"}
+
+
+def check_intake_queue():
+    """Every row of docs/intake/queue.csv, the list of sources sent in by hand (A44, John 2026-12-16).
+    The queue is a working list, not part of the record: a new row has no ruling yet; a ruled, done or
+    dropped row says which route, who settled it (john or agent) and when; a done row says what handled it."""
+    f = "docs/intake/queue.csv"
+    if not QUEUE.exists():
+        return 0
+    with QUEUE.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames != QUEUE_HEADER:
+            errors.append(f"{f}: header is {reader.fieldnames}, expected {QUEUE_HEADER}")
+            return 0
+        rows = list(reader)
+    seen = set()
+    for i, r in enumerate(rows, start=2):
+        if None in r or any(x is None for x in r.values()):
+            err(f, i, "wrong number of columns")
+            continue
+        iid = r["intake_id"]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", iid) or not valid_date(iid[:10], "day"):
+            err(f, i, f"intake_id {iid!r} must be the capture date and a two-digit number, like 2026-12-16-01")
+        elif iid[:10] != r["captured"]:
+            err(f, i, f"intake_id {iid!r} does not start with the captured date {r['captured']!r}")
+        if iid in seen:
+            err(f, i, f"intake_id {iid!r} is used twice")
+        seen.add(iid)
+        if not valid_date(r["captured"], "day"):
+            err(f, i, f"captured {r['captured']!r} is not a date, YYYY-MM-DD")
+        if r["published"] and not valid_date(r["published"]):
+            err(f, i, f"published {r['published']!r} is not a date")
+        if not r["url"].startswith("http"):
+            err(f, i, "url must be a link that opens")
+        if r["status"] not in QUEUE_STATUS:
+            err(f, i, f"status {r['status']!r} is not one of {sorted(QUEUE_STATUS)}")
+            continue
+        for col in ("suggested_route", "ruled_route"):
+            for route in [x.strip() for x in r[col].split(";") if x.strip()]:
+                if route not in QUEUE_ROUTES:
+                    err(f, i, f"{col} names {route!r}, which is not one of {sorted(QUEUE_ROUTES)}")
+        if not r["suggested_route"].strip():
+            err(f, i, "suggested_route is empty; capture always suggests one")
+        if r["status"] == "new":
+            for col in ("ruled_route", "ruled_by", "ruling", "ruled_date", "outcome"):
+                if r[col].strip():
+                    err(f, i, f"status is new but {col} is filled in")
+        else:
+            if r["status"] != "dropped" and not r["ruled_route"].strip():
+                err(f, i, f"status is {r['status']} but ruled_route is empty")
+            if r["ruled_by"] not in {"john", "agent"}:
+                err(f, i, f"ruled_by {r['ruled_by']!r} must be john or agent")
+            if r["ruled_by"] == "john" and not r["ruling"].strip():
+                err(f, i, "a row John ruled carries the ruling in his words")
+            if not valid_date(r["ruled_date"], "day"):
+                err(f, i, f"ruled_date {r['ruled_date']!r} is not a date, YYYY-MM-DD")
+            if r["status"] == "done" and not r["outcome"].strip():
+                err(f, i, "status is done but outcome is empty; name the pull request or commit")
+    return len(rows)
+
+
 def main():
     tables = {name: read(name) for name in HEADERS}
     speakers = {r["speaker_id"] for r in tables["speakers.csv"]}
@@ -914,6 +1024,7 @@ def main():
     n_claims = check_claims(tables, speakers)
     n_words = check_words(tables)
     n_added = check_added_searches(tables)
+    n_queue = check_intake_queue()
 
     # The ledger-only list never enters the opinion record (amendment A30).
     claims_only = {r["speaker_id"] for r in tables["speakers.csv"] if r["tier"] == CLAIMS_ONLY_TIER}
@@ -935,7 +1046,7 @@ def main():
         sys.exit(1)
     counts = ", ".join(f"{name} {len(rows)}" for name, rows in tables.items())
     n_readings = len(list(READINGS.glob("*.json"))) if READINGS.exists() else 0
-    print(f"OK: {counts}, readings {n_readings}, claims {n_claims}, undated words {n_words}, searches added from tips {n_added}")
+    print(f"OK: {counts}, readings {n_readings}, claims {n_claims}, undated words {n_words}, searches added from tips {n_added}, intake queue {n_queue}")
 
 
 if __name__ == "__main__":

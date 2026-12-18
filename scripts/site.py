@@ -27,7 +27,7 @@ import re
 import shutil
 import subprocess
 import tomllib
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from zoneinfo import ZoneInfo
 
@@ -1005,6 +1005,11 @@ def text_date(value):
     return value
 
 
+def statement_order(sid):
+    """Sort key that puts altman-2026-99 before altman-2026-100: numbers compared as numbers."""
+    return re.sub(r"\d+", lambda m: m.group().zfill(4), sid or "")
+
+
 def not_lead_author_list():
     """The statements and predictions kept out of every figure because they come from a piece written jointly
     with others that the person did not lead (amendment A37, John 2026-11-20). Written from the data."""
@@ -1019,7 +1024,7 @@ def not_lead_author_list():
         return head + "<p>None at present.</p>"
     items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
-                    for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
+                    for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
                      f'{esc(c["prediction"])} <a href="{esc(c["source_url"])}" rel="noopener">Source</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
@@ -1041,7 +1046,7 @@ def added_from_tips():
         return head + "<p>None at present.</p>" + searches_added()
     items = "".join(f'<li>{esc(names.get(r["speaker_id"], r["speaker_id"]))}, {esc(text_date(r["date"]))}: '
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
-                    for r in sorted(rows, key=lambda r: (r["date"], r["statement_id"])))
+                    for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
                      f'{esc(c["prediction"])} <a href="/claims/#{esc(c["id"])}">On the claims page</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
@@ -1222,13 +1227,13 @@ def copy_data():
 CLAIM_FIELDS = ["id", "speaker_id", "when", "when_note", "occasion", "source_kind", "source_url", "source_locator",
                 "checked_how", "quote", "reported_as", "statement_id", "prediction", "kind", "bar", "due", "due_early",
                 "due_date", "due_basis", "is_goal", "has_probability", "restates", "repeated_on", "status", "verdict_on",
-                "verdict_why", "verdict_source", "evidence_by", "direction", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
+                "verdict_why", "verdict_source", "evidence_by", "direction", "evidence_as_of", "deciding_source", "held_until", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
                 "not_lead_author"]
 # The order John ruled: Altman and Musk (2026-10-17), then the thirteen he added on 2026-10-19 (A30),
 # Kai-Fu Lee last.
 LEDGER_ORDER = ["altman", "musk", "amodei", "huang", "hassabis", "suleyman", "sutskever", "legg", "lecun",
                 "liangwenfeng", "mensch", "zuckerberg", "pichai", "nadella", "kaifulee"]
-STATUS_WORDS = {"not_yet_due": "not yet due", "hit": "came true", "missed": "did not", "withdrawn": "took it back",
+STATUS_WORDS = {"not_yet_due": "not yet due", "awaiting_evidence": "waiting for evidence", "hit": "came true", "missed": "did not", "withdrawn": "took it back",
                 "unfalsifiable": "cannot be tested"}
 DIRECTION_WORDS = {"later": "came later than said", "not_come": "has not come", "sooner": "came sooner than said", "on_time": "came on time"}
 # One plain line on who each person is, for the page, as written HTML with the companies linked at their
@@ -1300,13 +1305,26 @@ def verdict_note(c):
     passed = end < pacific_today()
     when = f'Its date passed on {prose_date(end.isoformat())}' if passed else "Its date has not come"
     src = f' (<a href="{esc(c["verdict_source"])}">where this is shown</a>)' if c.get("verdict_source") else ""
+    # A49 (John, 2026-12-17): every verdict says how recent the evidence behind it is.
+    asof = (f" Judged on evidence as of {prose_date(c['evidence_as_of'].isoformat())}."
+            if isinstance(c.get("evidence_as_of"), date) else "")
+    if c["status"] == "awaiting_evidence":
+        grace = c["held_until"] if isinstance(c.get("held_until"), date) else end + timedelta(days=90)
+        seen = f" {esc(c['verdict_why'])}" if c.get("verdict_why") else ""
+        if isinstance(c.get("held_until"), date):
+            return (f"{when}; no verdict yet. It is held open until {prose_date(grace.isoformat())} to see whether a newer "
+                    f"figure is published, and judged on the best evidence there is then. The source that would settle it: "
+                    f"{esc(c['deciding_source'].rstrip('.'))}.{seen}")
+        return (f"{when}; no verdict yet, because the source that would settle it has not yet published a figure "
+                f"dated after that day. That source: {esc(c['deciding_source'].rstrip('.'))}. It is judged on the best "
+                f"evidence there is by {prose_date(grace.isoformat())} at the latest.{seen}")
     if c["status"] == "hit":
-        return f"{when}; it came true. {esc(c['verdict_why'])}{src}"
+        return f"{when}; it came true. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "missed":
         way = f" ({esc(DIRECTION_WORDS[c['direction']])})" if c.get("direction") else ""
-        return f"{when}; it did not come true as said{way}. {esc(c['verdict_why'])}{src}"
+        return f"{when}; it did not come true as said{way}. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "withdrawn":
-        return f"Taken back. {esc(c['verdict_why'])}{src}"
+        return f"Taken back. {esc(c['verdict_why'])}{src}{asof}"
     if c["status"] == "unfalsifiable":
         return f"{when}. It names nothing an outsider could check: {esc(c['verdict_why'])}"
     return f"{when}."

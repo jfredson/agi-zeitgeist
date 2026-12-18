@@ -3,11 +3,223 @@
 People heard on the questions the tracker asks who are not on any tier of `data/speakers.csv`.
 Tip intake step 2 (`docs/tip-intake.md`) and amendment A29 send them here: they are not coded,
 their source is archived and listed in `sources/manifest.csv`, and the list is read at the next
-panel review. The panel is reviewed twice a year, in January and July (amendment A42); the first
-review is in January 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
+panel review. The panel is reviewed twice a year (amendment A42); the first review is held in
+December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in July 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
+
+## Jared Kaplan (added 2026-12-17)
+
+- **Who:** a co-founder of Anthropic and its chief science officer
+  (https://en.wikipedia.org/wiki/Jared_Kaplan; his X profile reads "Chief Science Officer &
+  Co-Founder @AnthropicAI"). He is the author of Anthropic's post "Measuring model capabilities
+  for pacing the frontier" (2026-12-04), whose capability scores are already in the record as
+  context rows, shown and never scored (amendment A45; search log `anthropic-001`).
+- **Where he stands on the lists:** on no tier of `data/speakers.csv`, and he has no row in
+  `data/statements.csv`. His name is on the frozen wide list (`data/wide_list_candidates.csv`,
+  from TIME100 AI 2025). The wide list is not started (amendment A47), so tip intake step 2
+  treats him as on no tier: he is listed here and nothing is coded.
+- **What he said:** an X post announcing Claude Conjectures. In it he says that over two months
+  Anthropic's biology team, working with teams of Claude agents, generated tens of thousands of
+  candidate discoveries from public genomic data; that several hundred of the most promising are
+  released; and that Anthropic is offering up to $100M in grants for outside scientists to
+  investigate them. The post makes no claim about when AGI, superintelligence or the singularity
+  arrives. Its evidence about what AI can do is the technical paper behind the release, which is
+  already read and archived (search log `anthropic-004`; intake queue rows `2026-12-17-01` and
+  `2026-12-17-02`). The exact wording is in the archived post.
+- **Date and occasion:** 2026-12-17, posted on X the day of the release
+  (https://www.anthropic.com/conjectures).
+- **Source:** https://x.com/jareddk/status/2133617308648251404. The text was read through the
+  public fxtwitter mirror, because X refuses a plain fetch, and was not compared with the page on
+  x.com.
+- **Archived:** `sources/articles/2026-12-17-kaplan-x-2133617308648251404.md`, with its line
+  in `sources/manifest.csv`.
+- **How it came in:** a tip from John on 2026-12-17 (intake queue row `2026-12-17-03`), and his
+  instruction the same day: "Add Kaplan to the panel candidates list now".
+- **For the next panel review (July 2027):** he speaks for the lab whose capability index and
+  biology results the record already holds.
+- **Search of his statements on AGI timing, 2026-12-17** (on John's instruction). The table
+  applies the tier tests the review of December 2026 used (`docs/panel-review-2026-12.md`,
+  section 1). "None found" means the searches below found nothing; it is not proof.
+
+  | test | result | evidence |
+  |---|---|---|
+  | Cohort: no public AGI timeline statement before 2018 | none found, **not checked to the end** | The one pre-2018 document found, Open Philanthropy's notes of a conversation with him on 2016-05-24, is about recruiting physicists to AI research on reducing risks and holds no statement on whether or when AGI arrives (archived, read in full). His own slides of 2024 say he "Started working on AI in ~2018" and that versions of the talk have been "evolving since 2019". |
+  | Cohort: a statement dated 2024 or later | **met**, in his own words | Slides of his talk "Human Level AI by 2030?" at the physics conference Strings 2024 (2024-06-05, given on-line; [slides](https://indico.cern.ch/event/1284995/contributions/5975500/attachments/2870687/5025760/Kaplan.pdf)): "The largest AI systems are approaching human level; challenges exist for eg literally automating science, but no compelling blockers at all (in my opinion)", and, under objections, "if we'll be capable of automating knowledge work in ~5 years, shouldn't the AI share of the economy already be much larger?" |
+  | Core: a statement from 2017 or earlier | not met as searched | none found |
+  | Core: three national pieces from 2017 or earlier | not checked | |
+
+  On the frozen wide list (TIME100 AI 2025). The `frontier_lab` tag would apply. The 2020s
+  cohort holds 14 people, the top of its range of "ten to fourteen" (amendment A47), so adding
+  him would also need the range changed in the same amendment. He would be the fourth member who
+  works at Anthropic, beside Dario Amodei, Jan Leike and Jack Clark (corrected 2026-12-17: this
+  line first said third, and missed Leike, who joined Anthropic in 2024 according to his row in
+  `data/speakers.csv`).
+- **Proposed for the 2020s cohort, 2026-12-17,** on John's instruction:
+  `docs/kaplan-cohort-proposal-2026-12-17.md`.
+- **Ruled 2026-12-17: he joins the 2020s cohort** (amendment A50), John's words "Yes, as
+  recommended". The check of his record before 2018 found no AGI timeline statement (the dated note
+  under A50), so the condition holds as far as checked. His row in `data/speakers.csv` and his
+  statements are added by his collection, which has not been made yet. This entry is kept as the
+  record of how he came in.
+
+  Later statements found, for a trace if he is ever added (all four read in full on 2026-12-17):
+  - Exponential View, "'Human-level AI by 2030' – will it happen and are we ready?", a live
+    discussion with Azeem Azhar on 2025-03-14
+    ([episode](https://www.exponentialview.co/p/human-level-ai-by-2030-will-it-happen); in the
+    podcast feed from 2025-04-01 as "Are we ready for human-level AI by 2030? Anthropic's
+    co-founder answers"). **Read on 2026-12-17** in Substack's own machine captions. Asked for his
+    current view of human-level AI by 2030, he answers at 00:01:48: "I expect it probably sooner
+    than 2030, probably more like in the next two to three years", and adds at once that
+    human-level AI is not "an objective measure that you either cross the line or you don't". A
+    local Whisper transcript of the first four minutes agrees on that sentence word for word, so
+    the quote meets tip intake's two-transcript check. It is a third statement dated 2024 or
+    later, and the plainest in his own words. Two to three years from March 2025 is 2027 or 2028;
+    that conversion is an inference, not his words.
+  - The Guardian, "'The biggest decision yet': Jared Kaplan on allowing AI to train itself", by
+    Robert Booth, 2025-12-02
+    ([article](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself)).
+    **Read in full on 2026-12-17** in the browser pane, after a plain fetch was refused. It is
+    an interview, so the timing claims are the newspaper's report of what he said, with a few
+    words quoted. The paper reports that a decision on letting AI improve itself "could come
+    between 2027 and 2030, he said", and lists among his points that AI systems will be capable
+    of doing "most white-collar work" in two to three years. His own quoted words on the
+    direction of progress: "people like me could all be crazy, and it could all plateau ... But
+    we really don't think that's the case." This is a second statement dated 2024 or later; it
+    does not change the table, which the slides already settle in his own words. The page text
+    was read, not saved, so it is not in `sources/` or the manifest.
+  - "Human Level AI by 2030", his talk at the Perimeter Institute's Theory + AI Symposium,
+    2025-04-08 ([PIRSA 25040074](https://pirsa.org/25040074)). **Read on 2026-12-17** in a local
+    Whisper transcript of the recording. Early in the talk (about 02:47) he says, in that
+    transcript, "I think 2030 is actually kind of a long time", and that "depending on what we mean
+    by different terms", AI systems "as good as people at science" will come "sooner than 2030".
+    Later (about 22:01) he says "we're on trend for AI to comprise a large fraction of the world
+    economy by 2030". PIRSA offers no captions and a second transcript could not be made, so these
+    quotes are **not checked** against a second transcript.
+  - "Scaling and the Road to Human-Level AI", his talk and fireside chat at Y Combinator's AI
+    Startup School ([video](https://www.youtube.com/watch?v=p8Jx4qvDoSo), on YouTube from
+    2025-07-29; the date it was given was not checked). **Read on 2026-12-17** in YouTube's
+    captions. It gives no year. He says scaling "suggests a kind of smooth curve towards what I
+    expect is kind of human level AI or AGI" (17:43), and, citing the AI 2027 scenario, that "over
+    the next few years we may reach a point where AI models can do tasks that don't just take us
+    minutes or hours but days, weeks, months, years" (10:22). A local Whisper transcript of both
+    passages agrees word for word with the captions.
+
+  Searches run (listed here, not in `data/search_log.csv`, because he has no speaker id): web
+  searches for `"Jared Kaplan" AGI 2026`, `... AGI 2025`, `... AGI 2024`, `"Jared Kaplan"
+  AGI 2017 OR 2016 OR 2015`, `"Jared Kaplan" "human-level" intelligence`, `"Jared Kaplan"
+  superintelligence OR singularity OR "self-improving"`, `"Jared Kaplan" interview AGI
+  timeline` limited to youtube.com, `"Jared Kaplan" physicist "artificial intelligence" 2016 OR
+  2017 Johns Hopkins`, a search for the Exponential View episode, and a search for the Guardian
+  interview. Pages opened: the Exponential View episode's page and captions, and its audio for the Whisper check (2026-12-17, after John asked for it); the Guardian interview (in the browser pane, 2026-12-17, after John asked for it), the Strings 2024 slides and the talk's page, the Open Philanthropy
+  notes (through the Wayback Machine, because the site answered 403), the episode page, and a
+  Chinese write-up of the same episode (woshipm.com, 2025-04-15), which repeats the description's
+  claim. Unlike the yearly searches for panel members, these were not run year by year from 2017
+  to 2026.
+- **Archived from the search:** the Strings 2024 slides as
+  `sources/articles/2024-06-05-kaplan-strings2024-human-level-ai-by-2030-slides.md`, and the
+  Open Philanthropy notes as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`,
+  the two 2025 talks as `sources/transcripts/2025-04-08-kaplan-perimeter-institute-human-level-ai-by-2030-pirsa-25040074.md`
+  and `sources/transcripts/2025-07-29-kaplan-ycombinator-scaling-road-to-human-level-ai-p8Jx4qvDoSo.md`,
+  the Exponential View captions as `sources/transcripts/2025-03-14-kaplan-exponential-view-human-level-ai-by-2030.md`,
+  each with its line in `sources/manifest.csv`.
+
+## Brendan Halstead (added 2026-12-16)
+
+- **Who:** a forecaster at the AI Futures Project.
+- **What:** named first on the byline of the project's "Q2.5 2026 Timelines Update"
+  (2026-08-16; search log `kokotajlo-045`, and the dated note under A37 in `docs/amendments.md`),
+  and second on its Q3.5 update of 2026-11-10 (search log `kokotajlo-044`). Tip intake step 2
+  says the lead author of a jointly written piece is listed here when on no tier.
+- **How it came in:** found missing from this list by the panel review of December 2026
+  (`docs/panel-review-2026-12.md`, section 5), which did not assess him.
+- **Correction, 2026-12-17:** "named first" on the Q2.5 update describes the LessWrong copy,
+  which sits under his account. The blog's own byline reads Eli Lifland, Daniel Kokotajlo,
+  Brendan Halstead, and under the note of 2026-12-17 to amendment A37 the blog's byline decides.
+  So he is third on that post and second on the Q3.5 update, and leads neither.
+
+## Jack Clark (added 2026-12-16)
+
+- **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort, on
+  condition that his newsletter issues dated before 2018 hold no AGI timeline statement
+  (amendment A47). The check was run on 2026-12-16 and found no such statement, and on
+  2026-12-17 I ruled the condition met (the dated note under A47). He is on the panel as
+  `clark` in `data/speakers.csv` since pull request 97, and this entry is kept as the record of
+  how he came in.
+
+- **Who:** a co-founder of Anthropic and its head of public benefit; he leads the Anthropic
+  Institute and writes the newsletter Import AI
+  (https://en.wikipedia.org/wiki/Jack_Clark_(AI_policy_expert); Anthropic's events page lists him
+  as "Co-founder and Head of Public Benefit"). He is credited with research direction on the
+  Anthropic Institute report "Evidence from scaling agents at Anthropic"
+  (https://www.anthropic.com/institute/scaling-agents, 2026-12-15), which is already in the record
+  as a measure, not as a statement (search log `anthropic_institute-006`).
+- **Where he stands on the lists:** on no tier of `data/speakers.csv`, and he has no row in
+  `data/statements.csv`. His name is on the frozen wide list (`data/wide_list_candidates.csv`,
+  from TIME100 AI 2023), which the intake queue's triage note missed when it said "not on any
+  tier". No wide-list statement has been collected for anyone yet (`speakers.csv` has no `wide`
+  row), so he is listed here and nothing is coded. Whether tip intake step 2 should instead take
+  one light-capture statement from him as a wide-list name is a question for John.
+- **What he said:** the BBC reports him saying that the work taking all of his time at Anthropic
+  is "preparing for the singularity, which we basically think started this summer". The "we" is
+  Anthropic. As evidence he pointed to recent mathematics results made with AI. The BBC also
+  quotes him saying that mathematics is now running far ahead of people's ability to understand
+  the advances, and reports, in its own words and not his, that he expects a run of similar
+  discoveries across the sciences. The exact wording of every quotation is in the archived
+  article.
+- **Date and occasion:** 2026-12-15, day precision. The BBC says he spoke in London at a
+  conference that Anthropic organized, and does not name it. Anthropic's events page lists "The
+  Anthropic Dialogues: The year ahead", London, 2026-12-15, 8:00 am to 3:00 pm GMT, with Clark as
+  a speaker (https://www.anthropic.com/events/the-anthropic-dialogues-the-year-ahead). That this
+  is the conference is an inference from the date, the city and the speaker list. The BBC's
+  picture shows him on a stage; which session the words come from is not known.
+- **The two replies, in the same article:** Gina Neff, professor of responsible AI at Queen Mary
+  University of London, called the term science fiction and said that what is needed is
+  transparency and accountability from the companies, and wider democratic control over the
+  choices. Stephanie Hare, an author and broadcaster, said AI has been doing things people do not
+  understand for years, but that as she understands the word the singularity means AI surpassing
+  all humans at all tasks, and that this is far off. Both are paraphrased here; their words are in
+  the archived article. Neither is on any tier of `data/speakers.csv` or in
+  `data/wide_list_candidates.csv`.
+- **Source:** BBC News, Zoe Kleinman, "Point at which humans can no longer keep pace with AI has
+  begun, Anthropic says", 2026-12-15 (https://www.bbc.com/news/articles/cq1436k00yvlo). No
+  primary source is public: on 2026-12-16 there was no recording, transcript or Anthropic
+  write-up of the talk. Every quotation is therefore the BBC's text, not checked against a
+  recording, and the two-transcript check of tip intake step 1 could not be run.
+- **Archived:** the BBC article's page text, as
+  `sources/articles/2026-12-15-clark-bbc-news-cq1436k00yvlo.md`, with its line in
+  `sources/manifest.csv`.
+- **How it came in:** a tip from John on 2026-12-16 (intake queue row `2026-12-16-03`), ruled by
+  him the same day: archive the primary source, add Clark here, and draft a news post for his
+  read.
+- **Searches run, 2026-12-16** (listed here, not in `data/search_log.csv`, because he has no
+  speaker id): web searches for `Jack Clark Anthropic London "singularity" "started this
+  summer"`; `Anthropic London conference December 2026 Jack Clark talk video "preparing for the
+  singularity"`; `Anthropic event London 15 December 2026 Jack Clark keynote singularity
+  mathematics "running far ahead"`; `Jack Clark singularity London` limited to youtube.com,
+  anthropic.com and jack-clark.net; `"Anthropic Dialogues" London December 2026`; `"The Anthropic
+  Dialogues" "The year ahead" London livestream recording Jack Clark youtube`; and one naming the
+  Guardian, the Financial Times, the Times, Transformer and Sky. Pages opened: the BBC article;
+  Anthropic's event page (its livestream section was hidden and held no video); the videos and
+  live tabs of Anthropic's YouTube channel (no recording of the event); jack-clark.net (newest
+  issue Import AI 484, 2026-12-07, nothing on the talk); Fortune's report of a media roundtable
+  he gave in London the same day
+  (https://fortune.com/2026/12/15/anthropic-cofounder-jack-clark-responds-critics-regulatory-capture-dangerous-social-contract/),
+  which does not mention the singularity; and a Sky News interview published on 2026-12-15 before
+  the opening keynote (https://www.youtube.com/watch?v=4JYEDaWYfY0, 24:52), whose automatic
+  captions hold neither "singularity" nor "this summer". Every other report found repeats the
+  BBC.
+- **Leads not followed:** the search results mention, without a source I opened, that he said
+  something similar at the International Monetary Fund and World Bank meetings in October 2026
+  and in a post on X. Neither was read, and neither is claimed here. The Sky News interview has
+  him on AI doing science in 2027 and was not archived.
+- **Why it may matter for a panel review:** a co-founder of a company building the most capable
+  AI says, as the company's view and not only his own, that the singularity has already begun,
+  and dates it to the summer of 2026. That is a direct answer to the question this site asks,
+  from inside a frontier lab. It is one man's statement in one news report, and on its own it
+  moves no figure.
 
 ## Alan D. Thompson (added 2026-12-13)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** AI consultant who publishes LifeArchitect.ai and the newsletter The Memo; on no tier
   of `data/speakers.csv` and not in `data/wide_list_candidates.csv`. His site has come up once
   before, as a third-party collection of Kurzweil video quotes (search log `kurzweil-090`,
@@ -49,6 +261,7 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Gabriel Unger (added 2026-12-11)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** economist at the Stanford Digital Economy Lab.
 - **What:** the lead author of "Steering AI Beyond Automation"
   (https://www.normaltech.ai/p/steering-ai-beyond-automation, 2026-10-14), a post on Arvind
@@ -61,6 +274,10 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Eli Lifland (added 2026-11-20)
 
+- **Review of December 2026:** I ruled on 2026-12-16 that he joins the 2020s cohort (amendment
+  A47). His collection (128 statements, 2021 to 2026) entered the record with pull request 96
+  on 2026-12-17. He is on the panel as `lifland` in `data/speakers.csv`, and this entry is kept
+  as the record of how he came in.
 - **Who:** forecaster at the AI Futures Project; a co-author of AI 2027.
 - **What:** the lead author of "Q3.5 Timelines Update: Looks Like the Intelligence Explosion
   Will Happen in 2027 After All" (https://blog.aifutures.org/p/q35-timelines-update-looks-like-the,
@@ -72,6 +289,9 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Sayash Kapoor (added 2026-11-20)
 
+- **Review of December 2026:** no change (amendment A47). The review found the line below on
+  where he works out of date; its section on him has what his own page now says
+  (`docs/panel-review-2026-12.md`).
 - **Who:** computer scientist at Princeton University; co-author with Arvind Narayanan of AI
   Snake Oil (2024) and of the newsletter now at normaltech.ai.
 - **What:** the lead author of many of the newsletter's posts, among them "The missing
@@ -85,6 +305,7 @@ review is in January 2027. Adding anyone to the panel needs an amendment (A18). 
 
 ## Tim Genewein (added 2026-11-20)
 
+- **Review of December 2026:** no change (amendment A47).
 - **Who:** research scientist at Google DeepMind.
 - **What:** the essay "What comes after AGI?" on the DeepMind Institute's essay platform, dated
   2026-11-19 (https://institute.deepmind.com/essays/what-comes-after-agi/). It sets out four

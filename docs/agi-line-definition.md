@@ -1,7 +1,7 @@
 # A measurable line for AGI
 
-**Status: proposed 2026-12-13 (amendment A44 in `docs/amendments.md`), for John's review. Nothing
-here is scored or shown on the site until the pull request that adds it is merged.**
+**Status: adopted 2026-12-17 (amendment A51 in `docs/amendments.md`); proposed 2026-12-13. Nothing
+about the line is drawn on the site yet; showing it there is a separate change.**
 The frozen values are in `docs/agi-line-thresholds.json`. Changing any of them is an amendment
 entry, never a quiet edit.
 
@@ -148,12 +148,12 @@ learn in use does not change them. If that is right, depth should be the last of
 clear. If a system clears depth before it clears availability or integration, the prediction is
 wrong, and the record will say so.
 
-## 8. Open for John before this is adopted
+## 8. Left open when the line was adopted
 
 - **A cost limit.** ARC's [testing policy](https://arcprize.org/policy) says each run is capped at
   $10,000, but its leaderboard lists ARC-AGI-3 Standard runs costing $21,900 (Claude Fable 5.2)
   and $29,500 (GPT-6.2 Astra). It is not clear which limit, if any, ARC applies to ARC-AGI-3, so no
-  cost limit is frozen here, and the cost of each counted run is recorded beside its score. A limit
+  cost limit was frozen when the line was adopted on 2026-12-17, and the cost of each counted run is recorded beside its score. A limit
   would change which results count.
 - **Where it shows on the site.** Nothing is drawn on agizeitgeist.com by this document. A page or
   panel for the line is a separate change.
