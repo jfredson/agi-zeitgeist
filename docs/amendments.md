@@ -1922,6 +1922,11 @@ keeping the old text, and both now name Anthropic's own reporting as the decidin
 - `2025-03-10-amodei-cfr-essentially-all-code-in-twelve-months` (due 2026-12-31) stays not yet
   due. From 2027-01-01 it waits for Anthropic's own figures until 2027-03-31 at the latest.
 
+**Dated note, 2026-12-17: two of the listed misses are kept.** I ruled: "Keep the Suleyman and
+Zuckerberg misses as they are." `2024-02-20-suleyman-hallucinations-largely-eliminated-next-year`
+and `2024-07-23-zuckerberg-meta-ai-most-used-by-end-of-year` stay missed, with their verdicts as
+written. The third listed miss, Amodei's 90 percent of code, is covered by the note above.
+
 Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
 and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
 `awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.
