@@ -49,8 +49,12 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 
   On the frozen wide list (TIME100 AI 2025). The `frontier_lab` tag would apply. The 2020s
   cohort holds 14 people, the top of its range of "ten to fourteen" (amendment A47), so adding
-  him would also need the range changed in the same amendment. He would be a third member from
-  Anthropic, beside Dario Amodei and Jack Clark.
+  him would also need the range changed in the same amendment. He would be the fourth member who
+  works at Anthropic, beside Dario Amodei, Jan Leike and Jack Clark (corrected 2026-12-17: this
+  line first said third, and missed Leike, who joined Anthropic in 2024 according to his row in
+  `data/speakers.csv`).
+- **Proposed for the 2020s cohort, 2026-12-17,** on John's instruction:
+  `docs/kaplan-cohort-proposal-2026-12-17.md`. Not ruled.
 
   Later statements found, for a trace if he is ever added (all four read in full on 2026-12-17):
   - Exponential View, "'Human-level AI by 2030' – will it happen and are we ready?", a live
