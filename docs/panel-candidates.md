@@ -52,17 +52,24 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   him would also need the range changed in the same amendment. He would be a third member from
   Anthropic, beside Dario Amodei and Jack Clark.
 
-  Later statements found and **not read** in full, for a trace if he is ever added:
+  Later statements found, for a trace if he is ever added (the Guardian interview read in full, the others not):
   - Exponential View, "Are we ready for human-level AI by 2030? Anthropic's co-founder answers",
     with Azeem Azhar, published 2025-04-01
     ([episode](https://www.globalplayer.com/podcasts/episodes/7DrqU5c)). The episode's own
     description says "Jared believes human-level AI is now likely to arrive in 2-3 years instead
     of by 2030". That is the publisher's summary, not his words; no transcript was read.
-  - The Guardian, "'The biggest decision yet': Jared Kaplan on allowing AI to train itself",
-    2025-12-02 ([article](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself)).
-    Reports of it say he places a decision on letting AI train its successors between 2027 and
-    2030. The Guardian's site refused a plain fetch and the article was not read, so no wording
-    from it is used here.
+  - The Guardian, "'The biggest decision yet': Jared Kaplan on allowing AI to train itself", by
+    Robert Booth, 2025-12-02
+    ([article](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself)).
+    **Read in full on 2026-12-17** in the browser pane, after a plain fetch was refused. It is
+    an interview, so the timing claims are the newspaper's report of what he said, with a few
+    words quoted. The paper reports that a decision on letting AI improve itself "could come
+    between 2027 and 2030, he said", and lists among his points that AI systems will be capable
+    of doing "most white-collar work" in two to three years. His own quoted words on the
+    direction of progress: "people like me could all be crazy, and it could all plateau ... But
+    we really don't think that's the case." This is a second statement dated 2024 or later; it
+    does not change the table, which the slides already settle in his own words. The page text
+    was read, not saved, so it is not in `sources/` or the manifest.
   - "Scaling and the Road to Human-Level AI", his talk at Y Combinator's AI Startup School, 2025
     ([video](https://www.youtube.com/watch?v=p8Jx4qvDoSo)), and a talk at the Perimeter
     Institute listed as "Human Level AI by 2030" (2025-04-08, [PIRSA 25040074](https://pirsa.org/25040074)).
@@ -74,7 +81,7 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   superintelligence OR singularity OR "self-improving"`, `"Jared Kaplan" interview AGI
   timeline` limited to youtube.com, `"Jared Kaplan" physicist "artificial intelligence" 2016 OR
   2017 Johns Hopkins`, a search for the Exponential View episode, and a search for the Guardian
-  interview. Pages opened: the Strings 2024 slides and the talk's page, the Open Philanthropy
+  interview. Pages opened: the Guardian interview (in the browser pane, 2026-12-17, after John asked for it), the Strings 2024 slides and the talk's page, the Open Philanthropy
   notes (through the Wayback Machine, because the site answered 403), the episode page, and a
   Chinese write-up of the same episode (woshipm.com, 2025-04-15), which repeats the description's
   claim. Unlike the yearly searches for panel members, these were not run year by year from 2017
