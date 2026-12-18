@@ -1905,6 +1905,23 @@ Close to the line, not listed above: `2023-06-10-suleyman-hallucinations-largely
 whose speaker said in February 2026 that it had come true but gave no figure, and whose evidence
 is dated the same day as its verdict.
 
+**Dated note, 2026-12-17: the two code claims are read as Anthropic's own code.** On reading
+this amendment's report I ruled: "Read the code claims as Anthropic's own code." The two claims
+are Dario Amodei's at the Council on Foreign Relations on 2025-03-10, that AI would write 90
+percent of the code within three to six months, and essentially all of it within twelve months.
+Their bars had read "the code" as all code everywhere, because his words name no company. Both
+bars are rewritten to the code merged at Anthropic, each with a dated sentence in its notes
+keeping the old text, and both now name Anthropic's own reporting as the deciding source.
+
+- `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months` (due 2025-12-31, grace
+  window ended 2026-03-31) stays missed under the new bar. The session judged it on three pieces of
+  evidence: Redwood Research's estimate of about 50 percent on average (2025-10-22), his own words
+  that it held "on many teams, not uniformly" (October 2025), and Anthropic's own count of "more
+  than 80%" as of May 2026. No count or estimate shows 90 percent by the date. Its `evidence_as_of`
+  is now 2026-05-31. This is the session's judgment under my ruling, and I can overturn it.
+- `2025-03-10-amodei-cfr-essentially-all-code-in-twelve-months` (due 2026-12-31) stays not yet
+  due. From 2027-01-01 it waits for Anthropic's own figures until 2027-03-31 at the latest.
+
 Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
 and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
 `awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.
