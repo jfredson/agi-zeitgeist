@@ -52,12 +52,19 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   him would also need the range changed in the same amendment. He would be a third member from
   Anthropic, beside Dario Amodei and Jack Clark.
 
-  Later statements found, for a trace if he is ever added (the Guardian interview read in full, the others not):
-  - Exponential View, "Are we ready for human-level AI by 2030? Anthropic's co-founder answers",
-    with Azeem Azhar, published 2025-04-01
-    ([episode](https://www.globalplayer.com/podcasts/episodes/7DrqU5c)). The episode's own
-    description says "Jared believes human-level AI is now likely to arrive in 2-3 years instead
-    of by 2030". That is the publisher's summary, not his words; no transcript was read.
+  Later statements found, for a trace if he is ever added (the Exponential View episode and the Guardian interview read in full, the two talks not):
+  - Exponential View, "'Human-level AI by 2030' – will it happen and are we ready?", a live
+    discussion with Azeem Azhar on 2025-03-14
+    ([episode](https://www.exponentialview.co/p/human-level-ai-by-2030-will-it-happen); in the
+    podcast feed from 2025-04-01 as "Are we ready for human-level AI by 2030? Anthropic's
+    co-founder answers"). **Read on 2026-12-17** in Substack's own machine captions. Asked for his
+    current view of human-level AI by 2030, he answers at 00:01:48: "I expect it probably sooner
+    than 2030, probably more like in the next two to three years", and adds at once that
+    human-level AI is not "an objective measure that you either cross the line or you don't". A
+    local Whisper transcript of the first four minutes agrees on that sentence word for word, so
+    the quote meets tip intake's two-transcript check. It is a third statement dated 2024 or
+    later, and the plainest in his own words. Two to three years from March 2025 is 2027 or 2028;
+    that conversion is an inference, not his words.
   - The Guardian, "'The biggest decision yet': Jared Kaplan on allowing AI to train itself", by
     Robert Booth, 2025-12-02
     ([article](https://www.theguardian.com/technology/ng-interactive/2025/dec/02/jared-kaplan-artificial-intelligence-train-itself)).
@@ -81,7 +88,7 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   superintelligence OR singularity OR "self-improving"`, `"Jared Kaplan" interview AGI
   timeline` limited to youtube.com, `"Jared Kaplan" physicist "artificial intelligence" 2016 OR
   2017 Johns Hopkins`, a search for the Exponential View episode, and a search for the Guardian
-  interview. Pages opened: the Guardian interview (in the browser pane, 2026-12-17, after John asked for it), the Strings 2024 slides and the talk's page, the Open Philanthropy
+  interview. Pages opened: the Exponential View episode's page and captions, and its audio for the Whisper check (2026-12-17, after John asked for it); the Guardian interview (in the browser pane, 2026-12-17, after John asked for it), the Strings 2024 slides and the talk's page, the Open Philanthropy
   notes (through the Wayback Machine, because the site answered 403), the episode page, and a
   Chinese write-up of the same episode (woshipm.com, 2025-04-15), which repeats the description's
   claim. Unlike the yearly searches for panel members, these were not run year by year from 2017
@@ -89,6 +96,7 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
 - **Archived from the search:** the Strings 2024 slides as
   `sources/articles/2024-06-05-kaplan-strings2024-human-level-ai-by-2030-slides.md`, and the
   Open Philanthropy notes as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`,
+  the Exponential View captions as `sources/transcripts/2025-03-14-kaplan-exponential-view-human-level-ai-by-2030.md`,
   each with its line in `sources/manifest.csv`.
 
 ## Brendan Halstead (added 2026-12-16)
