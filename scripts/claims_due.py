@@ -43,6 +43,8 @@ def main():
             continue
         end = due_end(c)
         grace = end + timedelta(days=GRACE_DAYS)
+        if isinstance(c.get("held_until"), date):  # held open by John past the grace window
+            grace = c["held_until"]
         st = c["status"]
         if st == "not_yet_due" and end < now:
             moved.append((c, end, grace))

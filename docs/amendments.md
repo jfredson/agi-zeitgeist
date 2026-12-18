@@ -1927,6 +1927,19 @@ Zuckerberg misses as they are." `2024-02-20-suleyman-hallucinations-largely-elim
 and `2024-07-23-zuckerberg-meta-ai-most-used-by-end-of-year` stay missed, with their verdicts as
 written. The third listed miss, Amodei's 90 percent of code, is covered by the note above.
 
+**Dated note, 2026-12-17: the 90 percent of code claim is held open to the end of the year.**
+On reading the note above I ruled that the claim "needs to be held open until the end of the year
+to see if Anthropic publishes any new numbers." `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months`
+moves from `missed` to `awaiting_evidence`, although its grace window ended on 2026-03-31, because
+the newest figure behind the miss, Anthropic's "more than 80%" as of May 2026, is a lower bound
+and a newer count could settle it either way. A new field, `held_until`, records the day I held it
+to: 2026-12-31. While it is set, the claim may wait past its grace window, and its note on the page
+gives that day as the latest date for a verdict. The day after, the validator refuses the claim
+until a verdict is entered, on whatever Anthropic or an outside estimate has published by then.
+The verdict it carried, and why, is kept word for word in a dated sentence in its notes.
+
+So one claim is `awaiting_evidence` from 2026-12-17, not none as said below.
+
 Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
 and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
 `awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.

@@ -1227,7 +1227,7 @@ def copy_data():
 CLAIM_FIELDS = ["id", "speaker_id", "when", "when_note", "occasion", "source_kind", "source_url", "source_locator",
                 "checked_how", "quote", "reported_as", "statement_id", "prediction", "kind", "bar", "due", "due_early",
                 "due_date", "due_basis", "is_goal", "has_probability", "restates", "repeated_on", "status", "verdict_on",
-                "verdict_why", "verdict_source", "evidence_by", "direction", "evidence_as_of", "deciding_source", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
+                "verdict_why", "verdict_source", "evidence_by", "direction", "evidence_as_of", "deciding_source", "held_until", "search_ids", "notes", "verify", "arrives", "arrives_term", "form",
                 "not_lead_author"]
 # The order John ruled: Altman and Musk (2026-10-17), then the thirteen he added on 2026-10-19 (A30),
 # Kai-Fu Lee last.
@@ -1309,8 +1309,12 @@ def verdict_note(c):
     asof = (f" Judged on evidence as of {prose_date(c['evidence_as_of'].isoformat())}."
             if isinstance(c.get("evidence_as_of"), date) else "")
     if c["status"] == "awaiting_evidence":
-        grace = end + timedelta(days=90)
+        grace = c["held_until"] if isinstance(c.get("held_until"), date) else end + timedelta(days=90)
         seen = f" {esc(c['verdict_why'])}" if c.get("verdict_why") else ""
+        if isinstance(c.get("held_until"), date):
+            return (f"{when}; no verdict yet. It is held open until {prose_date(grace.isoformat())} to see whether a newer "
+                    f"figure is published, and judged on the best evidence there is then. The source that would settle it: "
+                    f"{esc(c['deciding_source'].rstrip('.'))}.{seen}")
         return (f"{when}; no verdict yet, because the source that would settle it has not yet published a figure "
                 f"dated after that day. That source: {esc(c['deciding_source'].rstrip('.'))}. It is judged on the best "
                 f"evidence there is by {prose_date(grace.isoformat())} at the latest.{seen}")
