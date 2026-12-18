@@ -2025,3 +2025,37 @@ statement on arrival dated before 2018 is later found in any of those, his place
 reviewed. The searches above are written into `data/search_log.csv` as `kaplan-001` onward when
 his collection adds his row to `data/speakers.csv`, because the search log takes only people on
 the panel.
+
+## 2026-12-17: a line for AGI, kept apart from the singularity test
+
+Decided by: me. Proposed on 2026-12-13 from three rulings of mine that day, after Alan D. Thompson's countdown reached 100%
+(`docs/panel-candidates.md`): the method (my three axes, each with a measure frozen in advance),
+that integration and depth read "not yet measurable" for now rather than being given tests of our
+own, and that availability is measured against ARC's own published human bar. The wording of the
+definition and the persistence rule are the session's. I read the proposal and adopted it as written
+on 2026-12-17 ("Adopt it"), with no cost limit for now and four quarters in a row. It was written
+as A44, a number another amendment took while it waited, so it is numbered A51.
+
+### A51. The AGI line is added, beside the singularity test and not part of it
+
+Applies to: new `docs/agi-line-definition.md` and `docs/agi-line-thresholds.json`.
+
+Was: the site tested whether we are entering the singularity, and drew no line for AGI itself.
+Position #65 in the Sentient Horizons record of positions says the change from tool to agent "has no
+line drawn for it yet".
+
+Now: a line for AGI on three axes (availability, integration and depth), drawn before any score is
+read against it. One public system must clear all three at once, in four quarters in a row, on
+public evidence only. Availability uses ARC-AGI on the ARC Prize Foundation's own neutral setup,
+against ARC's human bar (100% on its scale); ARC-AGI-3 stands in until ARC-AGI-4 launches, and the
+switch is an amendment made before that launch. Integration and depth read "not yet measurable",
+with Princeton's agent reliability tracker and Continual Learning Bench watched as candidates.
+Physical skill is shown beside the line and not scored. Every past system reads "not yet", and the
+line makes one prediction it can get wrong: depth clears last.
+
+Why: Thompson's countdown says AGI has arrived by adding up lab demonstrations he judges himself.
+A reader of this site should be able to see what would count here instead, decided before the
+answer is known.
+
+Not changed: the singularity test, its frozen values and everything scored. The AGI line does not
+feed the singularity test, and nothing about it is drawn on the site by this amendment.

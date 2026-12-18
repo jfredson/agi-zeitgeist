@@ -247,12 +247,14 @@ December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in Ju
   forum record only if the quarter's sampling picks it: the top 20 posts of 2026Q4 by score, or
   the quarter's random draw. For scale, the 20th post of 2026Q3 scored 3,176, out of 5,729 posts
   that quarter (`data/vanguard/r-singularity-pilot-sample.csv`).
-- **Not archived yet:** the page was read on 2026-12-13 through a fetch tool that returns
-  excerpts rather than the whole page (its host was refused to the shell, and reddit.com was
-  refused to the fetch tool), so no copy is in `sources/` and no line is in
-  `sources/manifest.csv`. The post's own permalink was not recovered. Both are for the next
-  intake run from the Mac: save the page under `sources/articles/` with its manifest line, and
-  add the permalink here.
+- **Archived 2026-12-13:** the page's text was saved from this Mac under `sources/articles/`
+  (`2026-12-13-thompson-lifearchitect-agi-countdown.md`, with its line in `sources/manifest.csv`).
+  The page metadata gives its last change as 2026-12-13, 12:00 Pacific, and the saved text has the
+  100% entry and the countdown note quoted above. The plaque image is not transcribed.
+- **The post's own link:** still not recovered. On 2026-12-13 Reddit's feeds
+  answered this Mac with "too many requests" (the subreddit and user feeds) or "not found" (the
+  search feed), so the post could not be found from here. The next intake run adds it, or John
+  pastes it from the app.
 - **Why it may matter for a panel review:** a running public verdict that AGI has arrived, of
   the kind r/singularity amplifies. It is one man's gauge, not an outside test, and on its own it
   moves no figure.
