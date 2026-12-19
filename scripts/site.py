@@ -851,7 +851,7 @@ def provenance(built, commit):
     n_world = len(read("world_measures.csv"))
     posts = DATA / "vanguard" / "full-run-posts.csv"
     n_posts = (sum(1 for _ in posts.open(encoding="utf-8")) - 1) if posts.exists() else 0
-    return (f"Last built {long_date(built)} (version {esc(commit)}) from {n_statements} expert statements, "
+    return (f"Last built {long_date(built)} from {n_statements} expert statements, "
             f"{n_world} measurements of AI and the economy and {n_posts} community posts.")
 
 
@@ -1005,6 +1005,30 @@ def text_date(value):
     return value
 
 
+# Record text written for the files (a claim's summary, its test, its verdict) spells dates year-month-day and
+# sometimes notes when or how a call was made for the project's own use. Added 2026-12-19, when John asked for
+# the site to carry what informs a reader rather than the project's working notes. On the page a full date reads
+# as prose spells it, another claim's file name becomes "the earlier prediction of" its date, a pointer to the
+# file's own notes is dropped, and a sentence saying only that a verdict was decided when the claim was entered
+# is dropped. The files keep all of it. Quotations are never passed through here.
+_ISO_IN_TEXT = re.compile(r"(?<![\w/.-])(\d{4}-\d{2}-\d{2})(?![\w/-]|\.\w)")
+_CLAIM_ID_IN_TEXT = re.compile(r"(?<![\w/.-])(\d{4}-\d{2}-\d{2})-[a-z][a-z0-9-]*[a-z0-9](?![\w/-])")
+_DECIDED_AT_ENTRY = re.compile(r"\s*Decided at entry\b[^.]*?(?:\([^)]*\))?[^.;]*(?:;\s*(?P<rest>[^.]*\.)|\.)")
+
+
+def record_text(value):
+    """Record text as a reader should see it: dates in prose, no working notes (see the comment above)."""
+    text = str(value or "")
+
+    def decided(m):
+        rest = m.group("rest")
+        return f" {rest[0].upper()}{rest[1:]}" if rest else ""
+    text = _DECIDED_AT_ENTRY.sub(decided, text)
+    text = text.replace(" (see notes)", "")
+    text = _CLAIM_ID_IN_TEXT.sub(lambda m: f"the earlier prediction of {prose_date(m.group(1))}", text)
+    return _ISO_IN_TEXT.sub(lambda m: prose_date(m.group(1)), text).strip()
+
+
 def statement_order(sid):
     """Sort key that puts altman-2026-99 before altman-2026-100: numbers compared as numbers."""
     return re.sub(r"\d+", lambda m: m.group().zfill(4), sid or "")
@@ -1026,7 +1050,7 @@ def not_lead_author_list():
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
                     for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
-                     f'{esc(c["prediction"])} <a href="{esc(c["source_url"])}" rel="noopener">Source</a>.</li>'
+                     f'{esc(record_text(c["prediction"]))} <a href="{esc(c["source_url"])}" rel="noopener">Source</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
     return head + f"<ul>{items}</ul>"
 
@@ -1048,7 +1072,7 @@ def added_from_tips():
                     f'{esc(r["claim_summary"])} <a href="{esc(r["source_url"])}" rel="noopener">Source</a>.</li>'
                     for r in sorted(rows, key=lambda r: (r["date"], statement_order(r["statement_id"]))))
     items += "".join(f'<li>A prediction by {esc(names.get(c["speaker_id"], c["speaker_id"]))}, {esc(text_date(c["when"]))}: '
-                     f'{esc(c["prediction"])} <a href="/claims/#{esc(c["id"])}">On the claims page</a>.</li>'
+                     f'{esc(record_text(c["prediction"]))} <a href="/claims/#{esc(c["id"])}">On the claims page</a>.</li>'
                      for c in sorted(claims, key=lambda c: str(c["when"])))
     per = {}
     for r in rows:
@@ -1303,31 +1327,34 @@ def verdict_note(c):
     tracker"): whether its date has passed, and what happened. Never totalled anywhere."""
     end = c["due_date"] if isinstance(c.get("due_date"), date) else date(c["due"], 12, 31)
     passed = end < pacific_today()
-    when = f'Its date passed on {prose_date(end.isoformat())}' if passed else "Its date has not come"
+    # Before its date a prediction carries no note: the year beside it already says the date is still to come, and
+    # "Its date has not come" on some 250 cards said it again (cut 2026-12-19). An untestable one still says so.
+    when = f'Its date passed on {prose_date(end.isoformat())}' if passed else ""
     src = f' (<a href="{esc(c["verdict_source"])}">where this is shown</a>)' if c.get("verdict_source") else ""
     # A49 (John, 2026-12-17): every verdict says how recent the evidence behind it is.
     asof = (f" Judged on evidence as of {prose_date(c['evidence_as_of'].isoformat())}."
             if isinstance(c.get("evidence_as_of"), date) else "")
     if c["status"] == "awaiting_evidence":
         grace = c["held_until"] if isinstance(c.get("held_until"), date) else end + timedelta(days=90)
-        seen = f" {esc(c['verdict_why'])}" if c.get("verdict_why") else ""
+        seen = f" {esc(record_text(c['verdict_why']))}" if c.get("verdict_why") else ""
         if isinstance(c.get("held_until"), date):
             return (f"{when}; no verdict yet. It is held open until {prose_date(grace.isoformat())} to see whether a newer "
                     f"figure is published, and judged on the best evidence there is then. The source that would settle it: "
-                    f"{esc(c['deciding_source'].rstrip('.'))}.{seen}")
+                    f"{esc(record_text(c['deciding_source']).rstrip('.'))}.{seen}")
         return (f"{when}; no verdict yet, because the source that would settle it has not yet published a figure "
-                f"dated after that day. That source: {esc(c['deciding_source'].rstrip('.'))}. It is judged on the best "
+                f"dated after that day. That source: {esc(record_text(c['deciding_source']).rstrip('.'))}. It is judged on the best "
                 f"evidence there is by {prose_date(grace.isoformat())} at the latest.{seen}")
     if c["status"] == "hit":
-        return f"{when}; it came true. {esc(c['verdict_why'])}{src}{asof}"
+        return f"{when}; it came true. {esc(record_text(c['verdict_why']))}{src}{asof}"
     if c["status"] == "missed":
         way = f" ({esc(DIRECTION_WORDS[c['direction']])})" if c.get("direction") else ""
-        return f"{when}; it did not come true as said{way}. {esc(c['verdict_why'])}{src}{asof}"
+        return f"{when}; it did not come true as said{way}. {esc(record_text(c['verdict_why']))}{src}{asof}"
     if c["status"] == "withdrawn":
-        return f"Taken back. {esc(c['verdict_why'])}{src}{asof}"
+        return f"Taken back. {esc(record_text(c['verdict_why']))}{src}{asof}"
     if c["status"] == "unfalsifiable":
-        return f"{when}. It names nothing an outsider could check: {esc(c['verdict_why'])}"
-    return f"{when}."
+        why = f"It names nothing an outsider could check: {esc(record_text(c['verdict_why']))}"
+        return f"{when}. {why}" if when else why
+    return f"{when}." if when else ""
 
 
 def claims_page(sc, claims, built, commit):
@@ -1341,12 +1368,12 @@ def claims_page(sc, claims, built, commit):
     name = lambda sp: esc(speakers[sp]["name"])
 
     def said(x):
-        return esc(str(x["when"]))
+        return esc(text_date(x["when"]))
 
     def words_line(w):
         tr = f' ({esc(w["translation"])})' if w.get("translation") else ""
         return (f'Latest words with no date ({said(w)}): &ldquo;{esc(w["quote"])}&rdquo;{tr} '
-                f'(<a href="{esc(w["source_url"])}">the source</a>; {esc(w["occasion"])})')
+                f'(<a href="{esc(w["source_url"])}">the source</a>; {esc(record_text(w["occasion"]))})')
 
     # What they say now: the chart's rows in its order, then those with no dated forecast of this kind.
     rows = sorted((sp for sp in cs.LEADERS if now[sp]["latest"]), key=lambda sp: (now[sp]["nearest"] is None, now[sp]["nearest"] or 0, sp))
@@ -1357,10 +1384,10 @@ def claims_page(sc, claims, built, commit):
         parts = []
         if n["latest"]:
             fs = "; ".join(f'<a href="#{esc(c["id"])}">{esc(c["arrives_term"])}, {esc(forecast_years(c))}</a>'
-                           + (f" (first said {esc(str(c['when']))}, repeated that day)" if str(c["when"]) != n["day"] else "")
+                           + (f" (first said {esc(text_date(c['when']))}, repeated that day)" if str(c["when"]) != n["day"] else "")
                            + (" (reported, not their own words)" if c["source_kind"] == "coverage_only" else "")
                            + (" (added from a tip)" if c.get("from_tip") else "") for c in n["latest"])
-            parts.append(f"Latest dated forecast ({esc(n['day'])}): {fs}.")
+            parts.append(f"Latest dated forecast ({esc(text_date(n['day']))}): {fs}.")
         else:
             parts.append("No dated forecast of AGI, superintelligence or AI better than people at most things.")
         w = n["words"]
@@ -1368,7 +1395,7 @@ def claims_page(sc, claims, built, commit):
             parts.append(words_line(w) + ".")
         a = n["any"]
         if a and a not in n["latest"] and (not n["day"] or str(a["when"]) >= n["day"]):  # only when it is not older
-            parts.append(f'Latest dated prediction of any kind ({said(a)}): <a href="#{esc(a["id"])}">{esc(a["prediction"])}</a>')
+            parts.append(f'Latest dated prediction of any kind ({said(a)}): <a href="#{esc(a["id"])}">{esc(record_text(a["prediction"]))}</a>')
         now_items.append(f'<li><b><a href="{WHO_LINK[sp]}">{name(sp)}</a></b><br>{"<br>".join(parts)}</li>')
 
     sections = []
@@ -1386,12 +1413,13 @@ def claims_page(sc, claims, built, commit):
                 marks.append('<a class="chip" href="/method/keeping-current/#added-from-a-tip">added from a tip</a>')
             if c.get("restates"):
                 marks.append(f'<a class="chip" href="#{esc(c["restates"])}">restates an earlier claim</a>')
-            quote = (f'&ldquo;{esc(c["quote"])}&rdquo;' if c.get("quote") else f'<span class="dim">{esc(c["reported_as"])}</span>')
+            quote = (f'&ldquo;{esc(c["quote"])}&rdquo;' if c.get("quote") else f'<span class="dim">{esc(record_text(c["reported_as"]))}</span>')
             due = f'for {c["due"]}' + (f' (by {prose_date(c["due_date"].isoformat())})' if c.get("due_date") else "") + (f', or as early as {c["due_early"]}' if c.get("due_early") else "")
-            items.append(f'<li id="{esc(c["id"])}"><span class="mono">{said(c)}</span> {" ".join(marks)}<br>'
-                         f'{quote} (<a href="{esc(c["source_url"])}">the source</a>; {esc(c["occasion"])}) &middot; {esc(due)}<br>'
-                         f'<span class="dim"><b>What it says:</b> {esc(c["prediction"])} <b>What would show it:</b> {esc(c["bar"])}</span><br>'
-                         f'<small class="dim">{verdict_note(c)}</small></li>')
+            note = verdict_note(c)
+            items.append(f'<li id="{esc(c["id"])}"><span class="dim">{said(c)}</span> {" ".join(marks)}<br>'
+                         f'{quote} (<a href="{esc(c["source_url"])}">the source</a>; {esc(record_text(c["occasion"]))}) &middot; {esc(due)}<br>'
+                         f'<span class="dim"><b>What it says:</b> {esc(record_text(c["prediction"]))} <b>What would show it:</b> {esc(record_text(c["bar"]))}</span>'
+                         + (f'<br><small class="dim">{note}</small>' if note else "") + '</li>')
         mine = [w for w in words if w["speaker_id"] == sp]
         wl = f'<p class="dim">{words_line(mine[-1])}.</p>' if mine else ""
         who = speakers[sp]
@@ -1428,6 +1456,7 @@ def claims_page(sc, claims, built, commit):
 <p>A prediction gets in if the person is one of these figureheads at the time, the words look forward, the words carry a date or a length of time, and there is a record of them being said. Their latest words with no date are kept separately, as words only. Every search behind this page is in <a href="/data/search_log.csv">the search log</a>, and the rules are in <a href="/method/leaders/">how the predictions are recorded</a>.</p>
 
 <h2 id="all">Everything they have predicted with a date</h2>
+<p>Each prediction gives the day it was said and the year it names. A prediction whose date is still to come carries no note, unless its words name nothing an outsider could check.</p>
 {"".join(sections)}
 
 <h2 id="notes">About the notes</h2>
@@ -1640,7 +1669,7 @@ def rail(sc, built, commit):
 <h4>On this page</h4>
 <nav class="toc">{toc_html}</nav>
 <h4 class="rail-sec">Use the data</h4>
-<p class="use"><a href="/data/">Download every table</a> (free to reuse with credit) · <a href="/about/#cite">How to cite</a> ·<a href="/data/">What each file holds</a> · version {esc(commit)}</p>
+<p class="use"><a href="/data/">Download every table</a> (free to reuse with credit) · <a href="/about/#cite">How to cite</a> · <a href="/data/">What each file holds</a></p>
 </aside>"""
 
 
@@ -1658,7 +1687,7 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
                link(p["url"], p["id"])] for p in a_pts]
     dt_rows = [[s["date"].isoformat(), f"{s['days']:.0f}", s["n"], "yes" if s["over16"] else ""] for s in a_series]
     b_rows = [[p["date"].isoformat(), int(p["m"]), f"{p['remaining']:.1f}", link(p["url"], p["id"])] for p in b_pts]
-    step_rows = [[f"{s['frm']['date'].year} to {s['to']['date'].isoformat()}", f"{s['years']:.1f}", f"{s['change']:+.1f}", f"{s['pull_in']:+.1f}"] for s in b_steps]
+    step_rows = [[f"{s['frm']['date'].year} to {s['to']['date'].year}", f"{s['years']:.1f}", f"{s['change']:+.1f}", f"{s['pull_in']:+.1f}"] for s in b_steps]
     mani_rows = [[r["date"], f"{float(r['value'])*100:.0f}%", link(market_page(r["source_url"]), r["aggregate_id"])] for r in mani]
     c_rows = [[p["date"].isoformat(), esc(p["measure"]), f"{int(p['value'])}%" + (f" ({p['bound']})" if p["bound"] else ""), link(p["url"], p["id"])] for p in c_pts]
     r_rows = [[esc(r["date"]), esc(r["measure"]), f"{r['value']:,.0f}", esc(r["kind"]), link(r["url"], r["id"])] for r in robots]

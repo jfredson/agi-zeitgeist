@@ -2059,3 +2059,12 @@ answer is known.
 
 Not changed: the singularity test, its frozen values and everything scored. The AGI line does not
 feed the singularity test, and nothing about it is drawn on the site by this amendment.
+
+## 2026-12-19: the pages show less of the project's working notes
+
+Not a change to the method, and it has no amendment number. Nothing scored, counted or predicted
+moved. The pages now leave out text that served the project's own bookkeeping rather than a
+reader: the build's version code at the foot of every page, the line "Its date has not come" on
+each prediction whose year is still ahead, and the note that a verdict was decided when its
+prediction was entered. Dates on the claims page are spelled out in words, as on the rest of the
+site, and the survey steps on the home page are labeled by year. The record files keep all of it.
