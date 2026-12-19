@@ -1,5 +1,5 @@
 ---
-title: Anthropic says its AI research now moves about twice as fast, in large part because of AI, and the second week of December in AI
+title: Anthropic says its AI research now moves about twice as fast, in large part because of AI
 date: 2026-12-18
 status: published
 kind: weekly-review
