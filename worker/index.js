@@ -21,6 +21,12 @@ const MOVED = {
     "/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai/",
   "/news/2026-11-22-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai-card.png":
     "/news/2026-11-21-a-checked-proof-of-the-riemann-hypothesis-and-the-week-in-ai-card.png",
+  // The weekly review of 2026-12-18 went up under a title ending "and the second week of December in AI",
+  // and on 2026-12-19 John shortened the title and address to the Anthropic news alone.
+  "/news/2026-12-18-anthropic-says-its-ai-research-now-moves-about-twice-as-fast-and-the-second-week-of-december-in-ai/":
+    "/news/2026-12-18-anthropic-says-its-ai-research-now-moves-about-twice-as-fast/",
+  "/news/2026-12-18-anthropic-says-its-ai-research-now-moves-about-twice-as-fast-and-the-second-week-of-december-in-ai-card.png":
+    "/news/2026-12-18-anthropic-says-its-ai-research-now-moves-about-twice-as-fast-card.png",
 };
 
 // The working documents (docs/*.md) were published under /docs/ until 2026-12-11, when they left the site for
