@@ -1,14 +1,53 @@
 # AGI Zeitgeist Tracker
 
-A dated, sourced record of how expert and public opinion about artificial general
-intelligence (AGI: AI that can do most intellectual work a person can) has moved
-from 2005 to the present. Every row links to where it came from, every search that
-produced a row is logged, and the coding rules are written down, so anyone can
-check the record or extend it.
+The AGI Zeitgeist follows one question, which can be asked three ways: are we in the
+singularity, has artificial general intelligence (AGI: AI that can do most of the thinking work
+a person can) arrived, and when will artificial superintelligence (AI that does that work far
+better than any person) arrive? In my words, these are "different framings of the same general
+question."
 
-The working question: did the main public argument move from *whether* AGI is
-possible, to *when* it arrives, to *whether today's systems are already close or
-improving themselves*? The method is built so the data can say no.
+The project comes at it two ways.
+
+1. **What people are saying.** In my words: "Because this is a difficult question to
+   answer methodologically, I opted to instead form it around measuring public and
+   industry-leading sentiment on the topic." The record follows two voices of one zeitgeist, set out in an
+   earlier ruling of mine (amendment A31), and scores neither: the academics and long-time
+   thinkers on a fixed expert panel, read through their dated statements, and the leaders of the
+   companies building AI, read through their dated predictions on the claims ledger (one record
+   per prediction, with the year it falls due and, once that year comes, its verdict). Around them sit surveys of AI researchers, opinion polls,
+   forecasting markets and one online forum. Public opinion is read through those polls and
+   surveys beside the two voices, and is not a voice of its own. (Section 0 of the method, amendment A31.)
+2. **A direct attempt at an answer.** I also think it is "important to try to develop some kind
+   of genuine methodology to answer these questions and the larger questions of AI involvement
+   in human society and the bigger civilization that will arise out of that merger." So far
+   that attempt is the singularity test: four parts
+   (the pace of AI progress, whether forecasts still work, how much of AI's own improvement AI
+   does, and the growth of the world economy), each with a threshold set before any score was
+   read, and the test met only when all four are past their thresholds at once and stay there.
+   Beside it, kept apart and not part of the test, is a separate threshold for AGI itself
+   (amendment A51).
+
+Every row of the record links to where it came from, every search that produced a row is
+logged, and the rules are written down, so anyone can check the record or extend it.
+
+The project is meant to be, in my words, "an important pillar of the
+[Sentient Horizons](https://sentient-horizons.com/) project tracking development in the AI
+sector and how it impacts our larger philosophy that we are developing at Sentient Horizons."
+
+**What the project no longer sets out to test.** The project began, on 2026-09-30, around a
+different question: whether the main public argument moved from *whether* AGI is possible, to
+*when* it arrives, to *whether today's systems are already close or improving themselves*. That
+story, and the tests written in advance to check it, were set aside on 2026-12-20
+(amendment A53). The tests were never run, so the record makes no finding on the
+story either way. Two of the method's four streams of evidence were built mainly to run those
+tests, and neither was ever started: a sample of national newspapers, and online forums beyond one
+trial on [r/singularity](https://www.reddit.com/r/singularity/). Both were set aside with the
+tests. The story was set aside rather than marked as planned, because nothing is scheduled to
+do that work, and because my account of the project does not name it. The other two streams carry on as part of the first way in above: the expert panel, and the
+surveys and polls. The panel's statements are still coded for which question each one raises,
+so the record can still show how the argument has moved, but the project no longer claims to
+test that story. The reasons, and what
+was kept, are in section 1 of the method.
 
 **Live page:** https://agizeitgeist.com (the data, the documents and the singularity
 status, rebuilt from this repository). Its headline is the average, over the parts of the
@@ -32,11 +71,11 @@ summary, last written on 2026-10-19, had fallen seven weeks behind the record.)
 | `data/statements.csv` | one row per public statement, with a verbatim quote, link and codes |
 | `data/aggregates.csv` | survey results, prediction market readings and poll results |
 | `data/events.csv` | dated events (open letters, government actions, reports) for chart labels |
-| `data/world_measures.csv` | world measures, kept apart from belief: capability readings (METR time horizon; Epoch AI's Capabilities Index, which scores the pace part from 2026-12-20, with dated copies of Epoch's table in `data/epoch-eci/`), company self-reports of AI-done work, and world output growth (World Bank), for the singularity-entry definition |
+| `data/world_measures.csv` | world measures, kept apart from belief: capability readings, company self-reports of AI-done work, and world output growth ([World Bank](https://www.worldbank.org/)), for the singularity-entry definition. For the pace part, the capability readings are [Epoch AI](https://epoch.ai/)'s [Capabilities Index](https://epoch.ai/eci), which scores the part from 2026-12-20 (amendment A52), read on [METR](https://metr.org/)'s job-length scale (how long a task, in an expert's working time, the best AI system finishes half the time) at a frozen 4.75 index points per doubling, with dated copies of Epoch's table in `data/epoch-eci/`; METR's combined set of old and new tasks ([METR's capability update of 2026-11-20](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)) is shown beside it as a check and never scored; METR's earlier time-horizon series scores the windows up to 2026-02-05 |
 | `data/search_log.csv` | every search run to build the record, and what it found; the weekly reading's searches carry ids starting `reading-` |
 | `data/readings/` | one file per run of the weekly reading (`YYYY-MM-DD.json`), never edited: what was searched, what was found, one verdict per source |
 | `data/claims/` | the claims ledger (amendments A27 and A30): one file per dated prediction by one of the industry's fifteen figureheads (twelve on the panel, three on the ledger-only list), with the words, the source, the test, the due year and the verdict; method in `docs/claims-ledger-method.md` |
-| `docs/methodology-v2.md` | the method (version 2, 2026-09-30): four streams, coding scheme, panel rule, preregistered tests |
+| `docs/methodology-v2.md` | the method (version 2, 2026-09-30; its opening sections rewritten by amendment A53, 2026-12-20): what the project asks and the two ways it comes at it, the coding scheme, the panel rule; the newspaper stream, the wider forum stream and the tests of the whether, when, now story are set aside, and their text is in the file's history |
 | `docs/methodology.md` | pointer to version 2, plus details carried over from version 1 |
 | `docs/codebook.md` | how each statement is coded under version 2, with decision rules and examples |
 | `docs/reviews/` | the two outside reviews behind version 2 |
@@ -106,7 +145,7 @@ project, https://agizeitgeist.com/ (CC BY 4.0).
    ```
 
 6. New people can't be added without a dated entry in `docs/amendments.md`
-   saying why: the panel is fixed so that it can't drift toward the story.
+   saying why: the panel is fixed so that it can't drift toward any expected answer.
 
 ## Building the charts and the site
 

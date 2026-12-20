@@ -2185,3 +2185,70 @@ Not changed: the line, the starting point, the twelve-month windows, the three-r
 parts, and the backward test of 2026-10-09, which tried the rules on the past with a series of its own. The
 forecasts part (part B) is still defined on forecasts of METR's measure and is still not measurable; whether
 its definition follows this switch is a question for when its ledger is built.
+
+## 2026-12-20: the project's question is the one in my own account
+
+Decided by: mixed (proposed by a working session, chosen by me). Drafted on 2026-12-20 by a working
+session, from my account of the project of 2026-12-10
+(`timeassembler/docs/audits/agi-zeitgeist/johns-account-2026-12-10.md` in the TimeAssembler
+repository, given before I was shown any finding) and the first Drift Review sitting on this
+project, held on 2026-12-10. In that sitting I chose to rewrite the top of the method around my
+account, with the whether, when, now story either marked as planned and not under way, or dropped.
+I read the draft (pull request 119) and answered its three questions in the sixth Drift Review
+sitting on this project, on 2026-12-20, each time choosing from options the session wrote:
+
+- Whether to drop the whether, when, now story and streams M and F, or mark them as planned: "Drop it".
+- Whether "public" in my account means the academics of A31, or the polls and surveys are a voice
+  of their own: "Two voices, public beside". A31's two voices stay; public opinion is read through
+  the polls and surveys beside them and is not a voice of its own.
+- Whether to keep the sentence "So far that attempt is the singularity test": "Keep it".
+
+It follows A52, my ruling of the same day on the pace part.
+
+### A53. The method and the README open with the question in my account; the whether, when, now story is set aside
+
+Applies to: `docs/methodology-v2.md` (the status line; sections 0 and 1 rewritten; sections 5, 6
+and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12) and `README.md` (the opening, and two rows
+of the table of files).
+
+Was:
+
+- The README's working question was whether the main public argument moved from *whether* AGI is
+  possible, to *when* it arrives, to *whether today's systems are already close or improving
+  themselves*, with a method "built so the data can say no".
+- The method's section 1 described four streams of evidence (named experts, population surveys,
+  a newspaper sample, online forums) built to test that story, and section 7 set out the tests,
+  written in advance, with their failure conditions.
+- The method's status line said "frozen for the seed phase".
+
+Now:
+
+1. **The question.** Both documents open with one question in three framings, in my words: are
+   we in the singularity, has AGI arrived, when will superintelligence arrive.
+2. **Two ways in.** What people are saying (the two voices of A31, kept word for word apart from
+   its last sentence, which now points to the surveys, polls and forum trial),
+   and a direct attempt at an answer (the singularity test, with the AGI line of A51 beside it).
+3. **The whether, when, now story is set aside, not marked as planned.** So are the tests of
+   section 7, the newspaper stream (M) and the forum stream (F) beyond the one trial on
+   r/singularity. None of them was ever run or started. Their text stays in the history of the
+   method file. The panel's statements are still coded for the question each one raises.
+4. **The status line** says the method is in force and changes only by amendment, and why
+   "frozen for the seed phase" was taken out.
+5. **The public.** My account names "public and industry-leading sentiment". A31's two voices
+   stay as they are; public opinion is read through the opinion polls and surveys beside them,
+   and is not a voice of its own.
+6. **The pace measure** is named as A52 names it: Epoch AI's Capabilities Index, read on METR's
+   job-length scale at a frozen 4.75 index points per doubling, with METR's combined set of old and
+   new tasks shown beside it as a check and never scored.
+
+Why: the documents told the project's story as a test of whether, when, now, and my account of
+what the project is for does not mention that story. Two of the four streams built to test it
+never started, so the tests could not have been run as written. Set aside rather than planned,
+because "planned" would promise work nothing is scheduled to do; I ruled "Drop it". Setting the story aside is not a finding that it is false: the tests were never run.
+
+Not changed: the panel, the codes, every row, everything scored, the singularity test and its
+frozen values, the AGI line, the claims ledger and the site's pages. Two passages of the site
+still frame the project around the whether, when, now story and are left for a later change,
+because the file that builds them is being edited by another session: the home page's question
+"Has the argument moved", and the draft opening of the About page, which was written before my
+account.
