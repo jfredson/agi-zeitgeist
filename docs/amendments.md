@@ -2208,8 +2208,8 @@ It follows A52, my ruling of the same day on the pace part.
 ### A53. The method and the README open with the question in my account; the whether, when, now story is set aside
 
 Applies to: `docs/methodology-v2.md` (the status line; sections 0 and 1 rewritten; sections 5, 6
-and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12) `README.md` (the opening, and two rows
-of the table of files), and `scripts/site.py` (one paragraph of the home page and the opening of the
+and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12); `README.md` (the opening, two rows
+of the table of files, and step 6 of adding a row); and `scripts/site.py` (one paragraph of the home page and the opening of the
 About page).
 
 Was:
@@ -2241,16 +2241,18 @@ Now:
 6. **The pace measure** is named as A52 names it: Epoch AI's Capabilities Index, read on METR's
    job-length scale at a frozen 4.75 index points per doubling, with METR's combined set of old and
    new tasks shown beside it as a check and never scored.
+7. **Two passages of the site**, built by `scripts/site.py`, are brought in line with the three
+   answers above, after A52 merged. The home page's question "Has the argument moved" becomes what
+   the two voices have said and what the surveys, polls and forums around them show, with public
+   opinion read through the polls and surveys beside the voices. The opening of the About page,
+   which I edited and approved on 2026-10-21, now opens with the question in three framings and the
+   two ways in, and keeps its other sentences.
 
 Why: the documents told the project's story as a test of whether, when, now, and my account of
 what the project is for does not mention that story. Two of the four streams built to test it
-never started, so the tests could not have been run as written. Set aside rather than planned,
+never started, so two of the three tests could not have been run as written, and the third was
+never run. Set aside rather than planned,
 because "planned" would promise work nothing is scheduled to do; I ruled "Drop it". Setting the story aside is not a finding that it is false: the tests were never run.
 
 Not changed: the panel, the codes, every row, everything scored, the singularity test and its
-frozen values, the AGI line and the claims ledger. Two passages of the site, built by
-`scripts/site.py`, are brought in line with the three answers above, after A52 merged: the home
-page's question "Has the argument moved", which becomes what each voice has said and how both have
-moved, with public opinion read through the polls and surveys beside them; and the opening of the
-About page, which I edited and approved on 2026-10-21 and which now opens with the question in three
-framings and the two ways in, keeping its other sentences.
+frozen values, the AGI line and the claims ledger.

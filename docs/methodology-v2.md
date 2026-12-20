@@ -187,7 +187,9 @@ started; its design is in the history of this file. What remains is the one tria
 
 Vanguard sub-series (accepted 2026-10-02, `docs/amendments/2026-10-02-vanguard-stream.md`): selected AI-enthusiast venues (r/singularity, r/accelerate, r/artificial, to be confirmed by a published venue inventory), sampled with this stream's design, coded claim by claim, reported as shares in its own figure, never pooled with this stream's other venues, captioned "not representative of participants or the public"; an event-by-event comparison with skeptic venues starts when one exists.
 
-*(The full stream's sampling design, kept here because the trial above is "sampled with this stream's design".)* Prevalence sample: per community and quarter, a seeded random sample of posts and, independently, of comments, drawn without regard to score, inclusion probabilities recorded. Rewarded sample: the top 20 posts by score per quarter, kept as a separate series labeled "what the community rewarded". Reports include account concentration (share of sampled units from the ten most prolific accounts) and a stable-account subset (accounts active in both halves of the period) to separate changed speech from membership turnover.
+*(The full stream's design, kept here because the trial above is "sampled with this stream's design".)* Coverage audit first: for each community, posts and comments per month in the archive against any independent count (Gaffney and Matias 2018 documents gaps in an earlier Reddit corpus). Arctic Shift's capture change in November 2023, after which score fields were re-captured at 36 hours, is marked as a measurement break.
+
+Prevalence sample: per community and quarter, a seeded random sample of posts and, independently, of comments, drawn without regard to score, inclusion probabilities recorded. Rewarded sample: the top 20 posts by score per quarter, kept as a separate series labeled "what the community rewarded". Reports include account concentration (share of sampled units from the ten most prolific accounts) and a stable-account subset (accounts active in both halves of the period) to separate changed speech from membership turnover.
 
 ## 7. Preregistered tests of the whether, when, now story (set aside)
 
@@ -238,7 +240,7 @@ A stratified subset of every coded stream is double-coded with dates and identit
 
 ## 11. Charts (final set decided after the seed)
 
-Each chart carries its stream letter and unit in the title. *(Stream M's candidates, and the comparison of F with M, went with section 5, set aside under amendment A53.)* Candidates: frame share by period for F and M side by side; panel members' timeline estimates over time against survey medians (E and P); capability-versus-impact shares in M; endorsement and affect mix over time in E; attention series as a context strip under the others.
+Each chart carries its stream letter and unit in the title. *(Stream M's candidates, and the comparison of F with M, went with section 5, set aside under amendment A53.)* Candidates: panel members' timeline estimates over time against survey medians (E and P); endorsement and affect mix over time in E; attention series as a context strip under the others.
 
 ## 12. Seed phase under version 2
 
