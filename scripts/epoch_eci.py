@@ -19,8 +19,8 @@ What it appends to data/world_measures.csv, and never anything else (a row is ne
   about a tenth of a doubling). Epoch works the whole index out again as new results arrive, so past values
   move a little; smaller moves are left.
 
-A recorded system missing from the newer file, or with a changed release date, gets no row: the script names
-it, and the weekly reading flags it for John, because the site would otherwise keep the old value.
+A recorded system missing from the newer file gets no row, and one with a changed release date gets a row only if
+its value also moved by half a point; the script names both, and the weekly reading flags them for John.
 
 The site reads each system's latest row (scripts/site.py, leg_a). Epoch publishes the data under the Creative
 Commons Attribution license (CC BY 4.0): credit Epoch AI, 'Capabilities & benchmarking', epoch.ai/benchmarks.

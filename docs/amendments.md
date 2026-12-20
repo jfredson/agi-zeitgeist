@@ -2131,7 +2131,7 @@ Now:
    comes from a trend fitted over every scored yearly figure since 2024, which is now METR's figures up to
    2026-02-05 followed by the index's, and it falls about 9 percent a year. Fitted over the index's figures
    alone, the same trend gives anywhere from about 5 to about 80 years to the line, depending on which
-   early-2024 figure it starts from. The method of A25 is not changed here; the sentence is printed with
+   early-2024 figure it starts from, and started later in 2024, no fall at all, so the line is never reached. The method of A25 is not changed here; the sentence is printed with
    that caution for me to weigh.
 6. **Why 54% and not the proposal's 59%.** Two things changed between Epoch's files of 2026-11-11 and
    2026-12-20. Epoch revised Claude Fable 5.2 down from 174.24 to 172.51, and a newer system, GPT-6.3 Astra
