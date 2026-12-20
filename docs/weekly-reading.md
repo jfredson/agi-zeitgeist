@@ -817,3 +817,50 @@ queue (amendment A44; queue row `2026-12-16-05`):**
   later reading does not flag it again.
 
 The other fourteen items that reading flagged are not ruled here.
+
+**2026-12-20, on seven items of the reading of 2026-12-14, my ruling ("Accept all 13", on the
+recommendations of the flag sitting of 2026-12-14, which covered this site and Outrunning Ageing),
+carried out by a session the same day:**
+
+- *Government action: the Senate's Children's Artificial Intelligence Toy Safety Act (Senate bill
+  5171, passed by unanimous consent on 2026-12-10; item `events-government-actions`).* Left out. It
+  meets the rule for a bill that has passed a chamber, but it is about toys, not about where AI as
+  a whole is going. No row.
+- *AI release: GPT-6.3 Astra (OpenAI, 2026-12-11; item `events-ai-releases`).* Not added yet. A
+  release enters the events list only when a statement names it, and Altman's "astro robotics
+  capability" (2026-12-06) may mean this model or GPT-6 Astra, which is already listed. It is added
+  once someone names it plainly. A later reading flags it again only if it finds such a statement.
+- *Hanson, post of 2026-12-08, "AI Doom Assumes Super-Coordination" (item `panel-hanson`).* Taken
+  in: seven rows (`hanson-2026-24a` to `-34`, with gaps), one of them (`-34`) dated 2026-12-10, when
+  he added a line to the post. His every-third count continues (`hanson-097`) and removes no row
+  already on the site. His post of 2026-12-06 was read on 2026-12-11 and gave no row (`hanson-093`).
+- *Suleyman, his own post of 2026-12-08 on microsoft.ai (item `panel-suleyman`).* Taken in: two
+  rows (`suleyman-2026-41` and `-43`); his count continues (`suleyman-099`) and removes no row. His
+  forecast at Fortune Brainstorm AI (2026-12-07, "likely in '27, but certainly by '28") is known
+  only through Fortune's report, so it is not coded and not on the claims page until a recording
+  is found. If it is coded later, his 2026 count is redone, because it is a day older than the post.
+- *Cowen, Marginal Revolution post of 2026-12-11 (item `panel-cowen`).* Taken in: three rows
+  (`cowen-2026-28` to `-30`); his count continues (`cowen-105`) and removes no row. His Free Press
+  column of 2026-12-08 is paywalled past its opening, so it is not taken in until the full text is
+  read.
+- *Bengio, two-part essay on his own Substack (item `panel-bengio`).* Taken in: fifteen rows
+  (`bengio-2026-04` to `-15`, three passages giving two rows each under A15). Part 1 is dated
+  2026-12-07, the page's own timestamp; his blog lists it under 2026-12-08, the date the reading
+  used. Part 2 is dated 2026-12-09. His 2026 passed ten statements, so this is his first count
+  (`bengio-082`). It removes no row and marks `bengio-2026-02` as kept by the count.
+- *Kokotajlo, interview in MIT Technology Review of 2026-12-09 (item `panel-kokotajlo`).* Already
+  taken in on 2026-12-16 (`kokotajlo-2026-46` to `-50`, see the block above). Nothing was added
+  again.
+
+Each source was opened, read in full and archived with its checksum (`sources/manifest.csv`; the
+files stay local). Each row was coded under the codebook and then coded a second time blind by a
+separate agent, with every difference written in the row's notes and the first code kept. Where the
+second coder split a shared quote into its two rows in the other order, the codes were compared by
+content and the note says so. The blind coder would have counted three passages of Hanson's post
+that the first coding left out, because they describe the views of people who expect doom and not
+his own, and leaned toward counting one passage of Suleyman's (incident reporting on "emerging
+misalignment capabilities"). They stay left out, as the first coding had them. None of these rows
+changes the headline, a gauge or a claim on the claims page. No news post is written for any of them.
+
+The other eight items that reading flagged (Marcus, Bostrom, Brynjolfsson, Chalmers, Amodei, Ng, Musk
+and Mensch) could not be checked from their own sources and are not ruled here.
