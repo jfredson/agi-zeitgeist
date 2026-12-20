@@ -46,17 +46,28 @@ and The Belt Equation's `docs/scan-procedure.md`.
 
 Read each leg's named source, and only that source counts as a reading of the gauge.
 
-1. **Leg A (pace), METR.** Fetch `https://metr.org/assets/benchmark_results_1_1.yaml` and
-   compare the model keys under `results:` with the "Model key in the file" phrases in the
-   notes of the METR rows of `data/world_measures.csv`. A model in the file and not in the
-   record is a `new-row`: date is METR's `release_date`, value is `p50_horizon_length.estimate`
-   in minutes, and the notes follow the existing rows word for word (model key, 95% interval,
-   frontier flag from `is_sota`, the standing definition sentence, retrieval date). Also fetch
-   `https://metr.org/time-horizons/` and run one web search for a new release of the series or a
-   successor suite (search terms: "METR time horizon 2.0", "Time Horizon 1.2"; added 2026-10-17
-   under amendment A24, which records that the series has stopped updating, so do not flag that
-   fact again, only a new version, a retired page or a changed fit); a change to the series
-   itself is `flagged`, since the successor rule is an amendment.
+1. **Leg A (pace), Epoch AI's Capabilities Index, and METR.** Since 2026-12-20 (amendment A52) the
+   leg is scored from Epoch's index, put on METR's scale by a line frozen that day. Two items.
+   - *The index (scored).* Run `python3 scripts/epoch_eci.py fetch`. It downloads
+     `https://epoch.ai/data/benchmark_data.zip`, keeps a dated copy of the index table as
+     `data/epoch-eci/eci-scores-<reading date>.csv`, and appends to `data/world_measures.csv` a row
+     for each new best-at-the-time system and a revision row for each recorded system whose value
+     moved by half a point or more. It prints every id it appended: those are the item's
+     `new_rows`, and the verdict is `new-row` if there are any, else `quiet` (the dated copy is
+     kept either way; add it to the commit). Do not write or edit these rows by hand. If the
+     download fails or the file's columns have changed, the script stops with an error: the item
+     is `flagged` with the error, and nothing is appended. A revision that moves the leg's share
+     by five points or more is a line in the report (step 8), as for any row.
+   - *METR (a check, and the old series).* Fetch `https://metr.org/assets/benchmark_results_1_1.yaml`
+     and compare the model keys under `results:` with the "Model key in the file" phrases in the
+     notes of the `metr-th11-*` rows. A model in the file and not in the record is a `new-row`
+     (date is METR's `release_date`, value is `p50_horizon_length.estimate` in minutes, notes
+     word for word as the existing rows); it is scored only for windows ending on or before
+     2026-02-05, so it is unlikely. Also fetch `https://metr.org/time-horizons/` and run one web
+     search for new METR time-horizon figures (search terms: "METR time horizon", "METR TH2").
+     New figures on the pooled tasks of 2026-11-20 are `noted`, with the source, and never
+     appended as `metr-th2-pooled-*` rows by the reading (those rows are a check whose form an
+     amendment fixed); a new METR series, a retired page or a changed fit is `flagged`.
 2. **Leg B (forecasts).** Two web searches for new forecast-versus-outcome material about AI
    progress (a scored set of forecasts, a retrospective on a timeline prediction, a change in a
    consensus arrival date). The leg is unmeasured until the forecast ledger exists, so the
@@ -85,7 +96,7 @@ Read each leg's named source, and only that source counts as a reading of the ga
 
 ## 2. Part 2: every institution in the record
 
-For every speaker in the step 0 list, in file order, except METR, the Anthropic Institute and
+For every speaker in the step 0 list, in file order, except Epoch AI, METR, the Anthropic Institute and
 the World Bank (read in part 1) and except Monmouth (its polling institute closed on 2025-07-01;
 ruled 2026-10-17, see "Rulings on flagged items" in `docs/weekly-reading.md`, which also lists
 the kinds of document I have ruled out, so they are not flagged again):

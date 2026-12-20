@@ -99,13 +99,15 @@ question of what scores, with both in the report.
 For each leg, the scanner reads the source the definition names, and only that source counts
 as a reading of the gauge. Anything else about the leg is noted or flagged.
 
-- **Leg A, pace.** METR's time-horizon series: fetch METR's results file
-  (`https://metr.org/assets/benchmark_results_1_1.yaml`, the file every METR row in
-  `data/world_measures.csv` cites) and compare its model list with the record's. A model in the
-  file and not in the record is a `new-row` (date, 50% horizon in minutes, METR's interval and
-  frontier flag, in the notes form the existing rows use). Also read METR's time-horizons page
-  and search for a new release of the series (Time Horizon 1.2, a successor suite); any change
-  to the series itself is `flagged`, because the definition's successor rule is an amendment.
+- **Leg A, pace.** Since 2026-12-20 (amendment A52), Epoch AI's Capabilities Index, put on
+  METR's job-length scale by a line frozen that day. The scanner runs `python3 scripts/epoch_eci.py
+  fetch`, which keeps a dated copy of Epoch's index table in `data/epoch-eci/` and appends a row for
+  each new best-at-the-time system and a revision row when a recorded system's value has moved by
+  half a point or more; the rows it appends are the item's `new-row`s, and the site rescores the leg
+  from them. METR's results file (`https://metr.org/assets/benchmark_results_1_1.yaml`) is still
+  compared with the record's `metr-th11-*` rows, and METR's pages are read for new figures; METR's
+  pooled tasks of 2026-11-20 are a check beside the gauge, so new figures there are `noted`, and a
+  new METR series or a changed fit is `flagged`.
 - **Leg B, forecasts.** Unmeasured until the forecast ledger exists, so there is no row to
   append. The scanner searches for new forecast-versus-outcome material (a scored set of AI
   forecasts, a retrospective on a timeline prediction, a new reading of a consensus arrival
@@ -132,7 +134,7 @@ as a reading of the gauge. Anything else about the leg is noted or flagged.
 ### Part 2: every institution in the record
 
 Every row in `data/speakers.csv` whose type is not `individual`: the surveys, the prediction
-markets, the pollsters and the institutions. The four gauge sources (METR, the Anthropic
+markets, the pollsters and the institutions. The gauge sources (Epoch AI and METR, the Anthropic
 Institute, the World Bank, and Google's code-share statements, which are shown beside leg C
 but not scored) are read in part 1 and take their item there; Google gets its own item in
 part 2 because it is not a gauge. For each of the rest, one or two web searches for releases
@@ -466,7 +468,7 @@ ruled yet unless the line says so.
   built by database pulls on their own schedule, not by a weekly news reading.
 - **The scanner proposing new speakers or new series**: it may flag a candidate (a pollster
   that has begun a repeated AGI item, a second source for leg C); adding one is an amendment.
-- **Fetching sources by API beyond the three already built that way** (METR's file,
+- **Fetching sources by API beyond the four already built that way** (Epoch's data file, METR's file,
   Manifold's market, the World Bank's indicator): add a fetch only once a reading has
   demonstrably missed something a fetch would have caught.
 

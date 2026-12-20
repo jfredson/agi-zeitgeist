@@ -96,9 +96,33 @@ def git_commit():
 
 
 # ----------------------------------------------------------------------------- leg A
+def trailing_windows(frontier, value, to_days):
+    """For each frontier point, a line fitted over the twelve months before it (three points or more).
+    `value` is the number fitted against time; `to_days` turns the slope per year into days per doubling."""
+    out = []
+    for p in frontier:
+        win = [q for q in frontier if 0 <= (p["date"] - q["date"]).days <= 365]
+        if len(win) < 3:
+            continue
+        xs = [year_frac(q["date"]) for q in win]
+        ys = [value(q) for q in win]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        sxx = sum((x - mx) ** 2 for x in xs)
+        slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx else 0
+        if slope > 0:
+            out.append(dict(date=p["date"], days=to_days(slope), n=len(win), over16=any(q.get("over16") for q in win)))
+    return out
+
+
 def leg_a(world):
-    """Time-horizon readings and the trailing twelve-month doubling time of the frontier."""
-    rows = [r for r in world if r["speaker_id"] == "metr" and r["unit"] == "minutes"]
+    """The pace part. METR's time-horizon readings and their trailing twelve-month doubling times, scored for
+    windows ending on or before the join date; after it, Epoch AI's Capabilities Index put on METR's scale by the
+    line frozen on 2026-12-20 (amendment A52). Returns METR's readings, the scored series, and the rest for the
+    chart and tables: the index's systems, both full series, and METR's pooled-task figures (a check, never scored)."""
+    la = json.loads(THRESHOLDS.read_text())["leg_a"]
+    join = parse_date(la["join_window_end"])
+    ppd, at1 = la["index_points_per_doubling"], la["index_at_one_minute"]
+    rows = [r for r in world if r["aggregate_id"].startswith("metr-th11-") and r["unit"] == "minutes"]
     pts = []
     for r in rows:
         lo, hi = [float(x) for x in r["notes"].split("95% interval ")[1].split(" minutes")[0].split(" to ")]
@@ -108,74 +132,115 @@ def leg_a(world):
                         name=r["measure"].split(", ", 1)[1].split(" (METR")[0], url=r["source_url"]))
     pts.sort(key=lambda p: p["date"])
     frontier = [p for p in pts if p["frontier"]]
+    # Trailing 12-month doubling time on the frontier (definition section 2, leg A), at least three frontier
+    # points in the window. Days per doubling.
+    metr_series = [dict(w, source="METR") for w in trailing_windows(frontier, lambda q: math.log(q["value"]), lambda s: math.log(2) / s * 365.25)]
 
-    # Trailing 12-month doubling time on the frontier (draft section 2, leg A), needing
-    # at least three frontier points in the window. Days per doubling.
-    series = []
-    for p in frontier:
-        win = [q for q in frontier if 0 <= (p["date"] - q["date"]).days <= 365]
-        if len(win) < 3:
-            continue
-        xs = [year_frac(q["date"]) for q in win]
-        ys = [math.log(q["value"]) for q in win]
-        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
-        sxx = sum((x - mx) ** 2 for x in xs)
-        slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sxx if sxx else 0
-        if slope > 0:
-            series.append(dict(date=p["date"], days=math.log(2) / slope * 365.25, n=len(win),
-                               over16=any(q["over16"] for q in win)))
+    # The index: each system's latest row (a revision row where there is one), then the best on the day it came out.
+    latest = {}
+    for r in world:
+        if r["aggregate_id"].startswith("epoch-eci-"):
+            model = r["notes"].split("System in the file: ", 1)[1].split(". ", 1)[0]
+            filed = re.search(r"Epoch's file of (\d{4}-\d{2}-\d{2})", r["notes"]).group(1)
+            if model not in latest or filed > latest[model]["filed"]:
+                latest[model] = dict(id=r["aggregate_id"], name=model, date=parse_date(r["date"]), value=float(r["value"]),
+                                     filed=filed, url=r["source_url"], minutes=2 ** ((float(r["value"]) - at1) / ppd))
+    eci, best = [], float("-inf")
+    for q in sorted(latest.values(), key=lambda q: (q["date"], -q["value"])):
+        if q["value"] > best:
+            best = q["value"]
+            eci.append(q)
+    eci_series = [dict(w, source="Epoch index") for w in trailing_windows(eci, lambda q: q["value"], lambda s: 365.25 * ppd / s)]
 
-    t_star = json.loads(THRESHOLDS.read_text())["leg_a"]["doubling_time_threshold_days"]
-    fig, (ax, ax2) = cs.figure(10, 8.2, nrows=2, gridspec_kw={"height_ratios": [3, 2], "hspace": 0.45})
-    fig.subplots_adjust(left=0.1, right=0.97, top=0.89, bottom=0.08)
-    blue, orange = cs.PALETTE[0], cs.PALETTE[1]
+    series = ([w for w in metr_series if w["date"] <= join and not w["over16"]]
+              + [w for w in eci_series if w["date"] > join])
+    for w in metr_series + eci_series:
+        w["scored"] = w in series
+
+    check = [dict(id=r["aggregate_id"], date=parse_date(r["date"]), value=float(r["value"]), url=r["source_url"],
+                  frontier="not the frontier" not in r["notes"], name=r["measure"].split(" pooled, ", 1)[1].split(" (METR")[0],
+                  lo=float(r["notes"].split("95% interval ")[1].split(" to ")[0]),
+                  hi=float(r["notes"].split("95% interval ")[1].split(" to ")[1].split(" minutes")[0]))
+             for r in world if r["aggregate_id"].startswith("metr-th2-pooled-") and r["unit"] == "minutes"]
+    check.sort(key=lambda c: c["date"])
+    fit_row = next((r for r in world if r["aggregate_id"] == "metr-th2-pooled-doubling"), None)
+    check_fit = None
+    if fit_row:
+        m = re.search(r"fitted over METR's frontier systems from (\S+) to (\S+?)\.", fit_row["notes"])
+        lo, hi = re.search(r"95% interval ([\d.]+) to ([\d.]+)\)", fit_row["notes"]).groups()
+        check_fit = dict(days=float(fit_row["value"]), lo=float(lo) * 30.44, hi=float(hi) * 30.44,
+                         frm=parse_date(m.group(1)), to=parse_date(m.group(2)), url=fit_row["source_url"])
+    extra = dict(eci=eci, metr_series=metr_series, eci_series=eci_series, check=check, check_fit=check_fit, join=join, ppd=ppd,
+                 conversion_systems=la["conversion_systems"])
+
+    t_star = la["doubling_time_threshold_days"]
+    fig, (ax, ax2) = cs.figure(10, 8.8, nrows=2, gridspec_kw={"height_ratios": [3, 2.3], "hspace": 0.45})
+    fig.subplots_adjust(left=0.1, right=0.97, top=0.89, bottom=0.07)
+    blue, orange, green = cs.PALETTE[0], cs.PALETTE[1], cs.PALETTE[2]
     for p in pts:
         ax.plot([p["date"], p["date"]], [p["lo"], p["hi"]], color=blue, alpha=0.3, linewidth=1.5)
         ax.plot(p["date"], p["value"], "o", ms=6, color=blue if p["frontier"] else cs.SURFACE,
                 markeredgecolor=blue, markeredgewidth=1.5)
+    ax.plot([q["date"] for q in eci], [q["minutes"] for q in eci], color=orange, linewidth=1.5, alpha=0.6)
+    ax.plot([q["date"] for q in eci], [q["minutes"] for q in eci], "s", ms=5, color=orange)
+    for c in check:
+        ax.plot(c["date"], c["value"], "D", ms=5, color=cs.SURFACE, markeredgecolor=green, markeredgewidth=1.3)
     ax.axhline(960, color=cs.INK_2, linestyle=":", linewidth=1)
-    ax.text(pts[0]["date"], 960 * 1.25, "16 hours: METR's tests cannot measure reliably beyond this", color=cs.INK_2, fontsize=8)
+    ax.text(pts[0]["date"], 960 * 1.25, "16 hours: METR's first set of tasks cannot measure reliably beyond this", color=cs.INK_2, fontsize=8)
     ax.set_yscale("log")
-    ax.set_yticks([0.1, 1, 10, 60, 480, 2400])
-    ax.set_yticklabels(["6 seconds", "1 minute", "10 minutes", "1 hour", "8 hours", "40 hours"])
+    ax.set_yticks([0.1, 1, 10, 60, 480, 2400, 9600])
+    ax.set_yticklabels(["6 seconds", "1 minute", "10 minutes", "1 hour", "8 hours", "40 hours", "160 hours"])
     ax.minorticks_off()
     ax.grid(axis="x", visible=False)
     ax.grid(axis="y", color=cs.GRID, lw=0.8)
-    ax.set_title("The longest programming job each new AI system gets right half the time", loc="left", fontsize=10, color=cs.INK)
-    ax.plot([], [], "o", color=blue, label="the best system at the time")
-    ax.plot([], [], "o", color=cs.SURFACE, markeredgecolor=blue, label="not the best at the time")
+    ax.set_title("The longest programming job the best AI system gets right half the time", loc="left", fontsize=10, color=cs.INK)
+    ax.plot([], [], "o", color=blue, label="METR's measurement, best system at the time (hollow: not the best)")
+    ax.plot([], [], "s", color=orange, label="Epoch's index, best system at the time, put on METR's scale")
+    ax.plot([], [], "D", color=cs.SURFACE, markeredgecolor=green, label="METR's harder pooled tasks (a check, not scored)")
     ax.legend(loc="lower right", frameon=False, fontsize=8.5, labelcolor=cs.INK)
-    for p in frontier[-1:]:
-        ax.annotate(p["name"], (p["date"], p["value"]), textcoords="offset points", xytext=(-8, 4), ha="right", fontsize=8, color=cs.INK)
+    ax.annotate(eci[-1]["name"], (eci[-1]["date"], eci[-1]["minutes"]), textcoords="offset points", xytext=(-8, 4), ha="right", fontsize=8, color=cs.INK)
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
 
-    for s in series:
-        ax2.plot(s["date"], s["days"], "o", ms=6, color=orange if not s["over16"] else cs.SURFACE,
-                 markeredgecolor=orange, markeredgewidth=1.5, zorder=3)
-    ax2.plot([s["date"] for s in series], [s["days"] for s in series], color=orange, linewidth=1.5, alpha=0.6)
+    x0 = date(2023, 7, 1)
+    shown_m = [w for w in metr_series if w["date"] >= x0]
+    shown_e = [w for w in eci_series if w["date"] >= x0]
+    ax2.plot([w["date"] for w in shown_m], [w["days"] for w in shown_m], color=blue, linewidth=1.3, alpha=0.5)
+    ax2.plot([w["date"] for w in shown_e], [w["days"] for w in shown_e], color=orange, linewidth=1.3, alpha=0.5)
+    for w in shown_m:
+        ax2.plot(w["date"], w["days"], "o", ms=6, color=blue if w["scored"] else cs.SURFACE, markeredgecolor=blue, markeredgewidth=1.4, zorder=3)
+    for w in shown_e:
+        ax2.plot(w["date"], w["days"], "s", ms=5.5, color=orange if w["scored"] else cs.SURFACE, markeredgecolor=orange, markeredgewidth=1.4, zorder=3)
+    if check_fit:
+        ax2.plot([check_fit["frm"], check_fit["to"]], [check_fit["days"]] * 2, color=green, linewidth=2, alpha=0.8)
+        ax2.text(check_fit["frm"], 72, f"METR's harder pooled tasks: {check_fit['days']:.0f} days over the whole stretch (a check, not scored)",
+                 fontsize=8, color=green, va="top")
+    ax2.axvline(join, color=cs.INK_2, lw=0.8)
+    ax2.text(join, 252, "  after this, the index is scored", fontsize=8, color=cs.INK_2, va="top")
     ax2.axhline(t_star, color=cs.INK, linestyle="--", linewidth=1.2)
-    ax2.text(series[0]["date"], t_star + 6, f"it would count here: doubling every {t_star:.0f} days, and still getting quicker",
-             fontsize=8.5, color=cs.INK)
-    ax2.set_ylim(0, max(s["days"] for s in series) * 1.2)
+    ax2.text(x0, t_star + 6, f"it would count here: doubling every {t_star:.0f} days, and still getting quicker", fontsize=8.5, color=cs.INK)
+    off = [w for w in shown_e + shown_m if w["days"] > 260]
+    ax2.set_ylim(0, 260)
+    ax2.set_xlim(x0, max(w["date"] for w in shown_e) + timedelta(days=30))
+    if off:
+        ax2.text(x0, 238, "  early 2024: two windows of the index sit above the chart", fontsize=7.5, color=cs.INK_2, va="top")
     ax2.set_ylabel("days to double", fontsize=9, color=cs.INK_2)
     ax2.grid(axis="x", visible=False)
     ax2.grid(axis="y", color=cs.GRID, lw=0.8)
-    ax2.set_title("How many days the job length took to double, over the year before each point", loc="left", fontsize=10, color=cs.INK)
-    ax2.plot([], [], "o", color=cs.SURFACE, markeredgecolor=orange, label="includes a reading past 16 hours (not scored)")
-    ax2.legend(loc="upper right", frameon=False, fontsize=8.5, labelcolor=cs.INK)
+    ax2.set_title("How many days the job length took to double, over the year before each point (filled: scored)", loc="left", fontsize=10, color=cs.INK)
     ax2.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7]))
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    cs.titles(fig, "AI's job length doubles about every four months, not yet every month", None,
-              "Source: METR, a research group that tests AI systems; thin lines are its range of likely values. agizeitgeist.com/data")
+    months = round(series[-1]["days"] / 30.44 * 2) / 2
+    cs.titles(fig, f"AI's job length doubles about every {months:g} months, not yet every month", None,
+              "Sources: METR; Epoch AI (CC BY 4.0), put on METR's scale by a line fixed on December 20th, 2026. agizeitgeist.com/data")
     fig.savefig(SITE / "leg-a-time-horizon.png", facecolor=cs.SURFACE)
     plt.close(fig)
     with (SITE / "leg-a-doubling-time.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["window_end", "days_per_doubling", "frontier_points_in_window", "window_includes_reading_over_16h"])
-        for s in series:
-            w.writerow([s["date"].isoformat(), f"{s['days']:.1f}", s["n"], "yes" if s["over16"] else "no"])
-    return pts, series
+        w.writerow(["window_end", "source", "days_per_doubling", "frontier_points_in_window", "window_includes_reading_over_16h", "scored"])
+        for s in sorted(metr_series + eci_series, key=lambda s: (s["date"], s["source"])):
+            w.writerow([s["date"].isoformat(), s["source"], f"{s['days']:.1f}", s["n"], "yes" if s["over16"] else "no", "yes" if s["scored"] else "no"])
+    return pts, series, extra
 
 
 # ----------------------------------------------------------------------------- leg B
@@ -385,13 +450,22 @@ def years_to_line(a_series, c_pts, d_pts, sc):
         cur = clean[-1]["days"]
         fast = math.log(cur / t_star, 2)  # years if the doubling time halved every year
         y0 = clean[-1]["date"].year + clean[-1]["date"].timetuple().tm_yday / 365.25
+        # The latest year, said from the windows rather than written in (it read "has not fallen at all" until the
+        # switch of 2026-12-20, amendment A52, which made it untrue).
+        year_ago = [w for w in clean if (clean[-1]["date"] - w["date"]).days >= 365]
+        if year_ago and year_ago[-1]["days"] > cur * 1.02:
+            latest_year = f"over the latest year it went from {year_ago[-1]['days']:.0f} days to {cur:.0f}"
+        elif year_ago:
+            latest_year = f"over the latest year it has not fallen ({year_ago[-1]['days']:.0f} days then, {cur:.0f} now)"
+        else:
+            latest_year = "the latest year has too few windows to compare"
         if b < 0:
             slow = (math.log(t_star) - math.log(cur)) / b
             cross["A"] = (round(y0 + fast), round(y0 + slow))
             out["A"] = (f"Extending the trend gives a range, not a date: over all the twelve-month windows since {clean[0]['date'].year} the "
                         f"doubling time has fallen about {abs(100 * (math.exp(b) - 1)):.0f} percent a year, which would reach {t_star:.0f} days in "
                         f"about {slow:.0f} years; if it halved every year or two, as it did between 2024 and 2025, {fast:.0f} to {2 * fast:.0f} years; "
-                        f"and over the latest year it has not fallen at all.")
+                        f"and {latest_year}.")
         else:
             cross["A"] = (round(y0 + fast), None)
             out["A"] = (f"Extending the trend gives no date: the doubling time has not fallen over the windows since {clean[0]['date'].year}. "
@@ -1237,7 +1311,7 @@ def copy_data():
             f'Free to reuse with credit (<a href="LICENSE-DATA.txt">the license</a>). Please credit as: <cite>AGI Zeitgeist Tracker</cite>, by <a href="https://johnandrewfredrickson.com/" rel="author">John Andrew Fredrickson</a>, a Sentient Horizons project, <a href=\"https://agizeitgeist.com/\">agizeitgeist.com</a>. How to cite a version is on <a href="/about/#cite">the About page</a>.</p>'
             f'<h2>The main tables</h2><ul>{"".join(li(f, main[f.relative_to(out).as_posix()]) for f in first)}</ul>'
             f'<h2>Working files</h2><p>The rest are working files: the forum posts and how each of three AI systems sorted them in each trial run, '
-            f'and the samples used to double-check the sorting of statements. They are kept so that every step can be checked; the plain account of how each part of the site is made is on <a href="/method/">the How it works pages</a>.</p>'
+            f'and the samples used to double-check the sorting of statements, and in <code>epoch-eci/</code> the dated copies of Epoch AI\'s capabilities index that the pace part is scored from (Epoch AI, <a href="https://epoch.ai/benchmarks">Capabilities &amp; benchmarking</a>, under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>). They are kept so that every step can be checked; the plain account of how each part of the site is made is on <a href="/method/">the How it works pages</a>.</p>'
             f'<ul>{"".join(li(f) for f in rest)}</ul></div>')
     (out / "index.html").write_text(shell(f"Download the data | {SITE_TITLE}", "Every CSV table behind the AGI Zeitgeist Tracker, under CC BY 4.0.", body,
                                           pacific_today().isoformat(), git_commit(), canonical_path="/data/", eyebrow="Data", h1="Download the data"), encoding="utf-8")
@@ -1484,13 +1558,13 @@ def claims_page(sc, claims, built, commit):
 
 # ----------------------------------------------------------------------------- html
 # The plain name of what each amendment a news post names is about, for the line under the post.
-RECORD_NAMES = {"A24": "what replaces METR's measure", "A25": "how the headline is worked out",
+RECORD_NAMES = {"A24": "what replaces METR's measure", "A52": "how the pace part is measured now", "A25": "how the headline is worked out",
                 "A26": "why statements about today's systems are always kept",
                 "A27": "how the ledger works", "A28": "how the panel's statements are sorted",
                 "A29": "how tips are taken in", "A30": "who the ledger covers", "A31": "what the ledger is for"}
 # Where each of those links: the part of a method page that gives the rule as it stands. An amendment with no
 # page of its own links its entry in the changelog, which stays in the repository (2026-12-11).
-RECORD_PAGES = {"A24": "/method/singularity-test/#if-a-measure-stops", "A25": "/method/singularity-test/#how-far-along-each-part-is",
+RECORD_PAGES = {"A24": "/method/singularity-test/#if-a-measure-stops", "A52": "/method/singularity-test/#if-a-measure-stops", "A25": "/method/singularity-test/#how-far-along-each-part-is",
                 "A26": "/method/keeping-current/#busy-years", "A27": "/method/leaders/",
                 "A28": "/method/statements/#how-each-statement-is-sorted", "A29": "/method/keeping-current/#statements-i-send-in",
                 "A30": "/method/leaders/#whose-predictions", "A31": "/method/leaders/"}
@@ -1603,7 +1677,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
               "mark crossed, under persistence test": "Crossing now.", "entered": "Yes."}[sc["status"]]
     conds = [
         ("A", "AI is getting better faster and faster", A.get("gauge"),
-         f"How long a job the best AI can do by itself has been doubling every {A['reading']:.0f} days. It would count at {A['t_star']:.0f} days and still speeding up."),
+         f"How long a job the best AI can do by itself has been doubling every {A['reading']:.0f} days, by Epoch AI's index read on METR's scale. It would count at {A['t_star']:.0f} days and still speeding up."),
         ("B", "Nobody can predict AI progress any more", None,
          "Cannot be scored yet: that needs a record of old predictions set against what actually happened, and it has not been built."),
         ("C", "AI now does most of the work of improving AI", C.get("gauge"),
@@ -1673,9 +1747,9 @@ def rail(sc, built, commit):
 </aside>"""
 
 
-def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, commit, robots=()):
-    frontier = [p for p in a_pts if p["frontier"]]
-    latest = frontier[-1]
+def build_html(a_pts, a_series, a_extra, b_pts, b_steps, mani, c_pts, d_pts, sc, built, commit, robots=()):
+    eci = a_extra["eci"]
+    latest = eci[-1]
     last_step = b_steps[-1]
     A, B, C, D = sc["A"], sc["B"], sc["C"], sc["D"]
     lead = C["row"]
@@ -1685,7 +1759,32 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
                f"{p['lo']/60:.1f} to {p['hi']/60:.1f} h" if p["hi"] >= 60 else f"{p['lo']:.1f} to {p['hi']:.1f} min",
                "yes" if p["frontier"] else "", "past 16 h" if p["over16"] else "",
                link(p["url"], p["id"])] for p in a_pts]
-    dt_rows = [[s["date"].isoformat(), f"{s['days']:.0f}", s["n"], "yes" if s["over16"] else ""] for s in a_series]
+    dt_rows = [[s["date"].isoformat(), "METR" if s["source"] == "METR" else "Epoch's index", f"{s['days']:.0f}", s["n"],
+                "yes" if s["over16"] else "", "yes" if s["scored"] else ""]
+               for s in sorted(a_extra["metr_series"] + a_extra["eci_series"], key=lambda s: (s["date"], s["source"]))]
+    eci_rows = [[q["date"].isoformat(), esc(q["name"]), f"{q['value']:.1f}", f"{q['minutes'] / 60:.1f} h" if q["minutes"] >= 60 else f"{q['minutes']:.1f} min",
+                 link(q["url"], q["id"])] for q in eci]
+    chk_rows = [[c["date"].isoformat(), esc(c["name"]), f"{c['value'] / 60:.1f} h" if c["value"] >= 60 else f"{c['value']:.1f} min",
+                 f"{c['lo'] / 60:,.0f} to {c['hi'] / 60:,.0f} h" if c["lo"] >= 60 else f"{c['lo']:.0f} min to {c['hi'] / 60:,.0f} h",
+                 "yes" if c["frontier"] else "", link(c["url"], c["id"])] for c in a_extra["check"]]
+    # The overlap at the join, and METR's pooled-task fit set beside the index over the same stretch.
+    join = a_extra["join"]
+    at_join_m = [w for w in a_extra["metr_series"] if w["date"] <= join and not w["over16"]][-1]
+    at_join_e = [w for w in a_extra["eci_series"] if w["date"] <= join][-1]
+    cf = a_extra["check_fit"]
+    check_text = ""
+    if cf:
+        span = [q for q in eci if cf["frm"] <= q["date"] <= cf["to"]]
+        xs = [year_frac(q["date"]) for q in span]; ys = [q["value"] for q in span]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        same_span = 365.25 * a_extra["ppd"] / (sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs))
+        top = max((c for c in a_extra["check"] if c["frontier"]), key=lambda c: c["value"])
+        check_text = (f'<p><strong>A check, not scored.</strong> On November 20th, 2026, METR published <a href="{esc(cf["url"])}">a harder set of 36 tasks</a>, '
+                      f'scored together with its old ones. On the two sets pooled, METR finds the job length doubled about every {cf["days"]:.0f} days between '
+                      f'{text_date(cf["frm"].isoformat())} and {text_date(cf["to"].isoformat())} (its likely range is {cf["lo"]:.0f} to {cf["hi"]:.0f} days); over the same '
+                      f'stretch, the index gives {same_span:.0f} days. The best system METR measured on the pooled tasks, {esc(top["name"])}, gets right half the time a job of '
+                      f'about {top["value"] / 60:.0f} hours, with a likely range of {top["lo"] / 60:.0f} to {top["hi"] / 60:,.0f} hours. METR gives one figure for the whole stretch, '
+                      f'not one for each year, so it cannot be scored the way this part is; it is shown so that a disagreement between METR\'s newer measure and the index would be seen.</p>')
     b_rows = [[p["date"].isoformat(), int(p["m"]), f"{p['remaining']:.1f}", link(p["url"], p["id"])] for p in b_pts]
     step_rows = [[f"{s['frm']['date'].year} to {s['to']['date'].year}", f"{s['years']:.1f}", f"{s['change']:+.1f}", f"{s['pull_in']:+.1f}"] for s in b_steps]
     mani_rows = [[r["date"], f"{float(r['value'])*100:.0f}%", link(market_page(r["source_url"]), r["aggregate_id"])] for r in mani]
@@ -1769,12 +1868,20 @@ def build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, c
 
 <h3 id="leg-a">A. Is AI getting better faster and faster?</h3>
 <p><em>The idea, from the inventor Ray Kurzweil: AI gets better faster and faster, so the time it takes to double is itself shrinking.</em></p>
-<p>The measure is how long a job the best AI can finish on its own. METR, a research group that tests AI systems, gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. Most tests of AI are maxed out within a year or two; this one keeps rising, which is why it was chosen. That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))} Since September 2026 METR has stopped updating this series, and its tests cannot measure past 16 hours, which the best system has already passed, so the question of what replaces it is open. I have asked METR whether it plans a successor to the series (<a href="{amendment_url('A24')}">the note in the changelog</a>). On November 20th, 2026, METR published <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">a harder set of tasks</a>, scored together with the old ones, and whether this part follows it is still to be decided. If the source is replaced, the replacement has to run alongside the old one, with the overlap published, before it counts here, and the switch is a dated entry in the changelog; that was <a href="/method/singularity-test/#if-a-measure-stops">written into the rules</a> before the series stopped, so a swap cannot move the line.</p>
-<figure class="fig"><a href="leg-a-time-horizon.png" title="Open the chart full size"><img src="leg-a-time-horizon.png" alt="The longest programming job each AI system gets right half the time, from 2019 to 2026, and how many days that length took to double"></a>
-<figcaption>Filled dots were the best system on the day they came out; hollow dots were not. METR says its tests cannot measure reliably beyond 16 hours, so a year that includes such a reading is drawn hollow in the lower chart and not scored. The latest best system is {esc(latest['name'])}, at {latest['value']/60:.0f} hours, {latest['date'].strftime('%B %Y')}. The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
-<details><summary>Every system measured ({len(a_pts)}) and every twelve-month window</summary>
+<p>The measure is how long a job the best AI can finish on its own, counted in the time a skilled person needs for the same job. It first came from METR, a research group that tests AI systems: METR gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. In September 2026 METR stopped updating that series, and its jobs could not measure past 16 hours, a length the best system had already passed. So since December 20th, 2026, this part has been scored from the <a href="https://epoch.ai/eci">Epoch Capabilities Index</a>, a score that <a href="https://epoch.ai/">Epoch AI</a>, a research group that collects data on AI, works out for each new system from its results on many tests at once. The index has no top to its scale. For the {a_extra['conversion_systems']} systems measured by both, every {a_extra['ppd']:g} points on the index went with one doubling of METR's job length, and that line, fixed on the day of the switch and never refitted, puts the index on METR's scale. Where both give a figure they agree: over the year to {text_date(at_join_e['date'].isoformat())} the index gives a doubling every {at_join_e['days']:.0f} days, and METR, over the year to {text_date(at_join_m['date'].isoformat())}, {at_join_m['days']:.0f} days. After that the figures are test scores translated into job length, not jobs anyone timed. <a href="{amendment_url('A52')}">The switch</a> follows the rule for replacing a measure that was <a href="/method/singularity-test/#if-a-measure-stops">written before the series stopped</a>: the replacement ran alongside the old measure, the stretch where both run is published, and the change is a dated entry in the changelog, so a swap cannot move the line.</p>
+<p>That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))}</p>
+{check_text}
+<figure class="fig"><a href="leg-a-time-horizon.png" title="Open the chart full size"><img src="leg-a-time-horizon.png" alt="The longest programming job the best AI system gets right half the time, from 2019 to 2026, measured by METR and estimated from Epoch's index, and how many days that length took to double"></a>
+<figcaption>Blue: METR's measurements; filled dots were the best system on the day they came out, hollow dots were not. Orange: Epoch's index for the best system at the time, put on METR's scale. Green: METR's harder pooled tasks, a check. In the lower chart the filled points are the ones scored, METR's up to {text_date(join.isoformat())} and the index's after it; the hollow ones are shown for the stretch where both run, or include a METR reading past 16 hours, which METR says its tasks cannot measure reliably. The latest best system on the index is {esc(latest['name'])}, {latest['date'].strftime('%B %Y')}, which the line puts at a job of about {latest['minutes']/60:.0f} hours. The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
+<details><summary>Every system measured, and every twelve-month window</summary>
+<p>METR's measurements ({len(a_pts)} systems):</p>
 {table(["came out", "system", "longest job it gets right half the time", "likely range", "best at the time", "", "source"], a_rows)}
-{table(["window ends", "days to double", "systems in the window", "includes a reading past 16 hours"], dt_rows)}
+<p>Epoch's index, the best system at the time ({len(eci)} systems), from Epoch AI under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>:</p>
+{table(["came out", "system", "index", "on METR's scale", "source"], eci_rows)}
+<p>Every twelve-month window:</p>
+{table(["window ends", "from", "days to double", "systems in the window", "includes a METR reading past 16 hours", "scored"], dt_rows)}
+<p>METR's harder pooled tasks, a check, not scored:</p>
+{table(["came out", "system", "longest job it gets right half the time", "likely range", "best at the time", "source"], chk_rows)}
 </details>
 
 <h3 id="leg-b">B. Has AI become impossible to predict?</h3>
@@ -1945,7 +2052,7 @@ def main():
     SITE.mkdir(exist_ok=True)
     world = read("world_measures.csv")
     aggregates = read("aggregates.csv")
-    a_pts, a_series = leg_a(world)
+    a_pts, a_series, a_extra = leg_a(world)
     b_pts, b_steps, mani = leg_b(aggregates)
     c_pts = leg_c(world)
     d_pts = leg_d(world)
@@ -1955,9 +2062,10 @@ def main():
     built = pacific_today().isoformat()
     claims = load_claims()
     globals()["_CLAIMS"] = claims_page(sc, claims, built, git_commit())
-    (SITE / "index.html").write_text(build_html(a_pts, a_series, b_pts, b_steps, mani, c_pts, d_pts, sc, built, git_commit(), leg_d_context(world)), encoding="utf-8")
+    (SITE / "index.html").write_text(build_html(a_pts, a_series, a_extra, b_pts, b_steps, mani, c_pts, d_pts, sc, built, git_commit(), leg_d_context(world)), encoding="utf-8")
     last_reading = max((p.stem for p in (ROOT / "data" / "readings").glob("*.json")), default=None)
-    newest_measurement = max((r["date"] for r in world if r["speaker_id"] in ("metr", "anthropic_institute", "world_bank") and r["aggregate_id"] != "metr-th11-doubling-all"), default=None)
+    newest_measurement = max((r["date"] for r in world if r["speaker_id"] in ("metr", "epoch_ai", "anthropic_institute", "world_bank") and r["aggregate_id"] != "metr-th11-doubling-all"
+                              and not r["aggregate_id"].startswith("metr-th2-pooled-")), default=None)
     headline = {"headline_question": HEADLINE_QUESTION, "headline": sc["headline"], "headline_label": sc["headline_label"], "crossing_sentence": ytl["_sentence"],
                 "verdict": "Not yet." if sc["status"] == "not entered" else sc["status"], "status": sc["status"],
                 "average_share": round(sc["average_share"], 3), "progress": round(sc["progress"], 3), "bottleneck": sc["bottleneck"],
@@ -1985,7 +2093,7 @@ def main():
     about_page(sc, built, git_commit())
     n_pages = write_sitemap()
     print(f"site/sitemap.xml: {n_pages} pages")
-    print(f"site/index.html built: {len(a_pts)} time-horizon readings, {len(a_series)} doubling-time windows, "
+    print(f"site/index.html built: {len(a_pts)} time-horizon readings, {len(a_extra['eci'])} index systems, {len(a_series)} scored doubling-time windows, "
           f"{len(b_pts)} survey points, {len(c_pts)} self-reports, {len(d_pts)} years of world growth; "
           f"status {sc['status']!r}, progress {'<= ' if sc['progress_is_upper_bound'] else ''}{sc['progress']:.2f} "
           f"(A {sc['A']['gauge']:.2f}, B none, C {sc['C']['gauge']:.2f}, D {sc['D']['gauge']:.2f}); {n_docs} method pages rendered, {n_news} news posts, {n_data} data files copied; "
