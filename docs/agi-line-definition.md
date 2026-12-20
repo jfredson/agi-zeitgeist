@@ -1,7 +1,7 @@
 # A measurable line for AGI
 
-**Status: adopted 2026-12-17 (amendment A51 in `docs/amendments.md`); proposed 2026-12-13. Nothing
-about the line is drawn on the site yet; showing it there is a separate change.**
+**Status: adopted 2026-12-17 (amendment A51 in `docs/amendments.md`); proposed 2026-12-13. Shown
+on the site since 2026-12-20 at /method/agi-line/ (source `pages/agi-line.md`), on John's word.**
 The frozen values are in `docs/agi-line-thresholds.json`. Changing any of them is an amendment
 entry, never a quiet edit.
 
@@ -155,5 +155,7 @@ wrong, and the record will say so.
   and $29,500 (GPT-6.2 Astra). It is not clear which limit, if any, ARC applies to ARC-AGI-3, so no
   cost limit was frozen when the line was adopted on 2026-12-17, and the cost of each counted run is recorded beside its score. A limit
   would change which results count.
-- **Where it shows on the site.** Nothing is drawn on agizeitgeist.com by this document. A page or
-  panel for the line is a separate change.
+- **Where it shows on the site.** Since 2026-12-20, on the page /method/agi-line/, written for
+  visitors from this document, with a link from the singularity test's page. No panel on the home
+  page yet. The reading on that page was taken 2026-12-20: GPT-6.3 Astra at 83.0% on the Standard
+  setup (cost $22.1K, dated 2026-12-11 on the leaderboard), below the line.

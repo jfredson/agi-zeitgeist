@@ -1,5 +1,5 @@
 {
-  "_what": "Frozen values for the AGI line (docs/agi-line-definition.md). Adopted 2026-12-17 under amendment A51 (proposed 2026-12-13 as A44). Nothing reads this file yet. Changing any value is an amendment entry in docs/amendments.md.",
+  "_what": "Frozen values for the AGI line (docs/agi-line-definition.md). Adopted 2026-12-17 under amendment A51 (proposed 2026-12-13 as A44). Shown on the site at /method/agi-line/ since 2026-12-20; no script reads this file yet. Changing any value is an amendment entry in docs/amendments.md.",
   "proposed": "2026-12-13",
   "adopted": "2026-12-17",
   "decided_by": "mixed",
@@ -21,6 +21,13 @@
       "score_percent": 81.2,
       "cost_usd": 21900,
       "status": "below the line"
+    },
+    "reading_2026_12_20": {
+      "best_system": "GPT-6.3 Astra",
+      "score_percent": 83.0,
+      "cost_usd": 22100,
+      "status": "below the line",
+      "note": "Read from arcprize.org/leaderboard on 2026-12-20; the leaderboard dates the result 2026-12-11. A filed reading, not a change to any frozen value."
     }
   },
   "integration": {
