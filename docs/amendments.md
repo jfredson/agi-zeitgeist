@@ -2208,8 +2208,9 @@ It follows A52, my ruling of the same day on the pace part.
 ### A53. The method and the README open with the question in my account; the whether, when, now story is set aside
 
 Applies to: `docs/methodology-v2.md` (the status line; sections 0 and 1 rewritten; sections 5, 6
-and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12) and `README.md` (the opening, and two rows
-of the table of files).
+and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12) `README.md` (the opening, and two rows
+of the table of files), and `scripts/site.py` (one paragraph of the home page and the opening of the
+About page).
 
 Was:
 
@@ -2247,8 +2248,9 @@ never started, so the tests could not have been run as written. Set aside rather
 because "planned" would promise work nothing is scheduled to do; I ruled "Drop it". Setting the story aside is not a finding that it is false: the tests were never run.
 
 Not changed: the panel, the codes, every row, everything scored, the singularity test and its
-frozen values, the AGI line, the claims ledger and the site's pages. Two passages of the site
-still frame the project around the whether, when, now story and are left for a later change,
-because the file that builds them is being edited by another session: the home page's question
-"Has the argument moved", and the draft opening of the About page, which was written before my
-account.
+frozen values, the AGI line and the claims ledger. Two passages of the site, built by
+`scripts/site.py`, are brought in line with the three answers above, after A52 merged: the home
+page's question "Has the argument moved", which becomes what each voice has said and how both have
+moved, with public opinion read through the polls and surveys beside them; and the opening of the
+About page, which I edited and approved on 2026-10-21 and which now opens with the question in three
+framings and the two ways in, keeping its other sentences.
