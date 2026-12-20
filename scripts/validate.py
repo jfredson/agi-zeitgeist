@@ -452,6 +452,15 @@ def check_aggregates(rows, speakers, f="aggregates.csv"):
             err(f, i, "a robots row's notes must begin 'kind: outside.', 'kind: customer.' or 'kind: maker.' (amendment A33)")
         if r["unit"] == "robots" and f != "world_measures.csv":
             err(f, i, "robots rows belong in world_measures.csv only (amendment A33)")
+        # A52: the pace part reads each index row's system and file from its notes (scripts/site.py, leg_a).
+        if r["aggregate_id"].startswith("epoch-eci-"):
+            m = re.search(r"Epoch's file of (\d{4}-\d{2}-\d{2}) \(data/epoch-eci/eci-scores-\1\.csv\)", r["notes"])
+            if f != "world_measures.csv" or r["speaker_id"] != "epoch_ai" or r["unit"] != "index":
+                err(f, i, "an epoch-eci row belongs in world_measures.csv, speaker epoch_ai, unit index (amendment A52)")
+            if not r["notes"].startswith("System in the file: ") or not m:
+                err(f, i, "an epoch-eci row's notes must begin 'System in the file: ' and name \"Epoch's file of <date> (data/epoch-eci/eci-scores-<date>.csv)\" (amendment A52)")
+            elif not (DATA / "epoch-eci" / f"eci-scores-{m.group(1)}.csv").exists():
+                err(f, i, f"the dated copy data/epoch-eci/eci-scores-{m.group(1)}.csv is missing (amendment A52)")
 
 
 def check_events(rows):

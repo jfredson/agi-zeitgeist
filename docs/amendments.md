@@ -530,7 +530,8 @@ asking what METR is).
 
 ### A24. Successor to the leg A anchor: question opened, nothing changed yet
 
-Status: **open.** No frozen value changes with this entry. `docs/singularity-entry-thresholds.json`
+Status: **closed on 2026-12-20 by A52**, which switches the pace part to Epoch AI's Capabilities Index. What
+follows is the entry as written. Status when written: **open.** No frozen value changes with this entry. `docs/singularity-entry-thresholds.json`
 is untouched; leg A keeps scoring from the METR rows already in `data/world_measures.csv`
 under the rules as written (windows holding a reading past 16 hours are not scored).
 
@@ -2068,3 +2069,119 @@ reader: the build's version code at the foot of every page, the line "Its date h
 each prediction whose year is still ahead, and the note that a verdict was decided when its
 prediction was entered. Dates on the claims page are spelled out in words, as on the rest of the
 site, and the survey steps on the home page are labeled by year. The record files keep all of it.
+
+## 2026-12-20: the pace part is scored from Epoch AI's Capabilities Index, put on METR's scale
+
+Decided by: mixed. A working session wrote three options and recommended the first: switch the pace part to
+the Epoch Capabilities Index, switch it to METR's new pooled set of tasks, or leave it frozen at METR's last
+scorable figure (43%). I chose the first on 2026-12-20, in my words: "Switch to Epoch". The options rest on
+the proposal of 2026-11-11 (`docs/leg-a-successor-proposal-2026-11-11.md`, written under A24). How the line
+was fitted again, the shape of the rows and the check shown beside the part are the session's calls, set out
+below. I chose on the proposal's figures (about 59% for the pace part and 37% for the headline); the session
+was told to stop and come back to me if the figures redone on the day of the switch differed from 59% by more
+than ten points. They differ by five.
+
+### A52. The pace part switches to the Epoch Capabilities Index; A24 is closed
+
+Applies to: `docs/singularity-entry-thresholds.json` (`leg_a`), `data/world_measures.csv` (new rows
+`epoch-eci-*` and `metr-th2-pooled-*`), `data/speakers.csv` (Epoch AI added, as a source and not a person on
+the panel), `data/epoch-eci/`, `scripts/site.py` and the new `scripts/epoch_eci.py`, section 2 of
+`docs/singularity-entry-definition.md`, and the weekly reading's instructions.
+
+Was: the pace part (part A) was scored only from METR's measurements of how long a programming job the best
+AI system gets right half the time (Time Horizon 1.1). METR stopped updating that series on 2026-09-08, and its
+tasks cannot measure past 16 hours, which the best system passed in April 2026. Every twelve-month window
+since then holds a reading past 16 hours, so the part has shown the same figure since the window ending
+2026-02-05: a doubling every 120.8 days, 43% of the way. A24 asked what replaces the series.
+
+Now:
+
+1. **The measure.** From 2026-12-20 the pace part is scored from the
+   [Epoch Capabilities Index](https://epoch.ai/eci), which [Epoch AI](https://epoch.ai/) works out for each AI
+   system from its results on many tests at once. The index has no top to its scale. The best system on the
+   index on the day it came out is the one that counts, as with METR's series.
+2. **The tie to METR's scale.** The index is not a job length, so it is put on METR's scale by a straight
+   line. Twenty systems have both a METR job length and an index score, from GPT-4 (March 2023) to GPT-5.4
+   (March 2026). Fitting the logarithm (base 2) of METR's job length against the index over those twenty, by
+   least squares, gives 4.7541 points of index per doubling of the job length, and the line accounts for 98%
+   of the spread. That is rounded to **4.75 points a doubling** and frozen. It is never refitted; only a
+   later dated amendment can change it. Only the slope enters the score: a doubling time in days is
+   365.25 × 4.75 divided by the index points gained a year. The line's starting point (an index of 114.13
+   for a one-minute job) only places the index on the chart. The proposal of 2026-11-11 fitted 4.74 on
+   Epoch's file of that day; the line was fitted again on the day of the switch, as the proposal said it
+   would be, on Epoch's file of 2026-12-20.
+3. **The overlap.** METR gives eleven scorable yearly doubling times. Set beside each, the index's figure
+   for the year ending most recently before it runs from 27% quicker than METR's to 20% slower, and averages
+   113.5 days against METR's 121.8. The two come closest at the join: over the year to 2025-12-11 the index
+   gives a doubling every 120.0 days, and METR, over the year to 2026-02-05, two months later, 120.8. They do
+   not agree year by year: for the same year to 2025-12-11, METR gave 139.2. Both use the frozen 4.75; the
+   workings record the unrounded fit too. The pictures and tables are in `docs/leg-a-switch-2026-12-20/` (the twenty
+   shared systems, every window of the index, the fitted line), beside the proposal's own of 2026-11-11 in
+   `docs/leg-a-successor-2026-11-11/`.
+4. **Where METR stops and the index starts.** Windows ending on or before 2026-02-05, METR's last scorable
+   window, stay scored on METR's measurements. Every window ending after it is scored on the index. The rule
+   that leaves a window unscored when it holds a reading past 16 hours applies to METR's windows only.
+5. **The reading on the day of the switch.** Over the year to 2026-12-11 (nine best-at-the-time systems, the
+   newest GPT-6.3 Astra), the index rose 16.8 points, a doubling every 103.5 days: **54% of the way** (it was
+   43%). The rule's second condition, that the doubling time got quicker in each of the last windows, is not
+   met (102.2, 102.0, then 103.5 days). The headline, the average share of the way over the parts that can
+   be measured, goes from 32% to **35%** (pace 54%, the AI-research share 52%, the economy 0%). The economy is
+   still the slowest part, and the answer is still "Not yet". The on-current-trends year for the pace part
+   moves from between 2028 and 2048 to between 2029 and 2039. That range rests on very little. Its far end
+   comes from a trend fitted over every scored yearly figure since 2024, which is now METR's figures up to
+   2026-02-05 followed by the index's, and it falls about 9 percent a year. Fitted over the index's figures
+   alone, the same trend gives anywhere from about 5 to about 80 years to the line, depending on which
+   early-2024 figure it starts from, and started later in 2024, no fall at all, so the line is never reached. The method of A25 is not changed here; the sentence is printed with
+   that caution for me to weigh.
+6. **Why 54% and not the proposal's 59%.** Two things changed between Epoch's files of 2026-11-11 and
+   2026-12-20. Epoch revised Claude Fable 5.2 down from 174.24 to 172.51, and a newer system, GPT-6.3 Astra
+   (174.70, 2026-12-11), now ends the latest window. Under the old file the latest window ended with
+   Fable 5.2's higher score, published two days after the system came out.
+7. **Revisions, rows and dated copies.** Epoch works its whole index out again as results arrive, so past
+   values move. Each time the weekly reading runs, `scripts/epoch_eci.py fetch` keeps a dated copy of Epoch's
+   table in `data/epoch-eci/` and appends to `data/world_measures.csv` a row for each new best-at-the-time
+   system, and a revision row (`-rev-` and the date) when a recorded system's value has moved by half a point
+   or more, about a tenth of a doubling. Rows are never edited; the site reads each system's latest row. Over
+   the six weeks from 2026-11-11, 2 of the 24 best-at-the-time systems moved by that much. Every recorded
+   system is checked, not only those still best at the time; a recorded system that drops out of Epoch's file,
+   or whose release date changes, gets no row and is flagged for me.
+8. **A check beside it, never scored.** METR's report of 2026-11-20
+   ([METR's capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)) adds a harder set
+   of 36 tasks, TH2, and fits job lengths over the old and new tasks pooled. On the pooled tasks METR finds a
+   doubling about every 110 days between May 2024 and September 2026 (its 95% range 63 to 150 days), and puts
+   its best system, GPT-6 Astra, at about 40 hours (13 to 2,645 hours). Those figures are recorded as
+   `metr-th2-pooled-*` rows and shown beside the part. They are not scored, because METR gives one fit over
+   the whole stretch rather than a figure for each year, and because a system's job length on the pooled
+   tasks is lower than on the old tasks, so the two are not on one scale. Over the same stretch the index
+   gives 104 days. METR's [time-horizons page](https://metr.org/time-horizons/) is still marked as no longer
+   actively updated.
+9. **The weekly reading while I am away.** A reading appends the index's rows on its own, but under the rule
+   for while I am away (`timeassembler/docs/away-mode.md`) a reading never changes a headline number. So if the
+   rows a reading appends would change the headline (the rounded share of the way on the home page) or an
+   on-current-trends year, the reading is pushed to its own branch instead of to `main`, and waits for me.
+
+The choice was not blind. The rule of A19 meant the line and the starting point could not be moved to suit a
+new measure, and they were not. But the choice among the options was made with the proposal's figures in view:
+the index read higher than METR's frozen figure.
+
+Why: the part had stopped moving. A figure ten months old says less every month, and leaving it frozen would
+have kept the headline on a reading that can no longer change. The index is the one candidate that can fill
+the part's formula without changing its line (30.44 days) or its starting point (187.8 days), both of which
+stay as they were. It is published by a group independent of the companies whose systems it scores, it can
+be downloaded and checked, and it is kept current.
+
+What the switch does not meet: the rule of 2026-10-08 (A19) said a replacement would be named *before* the
+old series stopped. That could not be met, because the series had already stopped when the first weekly
+reading noticed on 2026-10-16. The overlap was published (the proposal of 2026-11-11, and redone here) before
+the switch, and the switch is this entry.
+
+What to be careful of, also said on the page: the index's figures are test scores translated into job length
+through one fitted number, not jobs anyone timed. METR's results are one of the tests the index is worked out
+from, so the two are not fully independent. The proposal's other two candidates (MirrorCode and the Remote
+Labor Index) are not shown beside the part; METR's pooled tasks take that place as the check, being a job
+length published by the measure's original maker.
+
+Not changed: the line, the starting point, the twelve-month windows, the three-readings rule, the other three
+parts, and the backward test of 2026-10-09, which tried the rules on the past with a series of its own. The
+forecasts part (part B) is still defined on forecasts of METR's measure and is still not measurable; whether
+its definition follows this switch is a question for when its ledger is built.

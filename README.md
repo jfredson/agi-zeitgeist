@@ -32,7 +32,7 @@ summary, last written on 2026-10-19, had fallen seven weeks behind the record.)
 | `data/statements.csv` | one row per public statement, with a verbatim quote, link and codes |
 | `data/aggregates.csv` | survey results, prediction market readings and poll results |
 | `data/events.csv` | dated events (open letters, government actions, reports) for chart labels |
-| `data/world_measures.csv` | world measures, kept apart from belief: capability readings (METR time horizon), company self-reports of AI-done work, and world output growth (World Bank), for the singularity-entry definition |
+| `data/world_measures.csv` | world measures, kept apart from belief: capability readings (METR time horizon; Epoch AI's Capabilities Index, which scores the pace part from 2026-12-20, with dated copies of Epoch's table in `data/epoch-eci/`), company self-reports of AI-done work, and world output growth (World Bank), for the singularity-entry definition |
 | `data/search_log.csv` | every search run to build the record, and what it found; the weekly reading's searches carry ids starting `reading-` |
 | `data/readings/` | one file per run of the weekly reading (`YYYY-MM-DD.json`), never edited: what was searched, what was found, one verdict per source |
 | `data/claims/` | the claims ledger (amendments A27 and A30): one file per dated prediction by one of the industry's fifteen figureheads (twelve on the panel, three on the ledger-only list), with the words, the source, the test, the due year and the verdict; method in `docs/claims-ledger-method.md` |

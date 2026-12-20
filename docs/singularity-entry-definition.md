@@ -46,6 +46,14 @@ half the time, as published by METR. It is chosen because it has not saturated t
 benchmarks do. Successor rule: when it stops moving, a replacement measure is named before
 that happens, the overlap period is published, and the switch is an amendment.
 
+**From 2026-12-20 (amendment A52), leg A reads that measure through Epoch AI's Capabilities
+Index.** METR's series stopped updating on 2026-09-08. The index, one score per system worked
+out by Epoch AI from its results on many tests at once, is put on METR's scale by a straight
+line fitted over the 20 systems both measured and frozen that day: 4.75 index points per
+doubling of the job length (`index_points_per_doubling` in the thresholds file). Windows
+ending on or before 2026-02-05 stay scored on METR's own readings; every later window is
+scored on the index. Leg B is still defined on forecasts of METR's measure.
+
 Let C(t) be that measure at time t. The reference year for every leg is 2019.
 
 ### Leg A: pace is accelerating
@@ -55,9 +63,15 @@ twelve months with at least three frontier readings in it:
 
     T(t) = ln 2 / (slope of ln C over the trailing twelve months)
 
+Through the index (from 2026-12-20, amendment A52), with E the index of the best system at the
+time and k = 4.75 points per doubling, the same quantity is
+
+    T(t) = 365.25 × k / (slope of E over the trailing twelve months, in points a year) days
+
 A steady exponential has constant T. The singularity signature is T falling over time.
-Windows that include a reading past 16 hours are not scored, because METR treats estimates
-past 16 hours as beyond its task suite's reliable range and excludes them from its own fit.
+Windows that include a METR reading past 16 hours are not scored, because METR treats estimates
+past 16 hours as beyond its task suite's reliable range and excludes them from its own fit. The
+index has no such limit, so the rule applies to METR's windows only.
 
 - **Threshold:** T(t) at or below one month (30.44 days) and still falling over the last
   two windows.
@@ -73,6 +87,14 @@ it. The record's top frontier reading is already past the 16-hour bar, so this g
 have no scorable window. The successor rule applies: a replacement is to be named with an
 overlap period, by amendment. I have asked METR whether a successor suite is planned; until
 the switch is ruled, nothing here changes and the gauge is scored as written.
+
+**Ruled 2026-12-20 (amendment A52, my choice among options a working session wrote).** The
+leg switches to the Epoch Capabilities Index, put on METR's scale as above, and A24 is closed.
+METR never answered. The overlap is published in `docs/leg-a-switch-2026-12-20/` and in the
+proposal of 2026-11-11. On the day of the switch the leg reads a doubling every 103.5 days over
+the year to 2026-12-11, 54% of the way. METR's harder pooled tasks of 2026-11-20 (rows
+`metr-th2-pooled-*`) are shown beside the gauge as a check and never scored. The threshold
+(30.44 days) and T_ref (187.8 days) are unchanged.
 
 ### Leg B: forecasts have stopped working
 
