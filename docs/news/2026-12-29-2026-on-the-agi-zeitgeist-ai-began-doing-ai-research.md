@@ -1,7 +1,7 @@
 ---
 title: "2026 on the AGI Zeitgeist: AI began doing a real share of AI research, the economy did not move, and what 2027 could settle"
-date: 2026-12-20
-status: published
+date: 2026-12-29
+status: held
 kind: year-in-review
 summary: At one AI company, the share of research led by its own AI went from under 1 percent to 26 percent in six months, which moved one part of the AGI Zeitgeist's test for the singularity to 52 percent of the way to its line. Several leaders of the AI companies said that AGI, or the singularity, is already here or close, and by December some of them were asking for limits on AI improving itself. Forecasts for the world economy's growth in 2026 stayed at or below its usual pace of about 3.5 percent a year. In 2027 some of the boldest dates the industry's leaders have named come due.
 records: [A, C, D, A19, A25, A27, A30, A31, A32, A52, A53]
@@ -76,7 +76,7 @@ sources:
 
 In February 2026 the AI company [Anthropic](https://www.anthropic.com/) counted that its own AI was leading less than 1 percent of the work of building its next AI. By August the figure was 26 percent ([Anthropic's measurements](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The rise moved forward one part of a test I keep here on the AGI Zeitgeist for whether we are entering the [technological singularity](https://en.wikipedia.org/wiki/Technological_singularity): the part that asks whether AI is doing the work of building AI. The line that part has to cross is AI leading half of the research, so 26 percent puts it 52 percent of the way there ([where the test stands](/)). Yet in November the company's chief executive, [Dario Amodei](https://en.wikipedia.org/wiki/Dario_Amodei), wrote that AI "isn't yet capable" of building its own successor without people, and that Anthropic had put back the training of its next model by at least six weeks ([his essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)).
 
-The singularity is the point where AI takes over the work of improving AI, so each advance comes faster than the last, and what happens after can no longer be predicted from here. The test has four parts, each with a line (a level fixed in advance), and all four have to cross their lines and stay there for a year before I would say we are in it. Three of the four can be measured today. On December 20th, 2026, they stand 52, 54 and 0 percent of the way to their lines, which averages 35 percent across those three, and the answer to whether we are in the singularity is still "Not yet" ([where the test stands](/); [how each share is worked out](/method/singularity-test/#how-far-along-each-part-is)).
+The singularity is the point where AI takes over the work of improving AI, so each advance comes faster than the last, and what happens after can no longer be predicted from here. The test has four parts, each with a line (a level fixed in advance), and all four have to cross their lines and stay there for a year before I would say we are in it. Three of the four can be measured today. As of December 20th, 2026, they stand 52, 54 and 0 percent of the way to their lines, which averages 35 percent across those three, and the answer to whether we are in the singularity is still "Not yet" ([where the test stands](/); [how each share is worked out](/method/singularity-test/#how-far-along-each-part-is)).
 
 ## AI started doing the research
 
