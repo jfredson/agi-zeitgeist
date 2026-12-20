@@ -5,7 +5,7 @@ status: held
 kind: year-in-review
 summary: At one AI company, the share of research led by its own AI went from under 1 percent to 26 percent in six months, which moved one part of the AGI Zeitgeist's test for the singularity to 52 percent of the way to its line. Several leaders of the AI companies said that AGI, or the singularity, is already here or close, and by the end of the year some of them were asking for limits on AI improving itself. Forecasts for the world economy's growth in 2026 stayed near its usual pace. In 2027 some of the boldest dates the industry's leaders have named come due.
 records: [A, C, D, A19, A25, A27, A30, A31, A32]
-after: "Where the test stands: 32 percent of the way. Are we in the singularity? Not yet."
+after: "Where the test stands: 35 percent of the way. Are we in the singularity? Not yet."
 sources:
   - label: Anthropic, "Measurements for understanding the pace of AI development inside frontier labs"
     url: https://www.anthropic.com/institute/measuring-pace-of-ai-development
@@ -21,6 +21,10 @@ sources:
     url: https://metr.org/time-horizons/
   - label: METR, "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure", November 20th, 2026
     url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - label: Epoch AI, "Epoch Capabilities Index"
+    url: https://epoch.ai/eci
+  - label: How the singularity test works, the section on replacing a measure
+    url: https://agizeitgeist.com/method/singularity-test/#if-a-measure-stops
   - label: World Bank, world GDP growth (annual %)
     url: https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W
   - label: World Bank, Global Economic Prospects, June 2026
@@ -67,7 +71,7 @@ sources:
 
 In February 2026 the AI company [Anthropic](https://www.anthropic.com/) counted that its own AI was leading less than 1 percent of the work of building its next AI. By August the figure was 26 percent ([Anthropic's measurements](https://www.anthropic.com/institute/measuring-pace-of-ai-development)). The rise moved forward one part of a test I keep here on the AGI Zeitgeist for whether we are entering the [technological singularity](https://en.wikipedia.org/wiki/Technological_singularity): the part that asks whether AI is doing the work of building AI. The line that part has to cross is AI leading half of the research, so 26 percent puts it 52 percent of the way there ([where the test stands](/)). Yet in November the company's chief executive, [Dario Amodei](https://en.wikipedia.org/wiki/Dario_Amodei), wrote that AI "isn't yet capable" of building its own successor without people, and that Anthropic had put back the training of its next model by at least six weeks ([his essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)).
 
-The singularity is the point where AI takes over the work of improving AI, so each advance comes faster than the last, and what happens after can no longer be predicted from here. The test has four parts, each with a line (a level fixed in advance), and all four have to cross their lines and stay there for a year before I would say we are in it. Three of the four can be measured today. At the end of 2026 they stand 52, 43 and 0 percent of the way to their lines, which averages 32 percent across those three, and the answer to whether we are in the singularity is still "Not yet" ([where the test stands](/); [how each share is worked out](/method/singularity-test/#how-far-along-each-part-is)).
+The singularity is the point where AI takes over the work of improving AI, so each advance comes faster than the last, and what happens after can no longer be predicted from here. The test has four parts, each with a line (a level fixed in advance), and all four have to cross their lines and stay there for a year before I would say we are in it. Three of the four can be measured today. At the end of 2026 they stand 52, 54 and 0 percent of the way to their lines, which averages 35 percent across those three, and the answer to whether we are in the singularity is still "Not yet" ([where the test stands](/); [how each share is worked out](/method/singularity-test/#how-far-along-each-part-is)).
 
 ## AI started doing the research
 
@@ -77,11 +81,15 @@ In November an outside group published a partial check. [METR](https://metr.org/
 
 On December 10th Anthropic said much the same about itself. Its newest internal model, it wrote, crosses a line the company had set in advance for AI speeding up the research that builds AI. In the same report it said its AI cannot do that research alone: "This does not mean that we believe our models are capable of fully automating AI R&D—in fact, we believe this is not the case" ([Anthropic's update](https://www.anthropic.com/dec-2026-aird-risk-update)). Both reports measure how fast the research goes, not how much of it AI leads, so neither changes the 26 percent. They do make Anthropic's own count harder to wave away.
 
-## How fast AI improves: the measure stopped updating
+## How fast AI improves: a new measure took over
 
-Another part asks whether AI is getting better faster and faster. It is scored on METR's measure of how long a job, in a skilled person's time, the best AI can finish on its own half the time. In April 2026 the best system passed 16 hours, beyond which METR says its tasks cannot measure reliably, and in September METR stopped updating that record ([METR's page](https://metr.org/time-horizons/), [where the test stands](/)). Over the year to February 2026 the length of job doubled every 121 days. That is fast, but the line for this part is a doubling every 30 days, with the doubling still getting quicker, and 121 days is well short of it. I measure this part from 187.8 days, which is METR's own figure for the doubling time across 2019 to early 2026, down to the line at 30.4 days. The year's figure, 120.8 days before rounding, is 67 of those 157.4 days along, so the part stands 43 percent of the way to its line ([where the test stands](/)).
+Another part asks whether AI is getting better faster and faster. It was scored on METR's measure of how long a job, in a skilled person's time, the best AI can finish on its own half the time. In April 2026 the best system passed 16 hours, beyond which METR says its tasks cannot measure reliably, and in September METR stopped updating that record ([METR's page](https://metr.org/time-horizons/)). From then on the part could not move. Its last figure was a doubling every 121 days, over the year to February 2026.
 
-On November 20th METR published measurements that add a new, harder set of tasks, and on those the length of job is doubling roughly every 110 days ([METR's update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)). This part is not scored on them. It still holds the last figure from the record that stopped, which is why it has not moved since ([where the test stands](/)).
+So on December 20th I switched the part to the [Epoch Capabilities Index](https://epoch.ai/eci), a score that [Epoch AI](https://epoch.ai/), a research group that collects data on AI, works out for each new system from its results on many tests at once. The index is not a length of job, so a straight line puts it on METR's scale. For the 20 systems measured by both, every 4.75 points on the index went with one doubling of the length of job, and that number is now fixed and will not be refitted. Where both give a figure they agree: over the year to December 2025 the index gives a doubling every 120 days, and METR, over the year to February 2026, 121 days. The rule for replacing a measure was written before METR's stopped, so that a replacement could not be picked for where it would put the test ([how a measure is replaced](/method/singularity-test/#if-a-measure-stops)).
+
+On the index, over the year to December 11th, 2026, the length of job doubled every 104 days. That is fast, but the line for this part is a doubling every 30 days, with the doubling still getting quicker, and 104 days is well short of it. I measure this part from 187.8 days, which is METR's own figure for the doubling time across 2019 to early 2026, down to the line at 30.4 days. The year's figure, 103.5 days before rounding, is 84 of those 157.4 days along, so the part stands 54 percent of the way to its line, up from 43 percent under METR's last figure ([where the test stands](/)). The index's figures after February 2026 are test scores translated into a length of job, not jobs anyone timed.
+
+METR has not stopped measuring altogether. On November 20th it published measurements that add a new, harder set of tasks, and on those the length of job doubled roughly every 110 days between May 2024 and September 2026 ([METR's update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)). Over the same stretch the index gives 104 days. METR gives one figure for the whole stretch rather than one for each year, so the part is not scored on it, but it is shown beside the part as a check ([where the test stands](/)).
 
 ## The economy did not change gear
 
