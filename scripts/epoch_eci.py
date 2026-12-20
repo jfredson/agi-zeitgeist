@@ -14,12 +14,16 @@ What it appends to data/world_measures.csv, and never anything else (a row is ne
 
 - a row `epoch-eci-<system>` for every system that was the best on the index on the day it came out (the
   running best by release date, over every system in Epoch's file) and has no row yet;
-- a row `epoch-eci-<system>-rev-<date>` when Epoch's newer file gives a recorded system a value that differs
-  from its latest row by `revision_threshold_points` or more (half a point, about a tenth of a doubling). Epoch
-  works the whole index out again as new results arrive, so past values move a little; smaller moves are left.
+- a row `epoch-eci-<system>-rev-<date>` when Epoch's newer file gives any recorded system (best at the time or
+  no longer) a value that differs from its latest row by `revision_threshold_points` or more (half a point,
+  about a tenth of a doubling). Epoch works the whole index out again as new results arrive, so past values
+  move a little; smaller moves are left.
+
+A recorded system missing from the newer file, or with a changed release date, gets no row: the script names
+it, and the weekly reading flags it for John, because the site would otherwise keep the old value.
 
 The site reads each system's latest row (scripts/site.py, leg_a). Epoch publishes the data under the Creative
-Commons Attribution licence (CC BY 4.0): credit Epoch AI, 'Capabilities & benchmarking', epoch.ai/benchmarks.
+Commons Attribution license (CC BY 4.0): credit Epoch AI, 'Capabilities & benchmarking', epoch.ai/benchmarks.
 """
 
 import csv
@@ -80,7 +84,7 @@ def recorded():
             model = r["notes"].split("System in the file: ", 1)[1].split(". ", 1)[0]
             filed = re.search(r"Epoch's file of (\d{4}-\d{2}-\d{2})", r["notes"]).group(1)
             if model not in latest or filed > latest[model]["filed"]:
-                latest[model] = dict(id=r["aggregate_id"], value=float(r["value"]), filed=filed)
+                latest[model] = dict(id=r["aggregate_id"], value=float(r["value"]), filed=filed, date=r["date"])
     return latest
 
 
@@ -102,13 +106,24 @@ def plan(path):
     filed = re.search(r"(\d{4}-\d{2}-\d{2})", Path(path).name).group(1)
     have = recorded()
     tol = LEG_A["revision_threshold_points"]
-    new, revised = [], []
-    for s in running_best(read_file(path)):
+    rows = read_file(path)
+    by_model = {r["model"]: r for r in rows}
+    new, revised, problems = [], [], []
+    for s in running_best(rows):
         if s["model"] not in have:
             new.append(row_for(s, filed))
-        elif abs(s["value"] - have[s["model"]]["value"]) >= tol and filed > have[s["model"]]["filed"]:
-            revised.append(row_for(s, filed, have[s["model"]]))
-    return filed, new, revised
+    for model, h in sorted(have.items()):
+        s = by_model.get(model)
+        if filed <= h["filed"]:
+            continue
+        if s is None:
+            problems.append(f"{h['id']}: {model} is not in Epoch's file of {filed}")
+            continue
+        if s["date"] != h["date"]:
+            problems.append(f"{h['id']}: Epoch's file of {filed} gives {model} the release date {s['date']}, the record {h['date']}")
+        if abs(s["value"] - h["value"]) >= tol:
+            revised.append(row_for(s, filed, h))
+    return filed, new, revised, problems
 
 
 def append(rows):
@@ -133,14 +148,19 @@ def fetch():
         data = z.read(MEMBER)
     COPIES.mkdir(parents=True, exist_ok=True)
     out = COPIES / f"eci-scores-{pacific_today()}.csv"
+    if out.exists() and out.read_bytes() != data:
+        # Rows already cite this file by its date, so a different file of the same day is not written over.
+        sys.exit(f"{out.relative_to(ROOT)} already exists with different contents; nothing saved or appended")
     out.write_bytes(data)
     print(f"saved {out.relative_to(ROOT)} ({len(data):,} bytes)")
     return out
 
 
-def report(filed, new, revised, done):
+def report(filed, new, revised, problems, done):
     verb = "appended" if done else "would append"
     print(f"Epoch's file of {filed}: {verb} {len(new)} new and {len(revised)} revision rows")
+    for p in problems:
+        print(f"  FLAG      {p}")
     for r in new:
         print(f"  new       {r[0]}  {r[2]}  {r[4]}")
     for r in revised:
@@ -155,10 +175,10 @@ def main(argv):
         path = Path(argv[2]) if len(argv) > 2 else newest_copy()
     else:
         sys.exit(__doc__)
-    filed, new, revised = plan(path)
+    filed, new, revised, problems = plan(path)
     if cmd != "check":
         append(new + revised)
-    report(filed, new, revised, cmd != "check")
+    report(filed, new, revised, problems, cmd != "check")
 
 
 if __name__ == "__main__":

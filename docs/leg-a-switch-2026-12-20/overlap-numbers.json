@@ -13,32 +13,33 @@
     "points_per_doubling": 4.75,
     "r_squared": 0.976,
     "first": "2023-03-14",
-    "last": "2026-03-05"
+    "last": "2026-03-05",
+    "points_per_doubling_used": 4.75
   },
   "eci": {
     "frontier_systems": 24,
     "windows": 22,
     "overlap_windows": 10,
     "overlap_mean_days_metr": 121.8,
-    "overlap_mean_days_eci": 113.6,
-    "overlap_ratio_low": 0.74,
+    "overlap_mean_days_eci": 113.5,
+    "overlap_ratio_low": 0.73,
     "overlap_ratio_high": 1.2,
     "at_metr_last_window": {
       "metr_days": 120.8,
-      "eci_days": 120.1,
+      "eci_days": 120.0,
       "eci_window_end": "2025-12-11",
-      "eci_gauge": 0.43
+      "eci_gauge": 0.431
     },
     "latest_window": {
       "end": "2026-12-11",
       "system": "GPT-6.3 Astra",
-      "days": 103.6,
+      "days": 103.5,
       "points_per_year": 16.8,
       "systems": 9,
       "gauge": 0.535
     },
     "falling_last_three": false,
     "whole_span_points_per_year": 15.9,
-    "whole_span_days": 109.2
+    "whole_span_days": 109.1
   }
 }

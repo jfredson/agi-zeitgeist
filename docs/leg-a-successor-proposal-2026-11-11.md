@@ -108,7 +108,7 @@ The numbers in this section come from `scripts/leg_a_successor.py`, which reads 
 METR rows and dated copies of three files downloaded from
 [Epoch AI's data page](https://epoch.ai/benchmarks/use-this-data) on 2026-11-11. Epoch publishes
 them under the
-[Creative Commons Attribution licence](https://creativecommons.org/licenses/by/4.0/). The copies,
+[Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/). The copies,
 the tables and the pictures are in `docs/leg-a-successor-2026-11-11/`.
 
 | | Epoch Capabilities Index | MirrorCode | Remote Labor Index |

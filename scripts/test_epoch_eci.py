@@ -35,7 +35,7 @@ class EpochRows(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def run_update(self, path):
-        filed, new, revised = E.plan(path)
+        filed, new, revised, self.problems = E.plan(path)
         E.append(new + revised)
         return new, revised
 
@@ -61,6 +61,19 @@ class EpochRows(unittest.TestCase):
         self.run_update(epoch_file(self.tmp, "2026-12-20", [("A", 100.0, "2025-01-01")]))
         new, revised = self.run_update(epoch_file(self.tmp, "2026-11-11", [("A", 102.0, "2025-01-01")]))
         self.assertEqual((new, revised), ([], []))
+
+    def test_a_system_no_longer_best_is_still_revised(self):
+        self.run_update(epoch_file(self.tmp, "2026-12-20", [("A", 100.0, "2025-01-01"), ("C", 105.0, "2025-03-01")]))
+        new, revised = self.run_update(epoch_file(self.tmp, "2026-12-27", [("A", 106.0, "2025-01-01"), ("C", 104.0, "2025-03-01")]))
+        self.assertEqual(sorted(r[0] for r in revised), ["epoch-eci-a-rev-2026-12-27", "epoch-eci-c-rev-2026-12-27"])
+
+    def test_a_missing_system_is_named_and_nothing_is_appended_for_it(self):
+        self.run_update(epoch_file(self.tmp, "2026-12-20", [("A", 100.0, "2025-01-01")]))
+        new, revised = self.run_update(epoch_file(self.tmp, "2026-12-27", [("B", 99.0, "2025-02-01")]))
+        self.assertEqual([r[0] for r in new], ["epoch-eci-b"])
+        self.assertEqual(revised, [])
+        self.assertEqual(len(self.problems), 1)
+        self.assertIn("not in Epoch's file", self.problems[0])
 
     def test_rows_read_back_as_the_site_reads_them(self):
         self.run_update(epoch_file(self.tmp, "2026-12-20", [("Some Model 1.5", 100.0, "2025-01-01")]))

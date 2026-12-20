@@ -182,6 +182,11 @@ def main():
                                      points_per_doubling=round(points_per_doubling, 2), r_squared=round(r2, 3),
                                      first=min(b["date"] for b in both).isoformat(), last=max(b["date"] for b in both).isoformat())
     to_minutes = lambda e: 2 ** (icpt + slope * e)
+    fitted_ppd = points_per_doubling
+    if ECI_FILE.parent != OUT:
+        # The switch: the index's windows use the number as frozen (two places), so these workings match the site.
+        points_per_doubling = round(points_per_doubling, 2)
+        numbers["eci_conversion"]["points_per_doubling_used"] = points_per_doubling
 
     eci_frontier = running_best(eci)
     eci_series = trailing(eci_frontier, lambda q: q["value"], lambda s: 365.25 * points_per_doubling / s)
@@ -291,12 +296,12 @@ def main():
 
     if ECI_FILE.parent != OUT:
         # The switch: the line as fitted, and the starting point that goes with the slope rounded to two places.
-        frozen = round(points_per_doubling, 2)
+        frozen = points_per_doubling
         usable_e = [b["eci"] for b in usable]
         usable_l = [math.log2(b["value"]) for b in usable]
         at_one_minute = sum(usable_e) / len(usable_e) - frozen * sum(usable_l) / len(usable_l)
         (OUT / "frozen-line.json").write_text(json.dumps(dict(
-            epoch_file=str(ECI_FILE.relative_to(ROOT)), systems=len(usable), points_per_doubling_fitted=round(points_per_doubling, 4),
+            epoch_file=str(ECI_FILE.relative_to(ROOT)), systems=len(usable), points_per_doubling_fitted=round(fitted_ppd, 4),
             r_squared=round(r2, 4), index_points_per_doubling=frozen, index_at_one_minute=round(at_one_minute, 2)), indent=2) + "\n")
         (OUT / "overlap-numbers.json").write_text(json.dumps(numbers, indent=2) + "\n")
         print(json.dumps(numbers, indent=2))

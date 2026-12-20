@@ -55,9 +55,11 @@ Read each leg's named source, and only that source counts as a reading of the ga
      moved by half a point or more. It prints every id it appended: those are the item's
      `new_rows`, and the verdict is `new-row` if there are any, else `quiet` (the dated copy is
      kept either way; add it to the commit). Do not write or edit these rows by hand. If the
-     download fails or the file's columns have changed, the script stops with an error: the item
-     is `flagged` with the error, and nothing is appended. A revision that moves the leg's share
-     by five points or more is a line in the report (step 8), as for any row.
+     download fails, the file's columns have changed, or a different file of the same date is
+     already saved, the script stops with an error: the item is `flagged` with the error, and
+     nothing is appended. Each line the script prints as `FLAG` (a recorded system missing from
+     Epoch's file, or with a changed release date) is a `flagged` item for me, with the line in
+     `for_john`. Step 8 says what to do if these rows would change the headline.
    - *METR (a check, and the old series).* Fetch `https://metr.org/assets/benchmark_results_1_1.yaml`
      and compare the model keys under `results:` with the "Model key in the file" phrases in the
      notes of the `metr-th11-*` rows. A model in the file and not in the record is a `new-row`
@@ -278,6 +280,14 @@ The site rebuild recomputes the headline (the average share of the way with the 
 named, and the on-current-trends crossing sentence; amendment A25) from the rows, so nothing is
 written for them by hand. A new row that moves a leg's share by five points or more, or changes
 which leg is slowest, or changes a crossing year, is a line in the report.
+
+**The headline does not move without me (amendment A52, and the rule for while I am away,
+`timeassembler/docs/away-mode.md`).** Before committing, build the site twice and compare: run
+`python3 scripts/site.py` on `commit_before` (stash nothing; use `git worktree add` on a scratch path
+under the system's temporary folder, never under `.claude/worktrees/`), and on your working tree,
+and compare `headline` and `crossings` in the two `site/status.json` files. If either differs, the
+reading is pushed to `claude/reading-YYYY-MM-DD` and not to `main`, and the first line of the report
+says which figure would move, from what to what. If both are the same, push to `main` as below.
 
 One commit, one push:
 

@@ -107,7 +107,8 @@ as a reading of the gauge. Anything else about the leg is noted or flagged.
   from them. METR's results file (`https://metr.org/assets/benchmark_results_1_1.yaml`) is still
   compared with the record's `metr-th11-*` rows, and METR's pages are read for new figures; METR's
   pooled tasks of 2026-11-20 are a check beside the gauge, so new figures there are `noted`, and a
-  new METR series or a changed fit is `flagged`.
+  new METR series or a changed fit is `flagged`. A reading whose rows would change the headline or an
+  on-current-trends year goes to its own branch and waits for me (amendment A52; the prompt's step 8).
 - **Leg B, forecasts.** Unmeasured until the forecast ledger exists, so there is no row to
   append. The scanner searches for new forecast-versus-outcome material (a scored set of AI
   forecasts, a retrospective on a timeline prediction, a new reading of a consensus arrival

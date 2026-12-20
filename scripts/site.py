@@ -434,7 +434,7 @@ def score(th, a_series, c_pts, d_pts):
     return out
 
 
-def years_to_line(a_series, c_pts, d_pts, sc):
+def years_to_line(a_series, c_pts, d_pts, sc, a_all=None):
     """Years to each leg's line if its recent trend continued (amendment A25): per-leg
     sentences with their range for the panels, and the crossing years for the headline's
     on-current-trends sentence. The method is written in docs/amendments.md under A25."""
@@ -452,7 +452,9 @@ def years_to_line(a_series, c_pts, d_pts, sc):
         y0 = clean[-1]["date"].year + clean[-1]["date"].timetuple().tm_yday / 365.25
         # The latest year, said from the windows rather than written in (it read "has not fallen at all" until the
         # switch of 2026-12-20, amendment A52, which made it untrue).
-        year_ago = [w for w in clean if (clean[-1]["date"] - w["date"]).days >= 365]
+        # Compared within one source, so METR's figure is never set against the index's (review of 2026-12-20).
+        same = [w for w in (a_all or clean) if w.get("source") == clean[-1].get("source") and not w["over16"]]
+        year_ago = [w for w in same if (clean[-1]["date"] - w["date"]).days >= 365]
         if year_ago and year_ago[-1]["days"] > cur * 1.02:
             latest_year = f"over the latest year it went from {year_ago[-1]['days']:.0f} days to {cur:.0f}"
         elif year_ago:
@@ -1677,7 +1679,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
               "mark crossed, under persistence test": "Crossing now.", "entered": "Yes."}[sc["status"]]
     conds = [
         ("A", "AI is getting better faster and faster", A.get("gauge"),
-         f"How long a job the best AI can do by itself has been doubling every {A['reading']:.0f} days, by Epoch AI's index read on METR's scale. It would count at {A['t_star']:.0f} days and still speeding up."),
+         f"How long a job the best AI can do by itself has been doubling every {A['reading']:.0f} days, estimated from a score that Epoch AI, a research group, gives each new system. It would count at {A['t_star']:.0f} days and still speeding up."),
         ("B", "Nobody can predict AI progress any more", None,
          "Cannot be scored yet: that needs a record of old predictions set against what actually happened, and it has not been built."),
         ("C", "AI now does most of the work of improving AI", C.get("gauge"),
@@ -1771,6 +1773,10 @@ def build_html(a_pts, a_series, a_extra, b_pts, b_steps, mani, c_pts, d_pts, sc,
     join = a_extra["join"]
     at_join_m = [w for w in a_extra["metr_series"] if w["date"] <= join and not w["over16"]][-1]
     at_join_e = [w for w in a_extra["eci_series"] if w["date"] <= join][-1]
+    # Each scorable METR window beside the index window that ended most recently on or before it.
+    pairs = [(m, [e for e in a_extra["eci_series"] if e["date"] <= m["date"]][-1]) for m in a_extra["metr_series"]
+             if m["date"] <= join and not m["over16"] and any(e["date"] <= m["date"] for e in a_extra["eci_series"])]
+    ratios = [e["days"] / m["days"] for m, e in pairs]
     cf = a_extra["check_fit"]
     check_text = ""
     if cf:
@@ -1799,7 +1805,7 @@ def build_html(a_pts, a_series, a_extra, b_pts, b_steps, mani, c_pts, d_pts, sc,
         "mark crossed, under persistence test": "Mark crossed; the four-quarter persistence count is running.",
     }[sc["status"]]
 
-    ytl = years_to_line(a_series, c_pts, d_pts, sc)
+    ytl = years_to_line(a_series, c_pts, d_pts, sc, a_extra["metr_series"] + a_extra["eci_series"])
     _panel = cs.panel(read("speakers.csv"))  # the ledger-only list (A30) is never counted as the panel
     _stmts = [r for r in read("statements.csv") if r["speaker_id"] in _panel]
     n_panel, n_statements = len({r["speaker_id"] for r in _stmts}), len(_stmts)
@@ -1868,11 +1874,11 @@ def build_html(a_pts, a_series, a_extra, b_pts, b_steps, mani, c_pts, d_pts, sc,
 
 <h3 id="leg-a">A. Is AI getting better faster and faster?</h3>
 <p><em>The idea, from the inventor Ray Kurzweil: AI gets better faster and faster, so the time it takes to double is itself shrinking.</em></p>
-<p>The measure is how long a job the best AI can finish on its own, counted in the time a skilled person needs for the same job. It first came from METR, a research group that tests AI systems: METR gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. In September 2026 METR stopped updating that series, and its jobs could not measure past 16 hours, a length the best system had already passed. So since December 20th, 2026, this part has been scored from the <a href="https://epoch.ai/eci">Epoch Capabilities Index</a>, a score that <a href="https://epoch.ai/">Epoch AI</a>, a research group that collects data on AI, works out for each new system from its results on many tests at once. The index has no top to its scale. For the {a_extra['conversion_systems']} systems measured by both, every {a_extra['ppd']:g} points on the index went with one doubling of METR's job length, and that line, fixed on the day of the switch and never refitted, puts the index on METR's scale. Where both give a figure they agree: over the year to {text_date(at_join_e['date'].isoformat())} the index gives a doubling every {at_join_e['days']:.0f} days, and METR, over the year to {text_date(at_join_m['date'].isoformat())}, {at_join_m['days']:.0f} days. After that the figures are test scores translated into job length, not jobs anyone timed. <a href="{amendment_url('A52')}">The switch</a> follows the rule for replacing a measure that was <a href="/method/singularity-test/#if-a-measure-stops">written before the series stopped</a>: the replacement ran alongside the old measure, the stretch where both run is published, and the change is a dated entry in the changelog, so a swap cannot move the line.</p>
+<p>The measure is how long a job the best AI can finish on its own, counted in the time a skilled person needs for the same job. It first came from METR, a research group that tests AI systems: METR gives each new system computer-programming jobs of known length, from seconds to days of a skilled person's time, and finds the longest it gets right half the time. In September 2026 METR stopped updating that series, and its tasks could not measure past 16 hours, a length the best system had already passed. So since December 20th, 2026, this part has been scored from the <a href="https://epoch.ai/eci">Epoch Capabilities Index</a>, a score that <a href="https://epoch.ai/">Epoch AI</a>, a research group that collects data on AI, works out for each new system from its results on many tests at once. The index has no top to its scale. For the {a_extra['conversion_systems']} systems measured by both, every {a_extra['ppd']:g} points on the index went with one doubling of METR's job length, and that line, fixed on the day of the switch and never refitted, puts the index on METR's scale. Across the {len(pairs)} years for which both give a doubling time, the index's figure runs from {100 * (1 - min(ratios)):.0f}% quicker than METR's to {100 * (max(ratios) - 1):.0f}% slower. The two come closest at the join: over the year to {text_date(at_join_e['date'].isoformat())} the index gives a doubling every {at_join_e['days']:.0f} days, and METR, over the year to {text_date(at_join_m['date'].isoformat())}, two months later, {at_join_m['days']:.0f} days. After that the figures are test scores translated into job length, not jobs anyone timed. <a href="{amendment_url('A52')}">The switch</a> follows the rule for replacing a measure that was <a href="/method/singularity-test/#if-a-measure-stops">written before the series stopped</a>: the replacement ran alongside the old measure, the stretch where both run is published, and the change is a dated entry in the changelog, so a swap cannot move the line or the starting point. The choice itself was made with the proposal's figures in view.</p>
 <p>That length has been doubling every few months. Steady doubling is fast, but it is not a singularity: for this part to count, the doubling itself has to keep getting quicker, down to {A['t_star']:.0f} days. Over the year to {A['date'].strftime('%B %Y')} it took {A['reading']:.0f} days; in {sc['reference_year']} it took {A['t_ref']:.0f}. The rules also ask for it to have got quicker two readings in a row, which today it {"has" if A['falling'] else "has not"}. {esc(ytl.get("A", ""))}</p>
 {check_text}
 <figure class="fig"><a href="leg-a-time-horizon.png" title="Open the chart full size"><img src="leg-a-time-horizon.png" alt="The longest programming job the best AI system gets right half the time, from 2019 to 2026, measured by METR and estimated from Epoch's index, and how many days that length took to double"></a>
-<figcaption>Blue: METR's measurements; filled dots were the best system on the day they came out, hollow dots were not. Orange: Epoch's index for the best system at the time, put on METR's scale. Green: METR's harder pooled tasks, a check. In the lower chart the filled points are the ones scored, METR's up to {text_date(join.isoformat())} and the index's after it; the hollow ones are shown for the stretch where both run, or include a METR reading past 16 hours, which METR says its tasks cannot measure reliably. The latest best system on the index is {esc(latest['name'])}, {latest['date'].strftime('%B %Y')}, which the line puts at a job of about {latest['minutes']/60:.0f} hours. The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
+<figcaption>Blue: METR's measurements; filled dots were the best system on the day they came out, hollow dots were not. Orange: Epoch's index for the best system at the time, put on METR's scale. Green: METR's harder pooled tasks, a check. In the lower chart the filled points are the ones scored, METR's up to {text_date(join.isoformat())} and the index's after it; the hollow ones are shown for the stretch where both run, or include a METR reading past 16 hours, which METR says its tasks cannot measure reliably. The latest best system on the index is {esc(latest['name'])}, {latest['date'].strftime('%B %Y')}, which the line puts at a job of about {latest['minutes']/60:.0f} hours, far beyond the lengths it was fitted on (up to about 12 hours). The numbers are in <a href="leg-a-doubling-time.csv">a table</a>.</figcaption></figure>
 <details><summary>Every system measured, and every twelve-month window</summary>
 <p>METR's measurements ({len(a_pts)} systems):</p>
 {table(["came out", "system", "longest job it gets right half the time", "likely range", "best at the time", "", "source"], a_rows)}
@@ -2057,7 +2063,7 @@ def main():
     c_pts = leg_c(world)
     d_pts = leg_d(world)
     sc = score(load_thresholds(), a_series, c_pts, d_pts)
-    ytl = years_to_line(a_series, c_pts, d_pts, sc)
+    ytl = years_to_line(a_series, c_pts, d_pts, sc, a_extra["metr_series"] + a_extra["eci_series"])
     globals()["_AGG"] = aggregates
     built = pacific_today().isoformat()
     claims = load_claims()
