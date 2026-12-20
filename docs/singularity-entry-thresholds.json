@@ -6,15 +6,25 @@
   "reference_year": 2019,
   "persistence_quarters": 4,
   "leg_a": {
-    "anchor": "METR 50% task-completion time horizon (Time Horizon 1.1), frontier models only (METR's is_sota flag)",
-    "rows": "metr-th11-* in data/world_measures.csv",
+    "anchor": "From 2026-12-20 (amendment A52): the Epoch Capabilities Index published by Epoch AI, best system on the index on the day it came out, put on METR's job-length scale by a straight line fitted over the systems both measured and frozen on 2026-12-20. Windows ending on or before 2026-02-05 stay scored on METR's 50% task-completion time horizon (Time Horizon 1.1), frontier models only (METR's is_sota flag).",
+    "rows": "metr-th11-* in data/world_measures.csv for windows ending on or before join_window_end; epoch-eci-* for windows ending after it, each system read at its latest row (a -rev- row where there is one). metr-th2-pooled-* rows are a check, shown and never scored.",
+    "join_window_end": "2026-02-05",
+    "index_points_per_doubling": 4.75,
+    "index_at_one_minute": 114.13,
+    "conversion_systems": 20,
+    "conversion": "minutes on METR's scale = 2 ** ((index - index_at_one_minute) / index_points_per_doubling). Fitted by least squares of log2(METR minutes) on the index over the 20 systems in both series (GPT-4, March 2023, to GPT-5.4, March 2026; 98% of the spread explained; 4.7541 points a doubling, rounded to 4.75), using METR's rows and Epoch's file of 2026-12-20 (data/epoch-eci/eci-scores-2026-12-20.csv). Frozen on 2026-12-20 and never refitted; only a dated amendment changes it. Only the slope enters the score; the starting point places the index on the chart. Workings: docs/leg-a-switch-2026-12-20/.",
+    "revision_threshold_points": 0.5,
+    "revision_rule": "Epoch works its index out again as results arrive, so past values move. A weekly reading runs scripts/epoch_eci.py fetch, which keeps a dated copy of Epoch's table in data/epoch-eci/ and appends a row for each new best-at-the-time system and a revision row when a recorded system's value moves by revision_threshold_points or more. Rows are never edited.",
+    "previous_anchor": "METR 50% task-completion time horizon (Time Horizon 1.1), frontier models only (METR's is_sota flag). Scored alone until 2026-12-20; its windows ending on or before join_window_end still count.",
     "window_months": 12,
     "minimum_points_in_window": 3,
     "exclude_windows_with_readings_over_16_hours": true,
+    "over_16_hours_applies_to": "METR's windows only: the 16-hour limit is a limit of METR's task suite, and the index has no top to its scale.",
     "doubling_time_threshold_days": 30.44,
     "reference_doubling_time_days": 187.8,
     "reference_source": "metr-th11-doubling-all: METR's own fit over all frontier models 2019 to early 2026. The trailing-window series cannot be computed in 2019 itself (one reading), so the longest fit anchored at the reference year stands in. Agent decision, 2026-10-08.",
-    "successor_rule": "When the anchor stops moving (saturates), a replacement measure is named before that happens, the overlap period is published, and the switch is an amendment."
+    "successor_rule": "When the anchor stops moving (saturates), a replacement measure is named before that happens, the overlap period is published, and the switch is an amendment.",
+    "successor_rule_applied": "Amendment A52, 2026-12-20, closing A24. The rule's 'named before that happens' could not be met: METR's series had already stopped when the reading of 2026-10-16 noticed. The overlap was published (docs/leg-a-successor-proposal-2026-11-11.md, redone in docs/leg-a-switch-2026-12-20/) and the switch is this amendment."
   },
   "leg_b": {
     "measure": "forecast horizon H(t): the longest lead at which forecasts of the anchor still beat trend extrapolation",

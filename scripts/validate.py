@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import tomllib
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from zoneinfo import ZoneInfo
 
@@ -138,16 +138,32 @@ CLAIM_FIELDS = {
     "arrives": str, "arrives_term": str, "form": str, "not_before_year": int, "same_span": bool,
     "from_tip": bool,  # came in by tip intake; shown as "added from a tip" (A32, John 2026-10-21)
     "not_lead_author": bool,  # from a co-written piece the person did not lead: kept, not counted (A37, John 2026-11-20)
+    "deciding_source": str,  # who publishes what would settle the claim (A49, John 2026-12-17)
+    "evidence_as_of": "date",  # the date of the newest evidence a verdict rests on (A49)
+    "held_until": "anydate",  # a waiting claim John has held open past its grace window, to this day (A49 note, 2026-12-17)
 }
 CLAIM_REQUIRED = ["id", "speaker_id", "when", "occasion", "source_kind", "source_url",
                   "source_locator", "checked_how", "prediction", "kind", "bar", "due",
                   "due_basis", "status", "search_ids"]
 CLAIM_SOURCE_KINDS = {"own_words", "transcript", "printed_qa", "coverage_only"}
 CLAIM_KINDS = {"capability", "timing", "deployment"}
-CLAIM_STATUSES = {"not_yet_due", "hit", "missed", "withdrawn", "unfalsifiable"}
+CLAIM_STATUSES = {"not_yet_due", "awaiting_evidence", "hit", "missed", "withdrawn", "unfalsifiable"}
 CLAIM_SETTLED = {"hit", "missed", "withdrawn"}
 CLAIM_EVIDENCE = {"outside", "maker"}
 CLAIM_DIRECTIONS = {"later", "not_come", "sooner", "on_time"}
+# A49 (John, 2026-12-17): a claim past its date waits for its deciding source at most this long.
+CLAIM_GRACE_DAYS = 90
+CLAIM_DECIDING_FROM = 2026  # deciding_source is required on every testable claim due this year or later
+
+
+def claim_due_end(c):
+    """The day a claim's date passes: due_date where the words name one, else 31 December of due."""
+    if isinstance(c.get("due_date"), date):
+        return c["due_date"]
+    due = c.get("due")
+    if isinstance(due, int) and not isinstance(due, bool):
+        return date(due, 12, 31)
+    return None
 CLAIM_ID = re.compile(r"^(\d{4}-\d{2}-\d{2}|\d{4}-\d{2}|\d{4})-([a-z0-9_]+)-[a-z0-9-]+$")
 CLAIM_QUOTE_WORDS = 25
 # What a timing claim says arrives, and the shape of its date (amendment A31): entered by hand on
@@ -436,6 +452,15 @@ def check_aggregates(rows, speakers, f="aggregates.csv"):
             err(f, i, "a robots row's notes must begin 'kind: outside.', 'kind: customer.' or 'kind: maker.' (amendment A33)")
         if r["unit"] == "robots" and f != "world_measures.csv":
             err(f, i, "robots rows belong in world_measures.csv only (amendment A33)")
+        # A52: the pace part reads each index row's system and file from its notes (scripts/site.py, leg_a).
+        if r["aggregate_id"].startswith("epoch-eci-"):
+            m = re.search(r"Epoch's file of (\d{4}-\d{2}-\d{2}) \(data/epoch-eci/eci-scores-\1\.csv\)", r["notes"])
+            if f != "world_measures.csv" or r["speaker_id"] != "epoch_ai" or r["unit"] != "index":
+                err(f, i, "an epoch-eci row belongs in world_measures.csv, speaker epoch_ai, unit index (amendment A52)")
+            if not r["notes"].startswith("System in the file: ") or not m:
+                err(f, i, "an epoch-eci row's notes must begin 'System in the file: ' and name \"Epoch's file of <date> (data/epoch-eci/eci-scores-<date>.csv)\" (amendment A52)")
+            elif not (DATA / "epoch-eci" / f"eci-scores-{m.group(1)}.csv").exists():
+                err(f, i, f"the dated copy data/epoch-eci/eci-scores-{m.group(1)}.csv is missing (amendment A52)")
 
 
 def check_events(rows):
@@ -634,8 +659,10 @@ def check_claims(tables, speakers):
     [claim] table, every field is known and of the right kind, the required ones are there, the
     id is the file name and names the speaker and the date, the speaker is on the panel or the
     ledger-only list (A30), the
-    status is one of the five words, a settled claim carries its verdict record, an
-    unfalsifiable claim says why, a claim past its due date is not still not_yet_due, a quote is
+    status is one of the six words, a settled claim carries its verdict record and the date of
+    its newest evidence, an unfalsifiable claim says why, a claim past its due date is not still
+    not_yet_due, a claim awaiting evidence is inside its grace window and a miss is not entered
+    inside that window on evidence older than the due date (A49), a quote is
     short and absent on coverage_only, a cited statement row exists and matches, a restated
     claim exists and is the same person's, no two files share an id, and every search id the
     claim names is in the search log."""
@@ -720,7 +747,7 @@ def check_claims(tables, speakers):
             errors.append(f"{f}: status must be one of {sorted(CLAIM_STATUSES)}")
         else:
             if status in CLAIM_SETTLED:
-                for field in ("verdict_on", "verdict_why", "verdict_source", "evidence_by"):
+                for field in ("verdict_on", "verdict_why", "verdict_source", "evidence_by", "evidence_as_of"):
                     if not c.get(field):
                         errors.append(f"{f}: a {status} claim needs '{field}'")
                 if isinstance(c.get("verdict_source"), str) and not URL.match(c["verdict_source"]):
@@ -733,14 +760,37 @@ def check_claims(tables, speakers):
                 errors.append(f"{f}: direction must be one of {sorted(CLAIM_DIRECTIONS)}")
             if status == "unfalsifiable" and not c.get("verdict_why"):
                 errors.append(f"{f}: an unfalsifiable claim says in verdict_why why no outsider could test it")
-            if status == "not_yet_due":
-                for field in ("verdict_on", "verdict_source", "evidence_by", "direction"):
+            end = claim_due_end(c)
+            if status in ("not_yet_due", "awaiting_evidence"):
+                for field in ("verdict_on", "verdict_source", "evidence_by", "direction", "evidence_as_of"):
                     if field in c:
-                        errors.append(f"{f}: a not_yet_due claim has no '{field}' yet")
-                if isinstance(due, int) and not isinstance(due, bool):
-                    end = c["due_date"] if isinstance(c.get("due_date"), date) else date(due, 12, 31)
-                    if end < pacific_today():
-                        errors.append(f"{f}: the due date {end} has passed, so the claim is no longer not_yet_due; enter its verdict")
+                        errors.append(f"{f}: a {status} claim has no '{field}' yet")
+            if status == "not_yet_due" and end and end < pacific_today():
+                errors.append(f"{f}: the due date {end} has passed, so the claim is no longer not_yet_due; "
+                              f"move it to awaiting_evidence (scripts/claims_due.py --apply) or enter its verdict (A49)")
+            # A49 (John, 2026-12-17): a claim past its date waits for its deciding source, at most 90 days.
+            if status != "unfalsifiable" and isinstance(due, int) and due >= CLAIM_DECIDING_FROM and not c.get("deciding_source"):
+                errors.append(f"{f}: a testable claim due in {CLAIM_DECIDING_FROM} or later needs 'deciding_source' (A49)")
+            if status == "awaiting_evidence" and end:
+                if not c.get("deciding_source"):
+                    errors.append(f"{f}: an awaiting_evidence claim names its 'deciding_source' (A49)")
+                if end >= pacific_today():
+                    errors.append(f"{f}: the due date {end} has not passed, so the claim is not_yet_due, not awaiting_evidence")
+                grace = end + timedelta(days=CLAIM_GRACE_DAYS)
+                held = c.get("held_until")
+                if isinstance(held, date):
+                    if held < pacific_today():
+                        errors.append(f"{f}: John held this claim open until {held}, and that day has passed; "
+                                      f"enter the verdict on the best evidence available (A49)")
+                elif grace < pacific_today():
+                    errors.append(f"{f}: the grace window ended on {grace}; enter the verdict on the best evidence available (A49)")
+            if "held_until" in c and status != "awaiting_evidence":
+                errors.append(f"{f}: 'held_until' is only for an awaiting_evidence claim; remove it when the verdict is entered")
+            ev = c.get("evidence_as_of")
+            if status in CLAIM_SETTLED and isinstance(ev, date):
+                if status == "missed" and end and ev <= end and pacific_today() <= end + timedelta(days=CLAIM_GRACE_DAYS):
+                    errors.append(f"{f}: a miss resting on evidence from {ev}, not after the due date {end}, waits as "
+                                  f"awaiting_evidence until {end + timedelta(days=CLAIM_GRACE_DAYS)} (A49)")
             if status in ("hit", "missed") and isinstance(c.get("verdict_on"), date) and isinstance(due, int) and not isinstance(due, bool):
                 end = c["due_date"] if isinstance(c.get("due_date"), date) else date(due, 12, 31)
                 if status == "missed" and c["verdict_on"] < end:

@@ -7,7 +7,9 @@ rule here after rows exist is an amendment entry, never a quiet edit. Amendment 
 widened the ledger from the panel to the industry's figureheads, with a ledger-only list for
 the three who are not on the panel. Amendment A31 (decided 2026-10-19) turns the
 ledger from a scorecard into a record of what the industry's leaders predict; the sections it
-changes are marked below.**
+changes are marked below. Amendment A49 (decided 2026-12-17) adds a sixth status word,
+`awaiting_evidence`, and two fields, `deciding_source` and `evidence_as_of`, so that no claim is
+judged before the source that would settle it has published; see "Waiting for the evidence".**
 
 ## What this ledger is for
 
@@ -75,9 +77,12 @@ Every file holds one `[claim]` table with these fields.
 | `has_probability` | no | `true` where the speaker gave a number ("a 50% chance"). Kept, given its verdict and flagged; the page marks it as a stated chance. |
 | `restates` | no | The id of an earlier claim by the same person that this one repeats with a changed date or condition. |
 | `repeated_on` | no | Dates on which the same person repeated this claim unchanged. |
-| `status` | yes | One of the five words below. |
+| `deciding_source` | on every claim due in 2026 or later, except an `unfalsifiable` one; otherwise where it is plain | Who publishes what would settle the claim, in one plain sentence: "Anthropic's own reporting on how much of its code AI writes", "Tesla's quarterly reports, or a regulator's notice". Written at entry, like `bar` (amendment A49). |
+| `status` | yes | One of the six words below. |
 | `verdict_on` | on `hit`, `missed`, `withdrawn` | The date the record settled it: the date of the demonstration, release or count, or of the words that withdrew it. |
 | `verdict_why` | on every status but `not_yet_due` | The reason in plain words. On a miss, which condition of the bar failed and by how much. On `unfalsifiable`, why no outsider could test it. |
+| `held_until` | only on an `awaiting_evidence` claim I hold open past its grace window | The day I held it to. Until then the claim may wait past the 90 days; after it the validator asks for the verdict. Set only on my ruling, with a dated note in the claim's notes (amendment A49, note of 2026-12-17). |
+| `evidence_as_of` | on `hit`, `missed`, `withdrawn` | The date of the newest evidence the verdict rests on: the measure, count, release or statement of a figure cited in `verdict_why`. Where the verdict rests on there being no record, the date of the newest search that found none. It is not the date of later comment that adds no fact (amendment A49). |
 | `verdict_source` | on `hit`, `missed`, `withdrawn` | The dated primary source for what happened: the maker's release, a regulator's notice, an official benchmark or competition result, the speaker's own later words. |
 | `evidence_by` | on `hit`, `missed`, `withdrawn` | `outside` (someone other than the speaker's own company measured it) or `maker` (the only evidence is the speaker's company, or the speaker, saying so). The page marks `maker`. |
 | `direction` | on `missed`; optional on `hit` | Which way it went: `later` (the thing came, after the due date), `not_come` (it has not come as of the verdict), `sooner` (a hit that came well before the date), `on_time`. |
@@ -209,17 +214,54 @@ recommended (`docs/reviews/claims-ledger-check-2026-10-19.md`):
    X", "smarter than the smartest human", "can do the cognitive tasks people can typically do")
    gives a plain-reading test.
 
-## The five status words
+## The six status words
 
 | word | meaning |
 |---|---|
-| `not_yet_due` | The due date has not passed: 31 December of the due year, or `due_date` where the words name an earlier point. Shown, with no verdict yet. A claim stays `not_yet_due` until its date passes even where the thing has already happened; the notes may say what has been seen so far, and the verdict is entered when the date passes. |
+| `not_yet_due` | The due date has not passed: 31 December of the due year, or `due_date` where the words name an earlier point. Shown, with no verdict yet. A claim stays `not_yet_due` until its date passes even where the thing has already happened; the notes may say what has been seen so far, and the verdict is entered when the date passes. A hit may still be entered before the date when the dated record of the thing itself is already out. |
+| `awaiting_evidence` | The due date has passed, but the source that would settle the claim (`deciding_source`) has not yet published a figure dated after it, and fewer than 90 days have gone by (amendment A49). Shown, with no verdict yet. **Never counted as a miss** anywhere. `verdict_why` may say what has been seen so far. |
 | `hit` | By the due date, every condition in `bar` was met, shown by a dated primary record of the event itself (the release, the count, the demonstration), not by an argument that it had become possible (given by the managing session on 2026-10-19). For a forecast that something will not happen, a hit is no public record of the thing by the date (reading 2 above). |
-| `missed` | The due date has passed and the bar was not met, or only part of it was. The record says which condition failed. A near miss is a miss with the gap named; there is no "partly". |
+| `missed` | The due date has passed and the bar was not met, or only part of it was. The record says which condition failed. A near miss is a miss with the gap named; there is no "partly". Since amendment A49 a miss is entered only once the deciding source has published a figure dated after the due date, or once the 90-day grace window has ended. |
 | `withdrawn` | The speaker later said the claim no longer holds: a retraction, not a new date. **Treated as missed.** The word is kept apart only so the page can show that they took it back, and when. A claim the speaker re-dates is not withdrawn: it is a changed repeat (see Restatements), and the earlier claim keeps its own due date and gets its verdict then (decided 2026-10-19). |
 | `unfalsifiable` | The claim has a date but no bar an outsider could test, or its only judge is the speaker ("we will have an internal system I would call AGI"). Decided at entry, when `bar` is written; shown apart, and a bar is never supplied after the fact. This is the rule the leg B ledger uses for its "no bar" rows. |
 
-Verdicts are entered by hand and dated. Nothing scores a claim automatically.
+Verdicts are entered by hand and dated. Nothing scores a claim automatically. The one change made
+by a script is the move from `not_yet_due` to `awaiting_evidence` when a claim's date passes,
+which is not a verdict (amendment A49).
+
+## Waiting for the evidence (amendment A49)
+
+Decided by me on 2026-12-17. A verdict entered before the source that would settle a claim has
+published is a verdict on missing data, not on the claim. Several of Dario Amodei's claims about
+Anthropic fall due on 2026-12-31, and Anthropic had published no new figures since August 2026,
+so a miss entered on 1 January would have said nothing about whether he was right.
+
+1. **When a claim's date passes it becomes `awaiting_evidence`,** not a verdict.
+   `scripts/claims_due.py --apply` makes the move, and the weekly reading runs it.
+2. **It stays `awaiting_evidence` until whichever comes first:** the deciding source publishes a
+   figure dated after the due date, or 90 days have passed since the due date (the grace window).
+   At the end of the grace window the claim is judged on the best evidence there is, and the
+   verdict says so. A hit can still be entered at any time once the dated record of the thing
+   itself is out. I can hold a claim open past its grace window to a named day, recorded in
+   `held_until`, when a figure that could settle it is likely soon; the first was Amodei's 90
+   percent of code, held to 2026-12-31.
+3. **Every verdict carries `evidence_as_of`,** so a reader can see how recent the evidence is.
+   The claim's note on the page ends "Judged on evidence as of <date>".
+4. **`awaiting_evidence` is never counted as a miss,** in any figure, count or summary. (Since
+   amendment A31 verdicts appear in no figure or count anyway; this holds for any that is ever
+   made.)
+5. **Any figure that ever draws on verdicts** shows `awaiting_evidence` in a color of its own,
+   apart from the colors for a hit and a miss, and carries a caption "as of <date>", the date of
+   the newest evidence it rests on. No figure draws on verdicts today.
+6. **This applies to every kind of evidence,** not only a company's own reporting: a regulator's
+   count, an outside benchmark, an independent measure, a product release.
+7. **The validator holds it** (`scripts/validate.py`): it refuses a testable claim due in 2026 or
+   later with no `deciding_source`; a verdict with no `evidence_as_of`; an `awaiting_evidence`
+   claim before its date or after its grace window; and a miss entered inside the grace window on
+   evidence dated no later than the due date.
+
+The misses entered before this amendment were read against these rules on 2026-12-17. None was
+changed; the ones that need my look are listed in the amendment entry.
 
 ## What counts as a hit, by kind
 
@@ -342,7 +384,8 @@ The ledger is a separate record kind beside the others. Talk and delivery are ne
   headline, and the headline fields in `site/status.json` do not change. The ledger adds its own
   `claims` block to that file, never a field the parent site could mistake for the headline.
 - **The weekly reading's rule** (`docs/weekly-reading.md`): the reading may flag a claim that
-  has come due; the verdict is still entered by hand and dated.
+  has come due, and moves a past-due claim to `awaiting_evidence` (amendment A49); the verdict is
+  still entered by hand and dated.
 
 ## Where it shows
 

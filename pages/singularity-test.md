@@ -23,11 +23,14 @@ So the test asks for all four at once. Each is a part of the test, called A, B, 
 
 The measure is how long a task the best AI system can finish on its own. [METR](https://metr.org/), a research group that tests AI systems, gives each new system software tasks of known length, measured by how long a skilled person needs for them, and finds the longest task the system completes half the time ([METR's measurements](https://metr.org/time-horizons/)). I chose this measure because, unlike most tests of AI, it had not been maxed out.
 
-From those measurements I work out how many days the length of task takes to double, over each twelve-month stretch that holds at least three readings from the best system of its day. Steady doubling is fast, but it is not a singularity. For this part to count, the doubling has to keep getting quicker.
+Since December 20th, 2026, the part has been read through the [Epoch Capabilities Index](https://epoch.ai/eci), because METR stopped updating its measurements (the section [If a measure stops](#if-a-measure-stops) says why and how). [Epoch AI](https://epoch.ai/), a research group that collects data on AI, works the index out for each new system from its results on many tests at once, and the index has no top to its scale. It is not a length of task, so a straight line puts it on METR's scale: for the 20 systems measured by both, every 4.75 points on the index went with one doubling of the length of task. That number was fixed on the day of the switch and is never refitted.
+
+From those measurements I work out how many days the length of task takes to double, over each twelve-month stretch that holds at least three readings from the best system of its day. Stretches ending on or before February 5th, 2026 are scored on METR's own measurements, and later ones on the index. Steady doubling is fast, but it is not a singularity. For this part to count, the doubling has to keep getting quicker.
 
 - **The line:** the length doubles in one month (30.44 days) or less, and each of the last three twelve-month stretches doubled faster than the one before.
 - **The starting point:** 187.8 days, the doubling time in METR's own fit over the best systems from 2019 to early 2026. That is the stand-in for 2019, the year every part is measured from, because a single year has too few readings to give a doubling time of its own.
-- **A limit of the measure:** METR says its tasks cannot measure reliably beyond 16 hours, so any twelve-month stretch that includes a reading past 16 hours is left unscored.
+- **A limit of METR's measure:** METR says its tasks cannot measure reliably beyond 16 hours, so any twelve-month stretch of METR's that includes a reading past 16 hours is left unscored.
+- **A check, never scored:** in November 2026 METR published [a harder set of tasks](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), scored together with its old ones. Its figures are shown beside the part so that a disagreement with the index would be seen.
 
 ### B. Have forecasts stopped working?
 
@@ -87,9 +90,13 @@ The home page gives one of four answers:
 
 ## If a measure stops
 
-METR's measurements for part A stopped being updated on September 8th, 2026, and METR has said its tasks cannot measure beyond 16 hours, a length the best system has already passed. What should replace the measure is an open question, and until it is answered part A is scored on the measurements that exist, under the rules above.
+METR's measurements for part A stopped being updated on September 8th, 2026, and METR has said its tasks cannot measure beyond 16 hours, a length the best system passed in April 2026. From then on, every twelve-month stretch held a reading past 16 hours, so the part could not move.
 
-The rule for a replacement was written before the measurements stopped. A replacement measure has to run alongside the old one, with the stretch where both run published, before it counts, and the switch is a written, dated change. A new measure therefore cannot be chosen after seeing where it would put the test.
+The rule for a replacement was written before the measurements stopped. A replacement measure has to run alongside the old one, with the stretch where both run published, before it counts, and the switch is a written, dated change. That way a new measure cannot move the line or the starting point. One part of that rule could not be kept: it says the replacement is named before the old measure stops, and METR's had already stopped when the site's weekly reading noticed in October 2026.
+
+On November 11th, 2026, three possible replacements were checked against METR's measurements, each with pictures of the stretch where both run. On December 20th, 2026, I chose the Epoch Capabilities Index, knowing that it read higher than METR's last figure. Over the stretch where both run, the index's doubling time for a year ran from 27% quicker than METR's to 20% slower, and the two came closest at the end of METR's record: a doubling every 120 days over the year to December 2025 on the index, and 121 days over the year to February 2026 on METR's measurements. The line that puts the index on METR's scale was fitted that day over the 20 systems both measured, and it is never refitted. The line (30.44 days) and the starting point (187.8 days) did not change. On the day of the switch the part read a doubling every 104 days, 54% of the way; under METR's last figure it had read 43%. Two cautions come with it: the index's figures are test scores translated into a length of task, not tasks anyone timed, and METR's results are one of the tests the index is worked out from, so the two are not fully independent.
+
+Epoch works its index out again as new results come in, so past values move a little. Each week the site keeps a dated copy of Epoch's table, adds any new best system, and adds a new row for a system whose value has moved by half a point or more; no row is ever overwritten. The pictures, the 20 systems and the fitted line are in [the project's working files](https://github.com/jfredson/agi-zeitgeist/tree/main/docs/leg-a-switch-2026-12-20).
 
 ## Tried on the past
 

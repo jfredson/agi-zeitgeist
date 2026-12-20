@@ -8,7 +8,7 @@ frontmatter as the numbers that moved. Run from anywhere after writing or retitl
     .venv/bin/python scripts/news_cards.py            every post
     .venv/bin/python scripts/news_cards.py FILE ...   only those
 
-Needs Pillow (installed with matplotlib in .venv) and this Mac's fonts; the cards are drawn here and
+Needs Pillow (installed with matplotlib in .venv) and this Mac's fonts, or the stand-ins below; the cards are drawn and
 committed, never at deploy. scripts/check_news.py refuses a post with no card beside it.
 """
 from __future__ import annotations
@@ -34,11 +34,32 @@ KINDS = {"start-here": "start here", "rung-reached": "a line crossed", "estimate
          "weekly-review": "the week in review", "year-in-review": "the year in review"}
 
 
+# Where this Mac's fonts are missing (a scheduled job in the cloud, which publishes held news posts
+# while John is away: timeassembler/docs/held-news.md), the nearest free fonts stand in, so a card can
+# still be drawn there. The layout is the same; the letters differ a little.
+STAND_INS = {
+    SERIF: ["/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf", "DejaVuSerif.ttf"],
+    SANS: ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "DejaVuSans.ttf"],
+    MONO: ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf", "DejaVuSansMono.ttf"],
+}
+
+
 def font(path, size, index=0):
     try:
         return ImageFont.truetype(path, size, index=index)
     except Exception:
+        pass
+    try:
         return ImageFont.truetype(path, size)
+    except Exception:
+        pass
+    for alt in STAND_INS.get(path, []):
+        try:
+            return ImageFont.truetype(alt, size)
+        except Exception:
+            continue
+    print(f"note: neither {path} nor a stand-in font was found; using Pillow's built-in font", file=sys.stderr)
+    return ImageFont.load_default(size=size)
 
 
 def wrap(d, text, f, maxw, maxlines):

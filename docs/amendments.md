@@ -530,7 +530,8 @@ asking what METR is).
 
 ### A24. Successor to the leg A anchor: question opened, nothing changed yet
 
-Status: **open.** No frozen value changes with this entry. `docs/singularity-entry-thresholds.json`
+Status: **closed on 2026-12-20 by A52**, which switches the pace part to Epoch AI's Capabilities Index. What
+follows is the entry as written. Status when written: **open.** No frozen value changes with this entry. `docs/singularity-entry-thresholds.json`
 is untouched; leg A keeps scoring from the METR rows already in `data/world_measures.csv`
 under the rules as written (windows holding a reading past 16 hours are not scored).
 
@@ -1454,6 +1455,21 @@ Update" on LessWrong (2026-08-16). The post's byline lists Brendan Halstead firs
 words are in a section headed with Kokotajlo's own name ("Updated forecasts: Daniel"). So the row
 stays counted, and his 2026 count is unchanged.
 
+*Which byline decides (ruled 2026-12-17).* When a piece is published on its publisher's own
+site and also posted elsewhere, and the two name different people first, the publisher's own
+page decides who leads. A copy on a forum sits under the account of whoever posted it, which
+says who posted the copy and not who led the writing. The case that raised it is the AI Futures
+Project, whose blog (blog.aifutures.org) and whose copies on LessWrong name different people
+first for five posts. Three of the blog's bylines were opened on 2026-12-17: "Grading AI 2027's
+2025 Predictions" (2026-02-12; Eli Lifland, Daniel Kokotajlo), "Q2.5 2026 Timelines Update:
+Uplift and Revenue" (2026-08-16; Eli Lifland, Daniel Kokotajlo, Brendan Halstead) and
+"Analyzing SB 27: Keeping Human Control of AI Act" (2026-12-09; Eli Lifland first of five).
+Eli Lifland's collection (pull request 96, amendment A47) was made on the blog's bylines, so
+his rows from these posts stay counted. The note above says the Q2.5 post's byline lists
+Brendan Halstead first; that was the account the LessWrong copy sits under, and on the blog
+Lifland is first. `kokotajlo-2026-03` is not affected, because it rests on a section signed
+with Kokotajlo's own name. No existing row changes.
+
 ## 2026-11-21: a weekly review joins the kinds of news post
 
 Decided by: me. In the week of 2026-11-16 several stories about AI spread widely with captions that
@@ -1782,6 +1798,22 @@ added two months after the freeze, and one of them came to notice through a stri
 sent in as a tip. That is the kind of drift the freeze was meant to prevent. I ruled for the
 additions with that warning in front of me.
 
+**Dated note, 2026-12-17: the check on Jack Clark's condition, and its result.** Every post on
+his site jack-clark.net dated before 2018 was read on 2026-12-16: 78 posts, which are his
+newsletter Import AI's issues 1 to 74 and 19.5, and three earlier posts (search log `clark-001`
+to `clark-033`). No statement of his own was found on whether or when
+AGI, human-level AI or superintelligence arrives. The closest passage is in issue 18, dated
+2016-11-29 (https://jack-clark.net/2016/11/29/import-ai-issue-18-snoopers-charterai-mxnet-and-microsofts-quantum-computer-bet/):
+"Most AI experts have their own workable theories for how to build super-intelligence AI
+systems, but are usually held back by the relatively meager capabilities of modern computers and
+a lack of the right sort of data. We're moving into an era where both of this scarcities will be
+less severe, so we can expect development here." I read that sentence on 2026-12-17 and ruled
+that it expects progress and makes no statement about arrival or a date, so the condition is
+met and he joins. Not covered by the check: his journalism at The Register and Bloomberg, his
+posts on X before 2018, and one 2015 podcast that has no transcript. If a statement on arrival
+dated before 2018 is later found in any of those, his place in the cohort is reviewed. His
+collection (301 statements, 2018 to 2026) entered the record with pull request 97.
+
 ## 2026-12-11: a year in review joins the kinds of news post
 
 Decided by: me. On 2026-11-15 I ruled that all five tracker sites get the same "year in review" kind
@@ -1805,3 +1837,446 @@ held to every other rule the other kinds are held to, and like the weekly review
 by itself.
 
 Not changed: the other eight kinds and their rules, and everything scored.
+
+## 2026-12-17: no claim is judged before the evidence that would settle it is out
+
+Decided by: me, on 2026-12-17, in a brief written in a planning chat and carried out by a session
+the same day. The number A48 is taken by the year-in-review amendment on a branch not yet merged
+(`claude/year-end-2026-post`), so this one is A49.
+
+### A49. A claim past its date waits for its deciding source, at most 90 days
+
+Applies to: `docs/claims-ledger-method.md` (the field table, the status words, and a new section
+"Waiting for the evidence"), `scripts/validate.py`, `scripts/site.py`, `scripts/claims_due.py`
+(new), `docs/weekly-reading.md`, `docs/weekly-reading-prompt.md`, and every claim file in
+`data/claims/` that is due in 2026 or later or carries a verdict.
+
+Was: when a claim's date passed, its verdict was entered straight away, whether or not the source
+that would settle it had published anything since. Several of Dario Amodei's claims about
+Anthropic fall due on 2026-12-31, and Anthropic has published no new figures since August 2026,
+though I expect it to before the year ends. A miss entered on 1 January would have been a verdict
+on missing data, not on the claim.
+
+Now:
+
+1. **A sixth status word, `awaiting_evidence`,** apart from `not_yet_due` (the date has not come)
+   and `missed`. It is never counted as a miss in any figure, count or summary.
+2. **A new field, `deciding_source`:** the source whose publication would settle the claim, such
+   as Anthropic's own reporting on how much of its code AI writes. It is filled for every claim due
+   in 2026 or later and for older claims where the source is plain.
+3. **A grace window.** A claim past its due date stays `awaiting_evidence` until its deciding
+   source publishes a figure dated after the due date, or until 90 days after the due date,
+   whichever comes first. At 90 days it is judged on the best evidence there is.
+4. **A new field, `evidence_as_of`:** the date of the newest evidence a verdict rests on. Required
+   on every verdict, hit or miss, and on a withdrawal.
+5. **The misses already entered were read again** against rules 3 and 4 (below). None was changed.
+6. **This applies to every kind of evidence,** not only Anthropic's.
+7. **Figures:** any figure that draws on verdicts shows `awaiting_evidence` in a color of its own
+   and carries the caption "as of <date>".
+
+How it is carried out:
+
+- `scripts/claims_due.py --apply` moves every claim whose date has passed and that is still
+  `not_yet_due` to `awaiting_evidence`. It changes that one line of the file and never enters a
+  verdict. The weekly reading runs it, which is the one change the reading may make to a claim
+  file, and flags each waiting claim whose deciding source has published or whose grace window has
+  ended. The first claims to move are the 31 due on 2026-12-31; their grace window ends on
+  2027-03-31.
+- `scripts/validate.py` refuses a testable claim due in 2026 or later with no `deciding_source`;
+  a verdict with no `evidence_as_of`; an `awaiting_evidence` claim before its date or after its
+  grace window; and a miss entered inside the grace window on evidence dated no later than the
+  due date.
+- Each claim's note on the claims page now ends "Judged on evidence as of <date>", and a claim
+  waiting for evidence says what source it waits for and the last day it can wait.
+
+Readings by the session, which I can overturn:
+
+- **`unfalsifiable` claims get no `deciding_source`.** They have no test an outsider could run, so
+  no source could settle them. 88 claims due in 2026 or later are of this kind.
+- **Rule 7 has nothing to apply to yet.** Since amendment A31 no figure, count or summary draws on
+  verdicts: the two claims figures draw the forecasts only. The rule is written into the method
+  for any figure made later, and the "as of" date is carried by each claim's note.
+- **The forecasts ledger for the 2016 expert survey (leg B) is not changed.** It records whether
+  each milestone has been shown and when, and its "late" is worked out from a stated "as of" date
+  every time it is run, so it already carries the date of its evidence.
+- **"The verdict date" in rule 5 is read as `verdict_on`,** which for most misses is the due date
+  itself. Where a verdict rests on finding no record of the thing, `evidence_as_of` is the date of
+  the newest search that found none.
+- **A miss whose grace window has already ended is left as it is,** even where its newest evidence
+  is older than its due date. All three misses due in 2026 are of this kind.
+- **The deciding source follows the claim's test, not the speaker's company.** Where a test was
+  written as all code everywhere, as for Amodei's "essentially all of the code" claim due
+  2026-12-31, the deciding source is a measure across programming generally, and Anthropic's own
+  figures alone cannot settle it.
+
+**The misses read again under rule 5, 2026-12-17.** Rule 5 asks for every miss whose evidence is
+more than 60 days older than the verdict date, or whose speaker or company publicly disputed the
+outcome with a figure. Three meet it. None is changed; each waits for my ruling.
+
+1. `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months` (AI writing 90 percent
+   of code by late 2025): the evidence, Redwood Research's estimate of 2025-10-22, is 70 days older
+   than the verdict date, 2025-12-31. He also said at Dreamforce in October 2025 that 90 percent was
+   "absolutely true" within Anthropic and some companies it works with.
+2. `2024-02-20-suleyman-hallucinations-largely-eliminated-next-year` (made-up facts largely gone
+   from AI answers by the end of 2025): the evidence, the European Broadcasting Union's study of
+   2025-10-22, is 70 days older than the verdict date, 2025-12-31. He said in the Financial Times on
+   2026-02-12 that hallucinations "have been largely eliminated", with no figure.
+3. `2024-07-23-zuckerberg-meta-ai-most-used-by-end-of-year` (Meta AI the most used assistant by
+   the end of 2024): Meta disputed the outcome with a figure, saying on 2025-01-29 that Meta AI was
+   used by more people than any other assistant, with more than 700 million monthly users. The
+   miss stands on there being no outside count that compares the assistants.
+
+Close to the line, not listed above: `2023-06-10-suleyman-hallucinations-largely-eliminated-by-june-2025`,
+whose speaker said in February 2026 that it had come true but gave no figure, and whose evidence
+is dated the same day as its verdict.
+
+**Dated note, 2026-12-17: the two code claims are read as Anthropic's own code.** On reading
+this amendment's report I ruled: "Read the code claims as Anthropic's own code." The two claims
+are Dario Amodei's at the Council on Foreign Relations on 2025-03-10, that AI would write 90
+percent of the code within three to six months, and essentially all of it within twelve months.
+Their bars had read "the code" as all code everywhere, because his words name no company. Both
+bars are rewritten to the code merged at Anthropic, each with a dated sentence in its notes
+keeping the old text, and both now name Anthropic's own reporting as the deciding source.
+
+- `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months` (due 2025-12-31, grace
+  window ended 2026-03-31) stays missed under the new bar. The session judged it on three pieces of
+  evidence: Redwood Research's estimate of about 50 percent on average (2025-10-22), his own words
+  that it held "on many teams, not uniformly" (October 2025), and Anthropic's own count of "more
+  than 80%" as of May 2026. No count or estimate shows 90 percent by the date. Its `evidence_as_of`
+  is now 2026-05-31. This is the session's judgment under my ruling, and I can overturn it.
+- `2025-03-10-amodei-cfr-essentially-all-code-in-twelve-months` (due 2026-12-31) stays not yet
+  due. From 2027-01-01 it waits for Anthropic's own figures until 2027-03-31 at the latest.
+
+**Dated note, 2026-12-17: two of the listed misses are kept.** I ruled: "Keep the Suleyman and
+Zuckerberg misses as they are." `2024-02-20-suleyman-hallucinations-largely-eliminated-next-year`
+and `2024-07-23-zuckerberg-meta-ai-most-used-by-end-of-year` stay missed, with their verdicts as
+written. The third listed miss, Amodei's 90 percent of code, is covered by the note above.
+
+**Dated note, 2026-12-17: the 90 percent of code claim is held open to the end of the year.**
+On reading the note above I ruled that the claim "needs to be held open until the end of the year
+to see if Anthropic publishes any new numbers." `2025-03-10-amodei-cfr-ninety-percent-of-code-in-three-to-six-months`
+moves from `missed` to `awaiting_evidence`, although its grace window ended on 2026-03-31, because
+the newest figure behind the miss, Anthropic's "more than 80%" as of May 2026, is a lower bound
+and a newer count could settle it either way. A new field, `held_until`, records the day I held it
+to: 2026-12-31. While it is set, the claim may wait past its grace window, and its note on the page
+gives that day as the latest date for a verdict. The day after, the validator refuses the claim
+until a verdict is entered, on whatever Anthropic or an outside estimate has published by then.
+The verdict it carried, and why, is kept word for word in a dated sentence in its notes.
+
+So one claim is `awaiting_evidence` from 2026-12-17, not none as said below.
+
+Not changed: every verdict already entered, every bar, what `hit`, `withdrawn` and `unfalsifiable` mean,
+and the rule that verdicts appear in no headline, count, figure or share post (A31). No claim was
+`awaiting_evidence` on 2026-12-17, because no claim was past its date without a verdict.
+
+## 2026-12-17: Jared Kaplan joins the 2020s cohort
+
+Decided by: me, on 2026-12-17, on the proposal `docs/kaplan-cohort-proposal-2026-12-17.md`, whose
+three decisions I ruled "Yes, as recommended". He came to notice through a tip the same day (intake
+queue row `2026-12-17-03`), and his statements on AGI timing were searched and read before the
+proposal was written (his entry in `docs/panel-candidates.md`).
+
+### A50. Jared Kaplan joins the 2020s cohort, and its range becomes ten to fifteen
+
+Applies to: `data/speakers.csv`, `docs/methodology-v2.md` section 3, and `docs/panel-candidates.md`.
+
+Was: a 2020s cohort of fourteen people, the top of its range of "ten to fourteen" (A47). Kaplan was
+on the candidates list, and his name is on the frozen wide list, which is not started (A47, item 6).
+
+Now:
+
+1. **Jared Kaplan joins the 2020s cohort,** traced in full, on one condition: that a check of his
+   record before 2018 finds no public statement on whether or when AGI, human-level AI or
+   superintelligence arrives. If one is found, he does not join, because the cohort is for people
+   with no such statement before 2018. The check is run before any of his statements is collected,
+   and its result is recorded here as a dated note.
+2. **The cohort's range is "ten to fifteen",** up from "ten to fourteen".
+3. **This change is made between reviews.** A42 keeps the panel fixed between the reviews of January
+   and July, and the next review is in July 2027. The reason not to wait is that the search the
+   review would need was already done and read in full on 2026-12-17, with his sources archived,
+   so a review in July would start from the same record seven months later.
+
+Not changed: the tests for the core and the cohort, the rule that the panel changes only by
+amendment (A18), the lead-author rule (A37), and how any statement is found, coded or counted. His
+statements are collected the way the cohort's were in October 2026 (the fixed queries for every
+year, the video search, the added searches, his own outlets, every search logged, each row coded a
+second time blind), and the rows enter the figures when that collection is merged. His row in
+`data/speakers.csv` is added with that collection, as Jack Clark's was.
+
+Why: he passes the cohort's written tests in his own words. In his slides for the talk "Human Level
+AI by 2030?" at Strings 2024 (2024-06-05) he says the largest AI systems "are approaching human
+level", and in an interview on Exponential View (2025-03-14) he says he expects human-level AI
+"probably sooner than 2030, probably more like in the next two to three years". The tests do not
+look at employer or at which way a person leans.
+
+What the proposal warned of, kept here so a later reader can weigh it: this is a second change
+between reviews; with Kaplan, four of the cohort's fifteen members work at Anthropic (Dario Amodei,
+Jan Leike, Jack Clark and Jared Kaplan); and he came to notice through a tip one day after A47
+warned that adding people that way is "the kind of drift the freeze was meant to prevent". I ruled
+for the addition with those warnings in front of me.
+
+**Dated note, 2026-12-17: the check on Jared Kaplan's condition, and its result.** The check found
+no public statement by him, dated before 2018-01-01, on whether or when AGI, human-level AI or
+superintelligence arrives. What was searched and read:
+
+- The fixed year queries for every year from 2014 to 2017 (`"Jared Kaplan" AGI <year>`,
+  `"Jared Kaplan" "human-level" intelligence <year>`, `"Jared Kaplan" superintelligence OR
+  singularity OR "self-improving" <year>`): twelve web searches. Every result by him was from 2019
+  or later, or was a physics paper.
+- One web search for 2010 to 2013 (`"Jared Kaplan" "artificial intelligence" 2010 OR 2011 OR 2012
+  OR 2013`), one video search limited to youtube.com (`"Jared Kaplan" interview 2017 OR 2016 OR
+  2015 OR 2014`) and one for talk listings (`"Jared Kaplan" talk "machine learning" OR "neural
+  networks" 2017 physics colloquium`). The earliest talk of his on machine learning that these
+  found is dated 2020-06-22 ("Machine Learning and How Physicists Can Think About It",
+  https://researchseminars.org/talk/QASTM/13).
+- His own pages at Johns Hopkins as the Internet Archive kept them on 2017-05-04: the home page
+  (https://web.archive.org/web/20170504054852/http://sites.krieger.jhu.edu/jared-kaplan/), which
+  calls him a theoretical physicist and lists only physics interests; the research page
+  (https://web.archive.org/web/20170504205947/http://sites.krieger.jhu.edu/jared-kaplan/research/),
+  which lists only physics questions; and his CV of August 2016
+  (https://web.archive.org/web/20170505050903/http://sites.krieger.jhu.edu/jared-kaplan/files/2016/08/JaredKaplanCVAugust2016.pdf),
+  read in full, which lists no work, talk or writing on AI.
+- Open Philanthropy's notes of a conversation with him on 2016-05-24, read in full on 2026-12-17
+  (archived as `sources/articles/2016-05-24-kaplan-open-philanthropy-conversation-notes.md`). They
+  are about persuading physicists to work on reducing risks from AI and hold no statement on
+  whether or when AGI arrives.
+
+His own slides of 2024 agree: he "Started working on AI in ~2018", and versions of the talk have
+been "evolving since 2019". Nothing found came close to a timeline statement, so no passage needed
+a ruling, as Clark's issue 18 did. **The condition holds as far as it was checked, and he joins.**
+Not covered by the check: his posts on X before 2018 (the account dates from 2009 and X cannot be
+searched from here), and any talk or interview before 2018 that the searches did not surface. If a
+statement on arrival dated before 2018 is later found in any of those, his place in the cohort is
+reviewed. The searches above are written into `data/search_log.csv` as `kaplan-001` onward when
+his collection adds his row to `data/speakers.csv`, because the search log takes only people on
+the panel.
+
+## 2026-12-17: a line for AGI, kept apart from the singularity test
+
+Decided by: me. Proposed on 2026-12-13 from three rulings of mine that day, after Alan D. Thompson's countdown reached 100%
+(`docs/panel-candidates.md`): the method (my three axes, each with a measure frozen in advance),
+that integration and depth read "not yet measurable" for now rather than being given tests of our
+own, and that availability is measured against ARC's own published human bar. The wording of the
+definition and the persistence rule are the session's. I read the proposal and adopted it as written
+on 2026-12-17 ("Adopt it"), with no cost limit for now and four quarters in a row. It was written
+as A44, a number another amendment took while it waited, so it is numbered A51.
+
+### A51. The AGI line is added, beside the singularity test and not part of it
+
+Applies to: new `docs/agi-line-definition.md` and `docs/agi-line-thresholds.json`.
+
+Was: the site tested whether we are entering the singularity, and drew no line for AGI itself.
+Position #65 in the Sentient Horizons record of positions says the change from tool to agent "has no
+line drawn for it yet".
+
+Now: a line for AGI on three axes (availability, integration and depth), drawn before any score is
+read against it. One public system must clear all three at once, in four quarters in a row, on
+public evidence only. Availability uses ARC-AGI on the ARC Prize Foundation's own neutral setup,
+against ARC's human bar (100% on its scale); ARC-AGI-3 stands in until ARC-AGI-4 launches, and the
+switch is an amendment made before that launch. Integration and depth read "not yet measurable",
+with Princeton's agent reliability tracker and Continual Learning Bench watched as candidates.
+Physical skill is shown beside the line and not scored. Every past system reads "not yet", and the
+line makes one prediction it can get wrong: depth clears last.
+
+Why: Thompson's countdown says AGI has arrived by adding up lab demonstrations he judges himself.
+A reader of this site should be able to see what would count here instead, decided before the
+answer is known.
+
+Not changed: the singularity test, its frozen values and everything scored. The AGI line does not
+feed the singularity test, and nothing about it is drawn on the site by this amendment.
+
+## 2026-12-19: the pages show less of the project's working notes
+
+Not a change to the method, and it has no amendment number. Nothing scored, counted or predicted
+moved. The pages now leave out text that served the project's own bookkeeping rather than a
+reader: the build's version code at the foot of every page, the line "Its date has not come" on
+each prediction whose year is still ahead, and the note that a verdict was decided when its
+prediction was entered. Dates on the claims page are spelled out in words, as on the rest of the
+site, and the survey steps on the home page are labeled by year. The record files keep all of it.
+
+## 2026-12-20: the pace part is scored from Epoch AI's Capabilities Index, put on METR's scale
+
+Decided by: mixed. A working session wrote three options and recommended the first: switch the pace part to
+the Epoch Capabilities Index, switch it to METR's new pooled set of tasks, or leave it frozen at METR's last
+scorable figure (43%). I chose the first on 2026-12-20, in my words: "Switch to Epoch". The options rest on
+the proposal of 2026-11-11 (`docs/leg-a-successor-proposal-2026-11-11.md`, written under A24). How the line
+was fitted again, the shape of the rows and the check shown beside the part are the session's calls, set out
+below. I chose on the proposal's figures (about 59% for the pace part and 37% for the headline); the session
+was told to stop and come back to me if the figures redone on the day of the switch differed from 59% by more
+than ten points. They differ by five.
+
+### A52. The pace part switches to the Epoch Capabilities Index; A24 is closed
+
+Applies to: `docs/singularity-entry-thresholds.json` (`leg_a`), `data/world_measures.csv` (new rows
+`epoch-eci-*` and `metr-th2-pooled-*`), `data/speakers.csv` (Epoch AI added, as a source and not a person on
+the panel), `data/epoch-eci/`, `scripts/site.py` and the new `scripts/epoch_eci.py`, section 2 of
+`docs/singularity-entry-definition.md`, and the weekly reading's instructions.
+
+Was: the pace part (part A) was scored only from METR's measurements of how long a programming job the best
+AI system gets right half the time (Time Horizon 1.1). METR stopped updating that series on 2026-09-08, and its
+tasks cannot measure past 16 hours, which the best system passed in April 2026. Every twelve-month window
+since then holds a reading past 16 hours, so the part has shown the same figure since the window ending
+2026-02-05: a doubling every 120.8 days, 43% of the way. A24 asked what replaces the series.
+
+Now:
+
+1. **The measure.** From 2026-12-20 the pace part is scored from the
+   [Epoch Capabilities Index](https://epoch.ai/eci), which [Epoch AI](https://epoch.ai/) works out for each AI
+   system from its results on many tests at once. The index has no top to its scale. The best system on the
+   index on the day it came out is the one that counts, as with METR's series.
+2. **The tie to METR's scale.** The index is not a job length, so it is put on METR's scale by a straight
+   line. Twenty systems have both a METR job length and an index score, from GPT-4 (March 2023) to GPT-5.4
+   (March 2026). Fitting the logarithm (base 2) of METR's job length against the index over those twenty, by
+   least squares, gives 4.7541 points of index per doubling of the job length, and the line accounts for 98%
+   of the spread. That is rounded to **4.75 points a doubling** and frozen. It is never refitted; only a
+   later dated amendment can change it. Only the slope enters the score: a doubling time in days is
+   365.25 × 4.75 divided by the index points gained a year. The line's starting point (an index of 114.13
+   for a one-minute job) only places the index on the chart. The proposal of 2026-11-11 fitted 4.74 on
+   Epoch's file of that day; the line was fitted again on the day of the switch, as the proposal said it
+   would be, on Epoch's file of 2026-12-20.
+3. **The overlap.** METR gives eleven scorable yearly doubling times. Set beside each, the index's figure
+   for the year ending most recently before it runs from 27% quicker than METR's to 20% slower, and averages
+   113.5 days against METR's 121.8. The two come closest at the join: over the year to 2025-12-11 the index
+   gives a doubling every 120.0 days, and METR, over the year to 2026-02-05, two months later, 120.8. They do
+   not agree year by year: for the same year to 2025-12-11, METR gave 139.2. Both use the frozen 4.75; the
+   workings record the unrounded fit too. The pictures and tables are in `docs/leg-a-switch-2026-12-20/` (the twenty
+   shared systems, every window of the index, the fitted line), beside the proposal's own of 2026-11-11 in
+   `docs/leg-a-successor-2026-11-11/`.
+4. **Where METR stops and the index starts.** Windows ending on or before 2026-02-05, METR's last scorable
+   window, stay scored on METR's measurements. Every window ending after it is scored on the index. The rule
+   that leaves a window unscored when it holds a reading past 16 hours applies to METR's windows only.
+5. **The reading on the day of the switch.** Over the year to 2026-12-11 (nine best-at-the-time systems, the
+   newest GPT-6.3 Astra), the index rose 16.8 points, a doubling every 103.5 days: **54% of the way** (it was
+   43%). The rule's second condition, that the doubling time got quicker in each of the last windows, is not
+   met (102.2, 102.0, then 103.5 days). The headline, the average share of the way over the parts that can
+   be measured, goes from 32% to **35%** (pace 54%, the AI-research share 52%, the economy 0%). The economy is
+   still the slowest part, and the answer is still "Not yet". The on-current-trends year for the pace part
+   moves from between 2028 and 2048 to between 2029 and 2039. That range rests on very little. Its far end
+   comes from a trend fitted over every scored yearly figure since 2024, which is now METR's figures up to
+   2026-02-05 followed by the index's, and it falls about 9 percent a year. Fitted over the index's figures
+   alone, the same trend gives anywhere from about 5 to about 80 years to the line, depending on which
+   early-2024 figure it starts from, and started later in 2024, no fall at all, so the line is never reached. The method of A25 is not changed here; the sentence is printed with
+   that caution for me to weigh.
+6. **Why 54% and not the proposal's 59%.** Two things changed between Epoch's files of 2026-11-11 and
+   2026-12-20. Epoch revised Claude Fable 5.2 down from 174.24 to 172.51, and a newer system, GPT-6.3 Astra
+   (174.70, 2026-12-11), now ends the latest window. Under the old file the latest window ended with
+   Fable 5.2's higher score, published two days after the system came out.
+7. **Revisions, rows and dated copies.** Epoch works its whole index out again as results arrive, so past
+   values move. Each time the weekly reading runs, `scripts/epoch_eci.py fetch` keeps a dated copy of Epoch's
+   table in `data/epoch-eci/` and appends to `data/world_measures.csv` a row for each new best-at-the-time
+   system, and a revision row (`-rev-` and the date) when a recorded system's value has moved by half a point
+   or more, about a tenth of a doubling. Rows are never edited; the site reads each system's latest row. Over
+   the six weeks from 2026-11-11, 2 of the 24 best-at-the-time systems moved by that much. Every recorded
+   system is checked, not only those still best at the time; a recorded system that drops out of Epoch's file,
+   or whose release date changes, gets no row and is flagged for me.
+8. **A check beside it, never scored.** METR's report of 2026-11-20
+   ([METR's capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)) adds a harder set
+   of 36 tasks, TH2, and fits job lengths over the old and new tasks pooled. On the pooled tasks METR finds a
+   doubling about every 110 days between May 2024 and September 2026 (its 95% range 63 to 150 days), and puts
+   its best system, GPT-6 Astra, at about 40 hours (13 to 2,645 hours). Those figures are recorded as
+   `metr-th2-pooled-*` rows and shown beside the part. They are not scored, because METR gives one fit over
+   the whole stretch rather than a figure for each year, and because a system's job length on the pooled
+   tasks is lower than on the old tasks, so the two are not on one scale. Over the same stretch the index
+   gives 104 days. METR's [time-horizons page](https://metr.org/time-horizons/) is still marked as no longer
+   actively updated.
+9. **The weekly reading while I am away.** A reading appends the index's rows on its own, but under the rule
+   for while I am away (`timeassembler/docs/away-mode.md`) a reading never changes a headline number. So if the
+   rows a reading appends would change the headline (the rounded share of the way on the home page) or an
+   on-current-trends year, the reading is pushed to its own branch instead of to `main`, and waits for me.
+
+The choice was not blind. The rule of A19 meant the line and the starting point could not be moved to suit a
+new measure, and they were not. But the choice among the options was made with the proposal's figures in view:
+the index read higher than METR's frozen figure.
+
+Why: the part had stopped moving. A figure ten months old says less every month, and leaving it frozen would
+have kept the headline on a reading that can no longer change. The index is the one candidate that can fill
+the part's formula without changing its line (30.44 days) or its starting point (187.8 days), both of which
+stay as they were. It is published by a group independent of the companies whose systems it scores, it can
+be downloaded and checked, and it is kept current.
+
+What the switch does not meet: the rule of 2026-10-08 (A19) said a replacement would be named *before* the
+old series stopped. That could not be met, because the series had already stopped when the first weekly
+reading noticed on 2026-10-16. The overlap was published (the proposal of 2026-11-11, and redone here) before
+the switch, and the switch is this entry.
+
+What to be careful of, also said on the page: the index's figures are test scores translated into job length
+through one fitted number, not jobs anyone timed. METR's results are one of the tests the index is worked out
+from, so the two are not fully independent. The proposal's other two candidates (MirrorCode and the Remote
+Labor Index) are not shown beside the part; METR's pooled tasks take that place as the check, being a job
+length published by the measure's original maker.
+
+Not changed: the line, the starting point, the twelve-month windows, the three-readings rule, the other three
+parts, and the backward test of 2026-10-09, which tried the rules on the past with a series of its own. The
+forecasts part (part B) is still defined on forecasts of METR's measure and is still not measurable; whether
+its definition follows this switch is a question for when its ledger is built.
+
+## 2026-12-20: the project's question is the one in my own account
+
+Decided by: mixed (proposed by a working session, chosen by me). Drafted on 2026-12-20 by a working
+session, from my account of the project of 2026-12-10
+(`timeassembler/docs/audits/agi-zeitgeist/johns-account-2026-12-10.md` in the TimeAssembler
+repository, given before I was shown any finding) and the first Drift Review sitting on this
+project, held on 2026-12-10. In that sitting I chose to rewrite the top of the method around my
+account, with the whether, when, now story either marked as planned and not under way, or dropped.
+I read the draft (pull request 119) and answered its three questions in the sixth Drift Review
+sitting on this project, on 2026-12-20, each time choosing from options the session wrote:
+
+- Whether to drop the whether, when, now story and streams M and F, or mark them as planned: "Drop it".
+- Whether "public" in my account means the academics of A31, or the polls and surveys are a voice
+  of their own: "Two voices, public beside". A31's two voices stay; public opinion is read through
+  the polls and surveys beside them and is not a voice of its own.
+- Whether to keep the sentence "So far that attempt is the singularity test": "Keep it".
+
+It follows A52, my ruling of the same day on the pace part.
+
+### A53. The method and the README open with the question in my account; the whether, when, now story is set aside
+
+Applies to: `docs/methodology-v2.md` (the status line; sections 0 and 1 rewritten; sections 5, 6
+and 7 set aside where never started; short notes in sections 2, 3, 4, 8, 11 and 12); `README.md` (the opening, two rows
+of the table of files, and step 6 of adding a row); and `scripts/site.py` (one paragraph of the home page and the opening of the
+About page).
+
+Was:
+
+- The README's working question was whether the main public argument moved from *whether* AGI is
+  possible, to *when* it arrives, to *whether today's systems are already close or improving
+  themselves*, with a method "built so the data can say no".
+- The method's section 1 described four streams of evidence (named experts, population surveys,
+  a newspaper sample, online forums) built to test that story, and section 7 set out the tests,
+  written in advance, with their failure conditions.
+- The method's status line said "frozen for the seed phase".
+
+Now:
+
+1. **The question.** Both documents open with one question in three framings, in my words: are
+   we in the singularity, has AGI arrived, when will superintelligence arrive.
+2. **Two ways in.** What people are saying (the two voices of A31, kept word for word apart from
+   its last sentence, which now points to the surveys, polls and forum trial),
+   and a direct attempt at an answer (the singularity test, with the AGI line of A51 beside it).
+3. **The whether, when, now story is set aside, not marked as planned.** So are the tests of
+   section 7, the newspaper stream (M) and the forum stream (F) beyond the one trial on
+   r/singularity. None of them was ever run or started. Their text stays in the history of the
+   method file. The panel's statements are still coded for the question each one raises.
+4. **The status line** says the method is in force and changes only by amendment, and why
+   "frozen for the seed phase" was taken out.
+5. **The public.** My account names "public and industry-leading sentiment". A31's two voices
+   stay as they are; public opinion is read through the opinion polls and surveys beside them,
+   and is not a voice of its own.
+6. **The pace measure** is named as A52 names it: Epoch AI's Capabilities Index, read on METR's
+   job-length scale at a frozen 4.75 index points per doubling, with METR's combined set of old and
+   new tasks shown beside it as a check and never scored.
+7. **Two passages of the site**, built by `scripts/site.py`, are brought in line with the three
+   answers above, after A52 merged. The home page's question "Has the argument moved" becomes what
+   the two voices have said and what the surveys, polls and forums around them show, with public
+   opinion read through the polls and surveys beside the voices. The opening of the About page,
+   which I edited and approved on 2026-10-21, now opens with the question in three framings and the
+   two ways in, and keeps its other sentences.
+
+Why: the documents told the project's story as a test of whether, when, now, and my account of
+what the project is for does not mention that story. Two of the four streams built to test it
+never started, so two of the three tests could not have been run as written, and the third was
+never run. Set aside rather than planned,
+because "planned" would promise work nothing is scheduled to do; I ruled "Drop it". Setting the story aside is not a finding that it is false: the tests were never run.
+
+Not changed: the panel, the codes, every row, everything scored, the singularity test and its
+frozen values, the AGI line and the claims ledger.
