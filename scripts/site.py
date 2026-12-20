@@ -952,6 +952,9 @@ SEARCH_TITLES: dict[str, tuple[str, str | None]] = {
     "/method/singularity-test/": ("Are we in the singularity? A measurable definition",
                                            "The four things that would all have to be true, and stay true for a year, "
                                            "for the AGI Zeitgeist to say we are entering the singularity, and how each is measured."),
+    "/method/agi-line/": ("When does AI count as AGI? A line drawn in advance",
+                          "What would have to be true before the AGI Zeitgeist says one public AI system has become "
+                          "generally intelligent, how each part is measured, and where each part stands today."),
     "/data/": ("AGI forecasts dataset: download the data (CSV)",
                "Every table behind the AGI Zeitgeist as CSV files, free to reuse under CC BY 4.0: the dated "
                "statements about AGI and the measures behind the singularity test."),
@@ -1065,7 +1068,7 @@ def shell(title, description, body, built, commit, *, canonical_path="/", backdr
 # worker/index.js. The lists written from the data (statements from tips, searches added, pieces the person did
 # not lead) are added to the end of the "kept up to date" page, where the old changelog page carried them.
 PAGES_DIR = ROOT / "pages"
-METHOD_ORDER = ["singularity-test", "statements", "leaders", "keeping-current"]
+METHOD_ORDER = ["singularity-test", "agi-line", "statements", "leaders", "keeping-current"]
 WORKING_FILES = f"{REPO}/tree/main/docs"
 AMENDMENTS_URL = f"{REPO}/blob/main/docs/amendments.md"
 
@@ -1211,7 +1214,7 @@ def render_method(built, commit):
             f'<ul class="method-list">{items}</ul>'
             f'<p>The tables behind every figure can be <a href="/data/">downloaded</a>. The full working files, with the '
             f'history of every rule and every change, are in <a href="{WORKING_FILES}" rel="noopener">the project\'s public repository</a>.</p></div>')
-    (out_root / "index.html").write_text(shell(f"How it works | {SITE_TITLE}", "The rules behind the AGI Zeitgeist: the singularity test, how statements are found and sorted, how the industry leaders' predictions are recorded, and how the record is kept up to date.",
+    (out_root / "index.html").write_text(shell(f"How it works | {SITE_TITLE}", "The rules behind the AGI Zeitgeist: the singularity test, the line for AGI, how statements are found and sorted, how the industry leaders' predictions are recorded, and how the record is kept up to date.",
                                                body, built, commit, canonical_path="/method/", eyebrow="How it works", h1="How the record is kept"), encoding="utf-8")
     amendments_stub()
     return len(pages)

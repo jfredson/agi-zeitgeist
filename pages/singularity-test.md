@@ -110,4 +110,6 @@ Crossing the mark would show that four stated measurements reached four stated l
 
 The test measures the world, and the rest of the site records what people expect. The two are kept apart on purpose, so that what people say never moves the test.
 
-The other pages on how the site works: [how a statement is found and sorted](/method/statements/), [how the industry leaders' predictions are recorded](/method/leaders/) and [how the record is kept up to date](/method/keeping-current/).
+The test also does not say whether any one AI system has become generally intelligent. That narrower question has [its own line](/method/agi-line/), drawn in advance in the same way, and the two never feed each other.
+
+The other pages on how the site works: [the line for AGI](/method/agi-line/), [how a statement is found and sorted](/method/statements/), [how the industry leaders' predictions are recorded](/method/leaders/) and [how the record is kept up to date](/method/keeping-current/).
