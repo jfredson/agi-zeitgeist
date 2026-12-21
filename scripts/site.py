@@ -54,6 +54,7 @@ DRAFT = "docs/singularity-entry-definition-draft-2026-10-07.md"
 DEFINITION = "docs/singularity-entry-definition.md"
 SITE_URL = "https://agizeitgeist.com"
 THRESHOLDS = DOCS / "singularity-entry-thresholds.json"
+AGI_LINE = DOCS / "agi-line-thresholds.json"
 REPO = "https://github.com/jfredson/agi-zeitgeist"
 
 # Same reference palette as charts.py (dataviz skill, categorical slots), fixed order.
@@ -686,6 +687,8 @@ SITE_CSS = """
 .card .ladder > div > b { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
 .card .ladder span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .card .ladder span b { color: var(--text-soft); font-weight: 600; }
+.card .line-note { border-top: 1px solid var(--line); padding-top: 14px; margin: 0 0 4px; }
+.card .line-note .ch { margin: 0 0 8px; }
 .card .foot { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; }
 .card .foot a { text-decoration: none; }
 @media (max-width: 960px) { .land { grid-template-columns: 1fr; gap: 28px; } }
@@ -1724,11 +1727,25 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <div><b>{int(latest['m'])}</b><span><b>Every task, better and cheaper than a human worker.</b> Even odds, from {latest['n'] or 'AI researchers'} in the <a href="{esc(latest['url'])}">largest survey</a> ({latest['date'].year}); one-in-ten odds by {hlmi10}. {int(b_pts[0]['m']) - int(latest['m'])} years closer than the {b_pts[0]['date'].year} survey said.</span></div>
 <div><b>{faol}</b><span><b>All human work could be automated.</b> Even odds, same survey. Factories and hospitals move far more slowly than software.</span></div>
 </div>
+{agi_line_note()}
 <p class="foot"><a href="#belief">The full record is below.</a></p>
 </aside>
 {side_news()}
 </div>
 </section>"""
+
+
+def agi_line_note():
+    """The home page's short reading of the line for AGI, from the latest filed reading in its thresholds file."""
+    av = json.loads(AGI_LINE.read_text())["availability"]
+    key = max(k for k in av if k.startswith("reading_"))
+    r = av[key]
+    when = long_date(key.removeprefix("reading_").replace("_", "-"))
+    return (f'<div class="line-note"><p class="ch">A line for AGI, drawn in advance</p>'
+            f'<p class="what"><b>Has one AI system become generally intelligent? Not yet.</b> '
+            f'The line reads three things at once, and only one of them can be measured today. On that one, the best system on '
+            f'<a href="https://arcprize.org/leaderboard">ARC-AGI-3</a>, {esc(r["best_system"])}, scored {r["score_percent"]:.0f}% as of {when}, '
+            f'against a line of {av["threshold_percent"]}%. <a href="/method/agi-line/">How the line for AGI works.</a></p></div>')
 
 
 def rail(sc, built, commit):
