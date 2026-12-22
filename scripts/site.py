@@ -744,6 +744,20 @@ details p { color: var(--text-soft); }
 figure.fig { border-radius: 0; }
 .footer-follow { margin: 4px 0 0; font-size: 12.5px; } .footer-follow a { color: var(--muted); }
 .news-follow { font-family: var(--sans); font-size: 13.5px; color: var(--muted); max-width: 760px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; }
+/* The email signup: under the headline number on the home page, and at the end of a news post. */
+.follow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px 22px 20px; }
+.follow h2.follow-label { font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--muted); margin: 0 0 8px; }
+.follow p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--text-soft); }
+.follow form { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.follow input { flex: 1 1 11rem; min-width: 0; padding: 10px 12px; font-family: var(--sans); font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; }
+.follow input::placeholder { color: var(--muted); }
+.follow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.follow .btn { font-size: 14px; padding: 10px 18px; }
+.first-signup { margin: 6px 0 28px; max-width: 600px; }
+.post .follow { margin: 30px 0 22px; }
+@media (max-width: 720px) {
+  .follow { padding: 16px 18px 18px; }
+}
 /* ---- news (tracker pattern, rules 4.10 to 4.13; John 2026-10-18) ---- */
 .news-list { list-style: none; padding: 0; margin: 0; max-width: 760px; }
 .news-item { border-top: 1px solid var(--line); padding: 18px 0; }
@@ -852,7 +866,7 @@ def render_news(built, commit):
                            "</section>")
         card = f"/news/{p['slug']}-card.png" if (out_root / f"{p['slug']}-card.png").exists() else None
         follow = '<p class="news-follow">Follow the news: <a href="/news/feed.xml">the feed</a> · <a href="https://x.com/SentHorizons" rel="noopener">@SentHorizons on X</a> · <a href="https://www.reddit.com/r/SentientHorizons/" rel="noopener">r/SentientHorizons on Reddit</a>.</p>'
-        article = f'<article class="post prose narrow">{p["html"]}{record_line}{follow}</article>'
+        article = f'<article class="post prose narrow">{p["html"]}{record_line}{signup()}{follow}</article>'
         recent = recent_news(dated, opener, p["slug"])
         body_html = f'<div class="post-layout">{article}{recent}</div>' if recent else article
         page = shell(f"{fm.get('title', p['slug'])} | {SITE_TITLE}", fm.get("summary", ""), body_html, built, commit,
@@ -1713,6 +1727,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <h1><span class="verdict">{answer}</span> Four things would all have to be true, and stay true for a year. Today none of them is.</h1>
 <p class="lede">The singularity is the idea that machines will one day get smarter so quickly that the world changes faster than anyone can keep up with. The step before it is artificial general intelligence, or AGI: a machine that can do most of the thinking work a person can. This site checks whether the singularity has started, and records when people expect AGI.</p>
 <p class="fresh">One of several projects by John Andrew Fredrickson on one question: which minds exist in the universe today, how far can they go, and how should we act as new ones appear? This one asks how close machines are to doing most of the thinking work a person can. <a href="/about/#fits">See how the projects fit together.</a></p>
+<div class="first-signup">{signup()}</div>
 <p class="kicker">The four pillars of the singularity</p>
 <div class="conds">{rows}</div>
 <p class="fresh">Each bar shows how far that measure has come since {sc['reference_year']} toward the line where it would count.</p>
@@ -1734,6 +1749,21 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 {side_news()}
 </div>
 </section>"""
+
+
+def signup():
+    """The email signup, on the home page and at the end of every news post (2026-12-22). The Sentient
+    Horizons newsletter is the one list for the whole family of sites. A plain form that posts straight to
+    the newsletter service, so no key lives here; the service sends an email the reader must confirm, and
+    records which page a signup came from."""
+    base = "https://buttondown.com"
+    return (f'<aside class="follow" aria-labelledby="follow-title"><h2 class="follow-label" id="follow-title">Get the news by email</h2>'
+            f'<p>News from the AGI Zeitgeist goes out in the <a href="https://sentient-horizons.com/">Sentient Horizons</a> newsletter, '
+            f'along with new essays and news from the sister sites.</p>'
+            f'<form action="{base}/api/emails/embed-subscribe/sentienthorizons" method="post" target="popupwindow" '
+            f"""onsubmit="window.open('{base}/sentienthorizons', 'popupwindow')">"""
+            f'<input type="email" name="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">'
+            f'<button class="btn" type="submit">Subscribe</button></form></aside>')
 
 
 def agi_line_note():
