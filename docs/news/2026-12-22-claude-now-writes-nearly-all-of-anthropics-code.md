@@ -3,7 +3,7 @@ title: Claude now writes nearly all of Anthropic's code, says the head of Claude
 date: 2026-12-22
 status: published
 kind: flagged-item-ruled
-summary: In March 2025 the head of Anthropic said AI would be writing 90 percent of the code within six months, and perhaps all of it within a year. The creator of the company's coding tool now says that Claude, its AI, writes nearly all of it. This post sets the forecast beside every figure published since, and says what they do and do not show.
+summary: In March 2025 the head of Anthropic said AI would be writing 90 percent of the code within six months, and perhaps all of it within a year. The creator of the company's coding tool now says that Claude, its AI, writes nearly all of it. This post sets the forecast beside figures published since, and says what they do and do not show.
 records: [C, A49]
 after: "Forecast in March 2025: 90 percent of the code. Anthropic's count for September 2026: over 90 percent"
 sources:
