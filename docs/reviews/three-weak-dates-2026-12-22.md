@@ -29,7 +29,7 @@ the audio.
 | Claims page, long-time thinkers counted | 9 | 7 |
 | Claims page, their middle year | 2030 | 2030 |
 | Leaders naming a year before that | 7 of 12 | 7 of 12 |
-| Builders against the others, middle guess since 2023 | 2029 and 2030.25 | 2029 and 2030.25 |
+| Builders against the others, middle guess since 2023 | 2029 and 2030 | 2029 and 2030 (corrected 2026-12-23; this said 2030.25) |
 
 **The side effect.** The home page uses each person's latest date however old it is. Without the 2024
 post, Yudkowsky falls back to a 2018 remark ("It could be 50 years away. It could be two years away"),

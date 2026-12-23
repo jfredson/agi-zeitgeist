@@ -2302,3 +2302,41 @@ Yudkowsky. Clark stays, at his date of 2026-05-07, which the record places at 20
 
 Not changed: the panel, the singularity test and its headline, the AGI line, the claims ledger, and every other row.
 The other rows were not rechecked for the same fault.
+
+## 2026-12-23: fourteen more years that were not dates for AGI
+
+Decided by: mixed (proposed by a working session, approved by me). After A54, a session read the other 353 dated
+statements against the same rule and reported eight clear cases and six judgment calls
+(`docs/reviews/dated-statements-recheck-2026-12-23.md`). I answered: "Take off all 14".
+
+### A55. Fourteen years come off the record
+
+Applies to: fourteen rows of `data/statements.csv`; `docs/codebook.md` (section 5, one sentence under `not_arrival`).
+
+Was: each of these statements carried a year that the figures counted as a date for AI matching people.
+
+Now: the year is taken out and the row is tagged `not_arrival`, as in A54. The words, the sources and the other
+codes stay, and each row's notes keep the old values and the reason.
+
+- **Clear cases.** Jack Clark, 2028 and 2026 (`clark-2026-49`, `clark-2026-29`); Jared Kaplan, 2027 and 2030
+  (`kaplan-2024-11`, `kaplan-2025-10`); Kai-Fu Lee, 2118 (`kaifulee-2018-02`); Nick Bostrom, 2050
+  (`bostrom-2014-02`); Yoshua Bengio, 2034 (`bengio-2024-02`); Elon Musk, 2019 (`musk-2014-03`).
+- **Judgment calls.** Eli Lifland, 2027 twice (`lifland-2025-23`, `lifland-2025-33`); Jared Kaplan, 2029 and 2033
+  twice (`kaplan-2024-19`, `kaplan-2023-11`, `kaplan-2023-14`); Dario Amodei, 2025 (`amodei-2023-01`).
+
+| Figure | Before | After |
+|---|---|---|
+| Home page, exact middle of the experts' latest dates (shown as "about 2030") | 2029.5 | 2030 |
+| Home page, people counted and range | 22, 2026 to 2094 | the same |
+| Home page, Jack Clark's date | 2028 | 2030 (`clark-2025-45`, 2025-09-18) |
+| Claims page, long-time thinkers and their middle year | 7, 2030 | the same |
+| Leaders naming a year before that | 7 of 12 | the same |
+| Builders chart, middle guess since 2023: builders, and those who study AI | 2029 and 2030 | 2029 and 2030.25 |
+
+A correction to A54: its table gives the home page's middle after the change as 2030. The exact figure was 2029.5,
+which the page rounds up.
+
+Not changed: the panel, the singularity test and its headline, the AGI line, the claims ledger, and every other
+row. Two things are left open. Twelve statements in the builders chart give a low or a high chance of AGI by a
+year, not a best guess, and the claims page leaves years like that out. And a few dated statements about other
+capabilities have the same fault, though no figure reads them.

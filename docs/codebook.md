@@ -270,6 +270,8 @@ As in version 1, with four tags (in notes) for claims that aren't arrival dates:
 - **`not_arrival: YYYY`** (A54, 2026-12-22) for a year the words mention without naming it as
   when the capability arrives: a year that only "can't be ruled out", a year said to feel
   faster than this one, or the year something else happens (today's children starting work).
+  A55 (2026-12-23) adds: an estimate reported as someone else's, a year raised in order to doubt
+  it, and a year called "plausible" by a speaker whose own estimate is later.
   Leave `timeline_year` blank and code `timeline_type: qualitative`, so that no chart or count
   reads it as a date. A hedged date ("may", "might" or "could" arrive by 2030) is still a date
   and keeps its year (ruling 10).
