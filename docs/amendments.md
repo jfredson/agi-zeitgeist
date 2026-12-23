@@ -2256,3 +2256,49 @@ because "planned" would promise work nothing is scheduled to do; I ruled "Drop i
 
 Not changed: the panel, the codes, every row, everything scored, the singularity test and its
 frozen values, the AGI line and the claims ledger.
+
+## 2026-12-22: a year someone only mentions is not a date for AGI
+
+Decided by: mixed (proposed by a working session, approved by me). A session drafting a year-end picture
+found three people placed at years they had not named for AGI. It reported what each had said and what would change
+(`docs/reviews/three-weak-dates-2026-12-22.md`), and I answered: "Make the correction".
+
+### A54. Three years come off the record, and the home page counts only dates given since 2023
+
+Applies to: three rows of `data/statements.csv`; `docs/codebook.md` (section 5, a new tag); `scripts/validate.py`
+(the check for the tag); `scripts/site.py` (the home page's "When?" card).
+
+Was:
+
+- Three statements carried a year that the figures counted as a date for AI matching people:
+  Nick Bostrom, 2036 to 2046 (`bostrom-2026-20`); Jack Clark, 2027 (`clark-2026-139`); Eliezer Yudkowsky,
+  2027 (`yudkowsky-2024-02`).
+- The home page took each expert's latest date however old it was, so some dated from 2015 to 2021.
+
+Now:
+
+1. **The three years are taken out.** The words, the sources and the other codes stay. Bostrom's years are
+   when today's young children would start work, and in the same interview he says it "would be fair to
+   call it AGI" of today's systems. Clark's year is about how fast next year will feel. Yudkowsky says
+   only that 2027 can't be ruled out. Each row's notes keep the old values.
+2. **A new tag, `not_arrival: YYYY`,** marks a year the words mention without naming it as when the
+   capability arrives. Its year field stays blank, as with `not_by`. A hedged date ("could arrive by 2030")
+   is still a date and is not touched.
+3. **The home page counts only dates given since 2023,** as the claims page already does.
+
+What moved, worked out before and after on the same day:
+
+| Figure | Before | After |
+|---|---|---|
+| Home page, middle of the experts' latest dates | 2030, from 30 people | 2030, from 22 people |
+| Home page, the range beside it | 2026 to 2300 | 2026 to 2094 |
+| Claims page, long-time thinkers counted | 9 | 7 (Bostrom and Yudkowsky leave) |
+| Claims page, their middle year | 2030 | 2030 |
+| Leaders naming a year before that | 7 of 12 | 7 of 12 |
+
+Of the eight people who leave the home page's count, six last gave a date before 2023: Rodney Brooks, Erik
+Brynjolfsson, David Chalmers, Jürgen Schmidhuber, Murray Shanahan and Toby Walsh. The other two are Bostrom and
+Yudkowsky. Clark stays, at his date of 2026-05-07, which the record places at 2028.
+
+Not changed: the panel, the singularity test and its headline, the AGI line, the claims ledger, and every other row.
+The other rows were not rechecked for the same fault.
