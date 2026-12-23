@@ -421,6 +421,10 @@ def check_timeline(f, i, r):
     if re.search(r"not_by:\s*\d{4}", r["notes"] or ""):
         if tt != "qualitative" or low:
             err(f, i, "not_by rows must be timeline_type qualitative with timeline_year blank")
+    # A year the words mention without naming it as when the capability arrives (A54).
+    if re.search(r"not_arrival:\s*\d{4}", r["notes"] or ""):
+        if tt != "qualitative" or low:
+            err(f, i, "not_arrival rows must be timeline_type qualitative with timeline_year blank")
     if "lower_bound" in note_tags(r["notes"]) and not low:
         err(f, i, "lower_bound rows need the bound in timeline_year")
 

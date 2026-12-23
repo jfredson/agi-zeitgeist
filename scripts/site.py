@@ -1641,8 +1641,8 @@ def market_page(api_url):
     return api_url
 
 
-def expert_dates():
-    """Each traced expert's latest dated statement giving a year for AGI (a machine matching people at
+def expert_dates(since=2023):
+    """Each traced expert's latest dated statement since `since` (A54, as the claims page counts) giving a year for AGI (a machine matching people at
     thinking work: target broad_competence), where the statement accepts, hedges or conditions it.
     Returns (median year, low, high, [(name, year, date, url)])."""
     speakers = {r["speaker_id"]: r["name"] for r in read("speakers.csv")}
@@ -1653,7 +1653,7 @@ def expert_dates():
             continue
         if r["target_capability"] != "broad_competence" or not r.get("timeline_year"):
             continue
-        if r["endorsement"] not in ("accepts", "uncertain", "conditional"):
+        if r["endorsement"] not in ("accepts", "uncertain", "conditional") or int(r["date"][:4]) < since:
             continue
         if r["speaker_id"] not in latest or r["date"] > latest[r["speaker_id"]]["date"]:
             latest[r["speaker_id"]] = r
@@ -1738,7 +1738,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <p class="ch-big">When?</p>
 <p class="ch">It depends what you mean by AGI</p>
 <p class="big">about {med}</p>
-<p class="what"><b>Machines match people at thinking and digital work.</b> The middle of the latest dates from the {len(ex_rows)} experts traced so far ({lo} to {hi}).{market}</p>
+<p class="what"><b>Machines match people at thinking and digital work.</b> The middle of the latest dates from the {len(ex_rows)} experts on the panel who have given one since 2023 ({lo} to {hi}).{market}</p>
 <div class="ladder">
 <div><b>{int(latest['m'])}</b><span><b>Every task, better and cheaper than a human worker.</b> Even odds, from {latest['n'] or 'AI researchers'} in the <a href="{esc(latest['url'])}">largest survey</a> ({latest['date'].year}); one-in-ten odds by {hlmi10}. {int(b_pts[0]['m']) - int(latest['m'])} years closer than the {b_pts[0]['date'].year} survey said.</span></div>
 <div><b>{faol}</b><span><b>All human work could be automated.</b> Even odds, same survey. Factories and hospitals move far more slowly than software.</span></div>
