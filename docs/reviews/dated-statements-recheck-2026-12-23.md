@@ -1,7 +1,8 @@
 # The other dated statements, rechecked for years nobody named for AGI
 
-Written 2026-12-23, after amendment A54 took three such years off the record. **Nothing in `data/` was
-changed.** All 353 statements with a year that accept, hedge or put a condition on it were read against
+Written 2026-12-23, after amendment A54 took three such years off the record. This is the report as
+written before anything was changed. **All fourteen years were approved for removal and taken off the same
+day: amendment A55 in `docs/amendments.md`.** All 353 statements with a year that accept, hedge or put a condition on it were read against
 the rule of A54: the year has to be when the speaker says the capability arrives.
 
 **In short: eight more years should come off, and six are a judgment call. The home page still says
