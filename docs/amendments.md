@@ -1814,6 +1814,30 @@ posts on X before 2018, and one 2015 podcast that has no transcript. If a statem
 dated before 2018 is later found in any of those, his place in the cohort is reviewed. His
 collection (301 statements, 2018 to 2026) entered the record with pull request 97.
 
+## 2026-12-11: a year in review joins the kinds of news post
+
+Decided by: me. On 2026-11-15 I ruled that all five tracker sites get the same "year in review" kind
+of news post, so that each can look back over its year. This site's news check has carried the kind
+since then, on the branch that holds the first one, but no amendment recorded it, while the weekly
+review was given one (A38). This amendment records it. (It was first written as A43 on its branch;
+the forecasts-ledger amendment took that number on the main branch the same day, so this one became A44. On 2026-12-16 the intake-queue amendment took A44 on the main branch, and by the end of that day the main branch had reached A47, so this one is now A48.)
+
+### A48. A year in review joins the kinds of news post
+
+Applies to: `scripts/check_news.py`, `scripts/news_cards.py`, `scripts/site.py`.
+
+Was: a news post was one of eight kinds, the seven of A38's "Was" and the weekly review, and every
+record a post names must show a dated change within fourteen days of the post.
+
+Now: a ninth kind, `year-in-review`, shown as "the year in review". It looks back over one calendar
+year and says what to watch in the next. There is at most one in a calendar year. For it the
+fourteen-day rule is replaced: every amendment the post names must carry a date in the post's own
+calendar year, so a review still cannot announce what the record does not show that year. It is
+held to every other rule the other kinds are held to, and like the weekly review it changes nothing
+by itself.
+
+Not changed: the other eight kinds and their rules, and everything scored.
+
 ## 2026-12-17: no claim is judged before the evidence that would settle it is out
 
 Decided by: me, on 2026-12-17, in a brief written in a planning chat and carried out by a session
