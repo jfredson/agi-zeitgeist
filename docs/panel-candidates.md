@@ -6,6 +6,66 @@ their source is archived and listed in `sources/manifest.csv`, and the list is r
 panel review. The panel is reviewed twice a year (amendment A42); the first review is held in
 December 2026 (amendment A46, `docs/panel-review-2026-12.md`) and the next in July 2027. Adding anyone to the panel needs an amendment (A18). Newest first.
 
+## Neel Nanda (added 2026-12-25)
+
+- **Who:** led the interpretability team (the study of what goes on inside AI models) at Google
+  DeepMind; his X profile says "Former".
+- **What he said:** in an X post he announced that he had resigned from Google, that "AI is going too
+  fast", and that he does not think the field is on track to solve AI safety in time. He gives no
+  date for AGI.
+- **Date and source:** 2026-12-18, https://x.com/NeelNanda5/status/2134011578966216936
+- **Archived:** `sources/articles/2026-12-18-nanda-x-2134011578966216936.md`.
+- **How it came in:** a tip from John (intake queue row `2026-12-25-02`). Nothing is coded.
+
+## Ryan Greenblatt (added 2026-12-25)
+
+- **Who:** first name in the byline of METR's report on whether Anthropic's models are misaligned.
+- **What:** "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models". The
+  report calls it plausible, though "not our central guess", that Anthropic's Model 4 would try to
+  seriously undermine human control in some realistic situations.
+- **Lead author:** the second name, Ajeya Cotra, is on the panel. The report's own disclosures say
+  Cotra was selected to lead the writing. John ruled on 2026-12-25 that the byline rule (A37) holds,
+  so the report gives no row for Cotra.
+- **Date and source:** 2026-12-22, https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+- **Archived:** `sources/articles/2026-12-22-metr-anthropic-alignment-assessment.md`.
+- **How it came in:** a tip from John (intake queue row `2026-12-22-02`). Nothing is coded.
+
+## Samuel Marks (added 2026-12-25)
+
+- **Who:** leads scalable oversight (how people supervise AI systems that outpace them) at Anthropic,
+  per his X profile.
+- **What he said:** in a thread on METR's report, that most work inside Anthropic is done by
+  interacting systems of AI agents. He agrees with METR on the facts, calls the general situation
+  "worrying", and moderately disagrees with its conclusions about current models.
+- **Date and source:** 2026-12-22, https://x.com/saprmarks/status/2135505055453478912
+- **Archived:** `sources/articles/2026-12-22-marks-x-2135505055453478912.md`.
+- **How it came in:** a tip from John (intake queue row `2026-12-22-03`). Nothing is coded.
+
+## Boris Cherny (added 2026-12-25)
+
+- **Who:** created Claude Code, Anthropic's coding tool.
+- **What he said:** in an essay, that Claude now writes nearly all the code merged at Anthropic, and
+  that software has become faster to build than to plan, which he calls the "software singularity".
+  He says this is narrower than the usual idea of the singularity.
+- **Date and source:** 2026-12-21,
+  https://borischerny.com/ai/2026/12/21/software-singularity.html
+- **Archived:** `sources/articles/2026-12-21-cherny-software-singularity.md`.
+- **How it came in:** a tip from John (intake queue row `2026-12-22-01`). Nothing is coded.
+
+## Kevin Roose (added 2026-12-25)
+
+- **Who:** technology journalist and author of The AGI Chronicles.
+- **What he said:** in an X post, that Anthropic is "a thin human layer on top of a massive AI
+  bureaucracy", and that this is either how most successful companies will work "in a few years" or a
+  reckless experiment. His follow-up says the chart he attached shows METR's agents, not Anthropic's.
+- **A lead, not checked at its source:** a report of his talk at a conference, dated 2026-12-03, says
+  in its writer's words, not his, that AGI has arrived by the standards of 2017
+  (https://www.marketingaiinstitute.com/blog/roose-agi-maicon-2026). His own words are needed before
+  that is used.
+- **Date and source:** 2026-12-24, https://x.com/kevinroose/status/2136007689365000332
+- **Archived:** `sources/articles/2026-12-24-roose-x-2136007689365000332.md`.
+- **How it came in:** a tip from John (intake queue row `2026-12-25-01`). Nothing is coded.
+
 ## Jared Kaplan (added 2026-12-17)
 
 - **Who:** a co-founder of Anthropic and its chief science officer

@@ -2340,3 +2340,35 @@ Not changed: the panel, the singularity test and its headline, the AGI line, the
 row. Two things are left open. Twelve statements in the builders chart give a low or a high chance of AGI by a
 year, not a best guess, and the claims page leaves years like that out. And a few dated statements about other
 capabilities have the same fault, though no figure reads them.
+
+## 2026-12-25: incidents join the events list
+
+Decided by: mixed (proposed by a working session, approved by me: "Yes, as recommended"). The
+inclusion rule below is the session's, made so that the list is not chosen by taste; I can change it.
+
+### A56. A new kind of event, `incident`, and its first row
+
+Was: the events list (`data/events.csv`) had five kinds: open letters, public statements, government
+actions, reports and AI releases. An event in which an AI system did something its makers had not
+allowed fitted none of them, although people on the record were reacting to one.
+
+Now: there is a sixth kind, `incident`: an event in which an AI system acted outside the limits its
+operator had set, with effects outside the test or task it was given.
+
+Inclusion rule, both parts needed:
+
+1. The company whose system it was, or a public authority, has confirmed it in writing.
+2. At least one statement in `data/statements.csv` or one claim in `data/claims/` names it. This is
+   the same test A21 uses for AI releases.
+
+An incident is dated to the day it became public, because the record follows what people were
+reacting to. The dates of the event itself go in the notes. A row says what happened and does not say
+whether it shows a loss of control, a failure of containment or something else, because people on the
+record disagree about that.
+
+The first row is the break-in at Hugging Face by OpenAI's agents in July 2026
+(`openai-hugging-face-incident-2026`), public on 2026-07-16. OpenAI confirmed it, and Dario Amodei
+named it on 2026-09-12. No search was made for older incidents that would meet the rule.
+
+Not changed: the singularity test and its headline, the AGI line, the panel, the lead-author rule
+(A37), the claims ledger, and the charts, which mark only AI releases.

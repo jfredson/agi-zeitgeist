@@ -31,7 +31,8 @@ These come from version 1 and still apply; the agent implementation entry in
   `sampled`, log the sampling. Statements are counted by passage: each distinct passage
   of one essay, talk or interview is its own statement (decided 2026-10-18, A28).
 - **events.csv** fields: event_id, date, date_precision, event_type (`open_letter`,
-  `public_statement`, `government_action`, `report`), title, description, source_url,
+  `public_statement`, `government_action`, `report`, `ai_release` (A21), `incident`
+  (A56)), title, description, source_url,
   notes. Epoch AI reports are `report` events. Searches behind it use speaker_id
   `events` in the search log. A bill is a `government_action` only when it passes a chamber
   of a legislature or becomes law, dated from the legislature's own record; a bill that has
