@@ -174,6 +174,17 @@ amendment A21's rule, that the system is named in at least one statement in
 statement naming it flags the release for adding. Whether a report or a statement is of the
 record's kind is read strictly: when two readers could disagree, it is `flagged`, not added.
 
+#### Results made mainly by AI (from 2026-12-25)
+
+The table `data/ai_results.csv` (amendment A57) lists results its makers say were produced mainly by
+an AI system on a famous problem. Each week the reading does two things. It opens the `check_source`
+of every row not yet `outside_confirmed`, and searches once for news of each confirmed one, to see
+whether the check has changed. It also runs two searches for new results on the problems A57's item 3
+allows. A new result that meets the rule is a `new-row`. A changed check updates the row's `check`,
+`check_date`, `check_note` and `check_source`, and the reading's report says what it was before.
+Whether a result is mainly the AI's work, or meets the rule at all, is `flagged` when two readers
+could disagree. Nothing in the table is scored.
+
 ### Part 4: every person on the panel (from 2026-10-21)
 
 Until 2026-10-21 the panel was deferred from the weekly reading, for two reasons: full collection

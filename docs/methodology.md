@@ -30,6 +30,9 @@ These come from version 1 and still apply; the agent implementation entry in
   coded `claimed` or `demonstrated`), sample the rest at every third by date, tag
   `sampled`, log the sampling. Statements are counted by passage: each distinct passage
   of one essay, talk or interview is its own statement (decided 2026-10-18, A28).
+- **ai_results.csv** (A57): results on famous problems that their makers say were produced mainly by
+  an AI system, each with `why_listed` (`clay`, `smale`, `prize`, or `start` for the four approved in
+  November 2026) and `check`, which says how far people outside the maker have checked it. Never scored.
 - **events.csv** fields: event_id, date, date_precision, event_type (`open_letter`,
   `public_statement`, `government_action`, `report`, `ai_release` (A21), `incident`
   (A56)), title, description, source_url,
