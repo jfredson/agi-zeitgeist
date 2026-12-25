@@ -254,7 +254,7 @@ started. Humanity is close to building digital superintelligence…"
 
 ## 5. Timeline fields
 
-As in version 1, with three tags (in notes) for claims that aren't arrival dates:
+As in version 1, with four tags (in notes) for claims that aren't arrival dates:
 
 | field | rule |
 |---|---|
@@ -267,6 +267,16 @@ As in version 1, with three tags (in notes) for claims that aren't arrival dates
 - **`not_by: YYYY`** for "it won't happen by YYYY". Leave `timeline_year` blank and code
   `timeline_type: qualitative`. These are not arrival dates and charts must not plot
   them as such.
+- **`not_arrival: YYYY`** (A54, 2026-12-22) for a year the words mention without naming it as
+  when the capability arrives: a year that only "can't be ruled out", a year said to feel
+  faster than this one, or the year something else happens (today's children starting work).
+  A55 (2026-12-23) adds: an estimate reported as someone else's, a year raised in order to doubt
+  it, and a year called "plausible" by a speaker whose own estimate is later.
+  Leave `timeline_year` blank and code `timeline_type: qualitative`, so that no chart or count
+  reads it as a date. A hedged date ("may", "might" or "could" arrive by 2030) is still a date
+  and keeps its year (ruling 10).
+  *Example, `yudkowsky-2024-02`:* "AGI by 2027 is plausible... because we are too ignorant to
+  rule it out" → `endorsement: uncertain`, `timeline_year` blank, `not_arrival: 2027`.
 - **`lower_bound`** for "at least N years" or "no sooner than YYYY". Fill
   `timeline_year` with the bound and add the tag. With `timeline_type: range`, the high
   bound may be left blank (open-ended minimum, A15 ruling 5).

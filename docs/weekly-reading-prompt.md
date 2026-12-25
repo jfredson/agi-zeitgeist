@@ -128,7 +128,7 @@ the kinds of document I have ruled out, so they are not flagged again):
 ## 3. Part 3: events
 
 For each kind in `data/events.csv` (`open_letter` and `public_statement` together,
-`government_action`, `report`, `ai_release`), two or more web searches for the window, read
+`government_action`, `report`, `ai_release`, `incident`), two or more web searches for the window, read
 against the primary record. One item per kind.
 
 - An open letter, statement, government action or report dated inside the window on its own
@@ -139,6 +139,14 @@ against the primary record. One item per kind.
 - An AI release is a `new-row` only when the system is named in at least one statement in
   `data/statements.csv` (amendment A21): `grep -i "<name>" data/statements.csv`. Otherwise
   `noted`, naming the release.
+- An incident is a `new-row` only when it meets both parts of amendment A56: the company whose
+  system it was, or a public authority, has confirmed it in writing, and at least one statement in
+  `data/statements.csv` or claim in `data/claims/` names it. Otherwise `noted`, naming the incident.
+- Results made mainly by AI, `data/ai_results.csv` (amendment A57; never scored): open the
+  `check_source` of every row whose `check` is not `outside_confirmed`, search once for news of each
+  confirmed row, and update `check`, `check_date`, `check_note` and `check_source` where the check has
+  changed, saying in the report what it was before. Run two searches for new results on a problem A57's
+  item 3 allows; one that meets the rule is a `new-row`, and a doubtful one is `flagged`.
 - Whether a report or statement is of the record's kind is read strictly. When two readers
   could disagree (an industry report, a corporate pledge, an announcement rather than an
   action), it is `flagged`, not added.

@@ -1,6 +1,6 @@
 ---
 title: Claude now writes nearly all of Anthropic's code, says the head of Claude Code
-date: 2026-12-22
+date: 2026-12-25
 status: published
 kind: flagged-item-ruled
 summary: In March 2025 the head of Anthropic said AI would be writing 90 percent of the code within six months, and perhaps all of it within a year. The creator of the company's coding tool now says that Claude, its AI, writes nearly all of it. This post sets the forecast beside figures published since, and says what they do and do not show.
@@ -51,7 +51,7 @@ Only the first figure comes from outside the company, and the others do not all 
 
 Cherny's numbers have also run ahead of his company's before. In January 2026 he said that "pretty much 100%" of the code across Anthropic was written by AI. In [the same Fortune report](https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/) the company's spokesperson gave the lower range in the table, and the report put Claude Code at about 90 percent. On the podcast he explained the difference for Claude Code: the team had been [working out how to attribute the last 10 percent](https://lexfridman.com/boris-cherny-katelyn-lesse-transcript) so that it could state the figure accurately.
 
-Writing the code is also only part of making software. Cherny says that people at Anthropic now spend most of their effort on deciding what to build, designing the system as a whole and working out how to check it, and that steering the AI to correct code [can still take a lot of human work](https://borischerny.com/ai/2026/12/21/software-singularity.html). Anthropic's own study found that about 75 percent of the code changes made by its AI were still largely in place a month later, against about 85 percent of those made by people ([the study](https://www.anthropic.com/institute/scaling-agents)).
+Writing the code is also only part of making software. Cherny says he increasingly finds that most of the work is deciding what to build, designing the system as a whole and working out how to check it, and that steering the AI to correct code [can still take a lot of human work](https://borischerny.com/ai/2026/12/21/software-singularity.html). Anthropic's own study found that about 75 percent of the code changes made by its AI were still largely in place a month later, against about 85 percent of those made by people ([the study](https://www.anthropic.com/institute/scaling-agents)).
 
 ## A smaller kind of singularity
 
@@ -59,7 +59,7 @@ Cherny calls this moment the "software singularity", and defines it as "the poin
 
 ## What it changes here
 
-My test does not move. Its third part asks how much of the work of building AI is done by AI, and writing code is one piece of that work. The figure it uses is Anthropic's estimate that its AI led [26 percent of the company's research and development in August 2026](https://www.anthropic.com/institute/measuring-pace-of-ai-development). An AI can type nearly all of the code while people still lead most of the research.
+My test does not move. Its third part asks how much of the work of building AI is done by AI, and writing code is one piece of that work. The figure it uses is Anthropic's estimate that its AI led [26 percent of the company's AI research and development in August 2026](https://www.anthropic.com/institute/measuring-pace-of-ai-development). An AI can type nearly all of the code while people still lead most of the research.
 
 Both of Amodei's predictions are still open on [the claims page](/claims/). I am holding the first until December 31st, 2026, and that is also the day the second falls due, so any new count from Anthropic before then can be weighed ([the rule on waiting for evidence](https://github.com/jfredson/agi-zeitgeist/blob/main/docs/amendments.md)).
 

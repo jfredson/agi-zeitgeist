@@ -1322,6 +1322,7 @@ def copy_data():
             "events.csv": "dated events such as open letters and government actions",
             "search_log.csv": "every search that was run to find a statement, so that someone else can run it again",
             "claims.csv": "the claims ledger as one table: each dated prediction by a person on the list, in their words, with its test and its verdict",
+            "ai_results.csv": "results in mathematics and science made mainly by AI, each with how far people outside its maker have checked it; shown on the claims page and never scored",
             "wide_list_candidates.csv": "the wider list of well-known people the experts were chosen from, and where each name came from"}
     size = lambda f: f"{f.stat().st_size // 1024 + 1} KB"  # noqa: E731
     li = lambda f, what="": (f'<li><a href="{esc(f.relative_to(out).as_posix())}">{esc(f.relative_to(out).as_posix())}</a> ({size(f)})'  # noqa: E731
@@ -1453,6 +1454,55 @@ def verdict_note(c):
     return f"{when}." if when else ""
 
 
+# Amendment A57 (2026-12-25): results made mainly by AI, listed on the claims page and never scored.
+AI_RESULT_CHECK_WORDS = {
+    "maker": "only the maker's word so far",
+    "outside_partial": "partly checked by people outside the maker",
+    "outside_confirmed": "confirmed by people outside the maker",
+    "disputed": "disputed",
+    "withdrawn": "withdrawn",
+}
+AI_RESULT_SCOPE_WORDS = {"whole": "the whole problem", "version": "one version of the problem",
+                         "bound": "a better bound, not the whole problem", "disproof": "a disproof"}
+CLAY, SMALE = "https://www.claymath.org/millennium-problems/", "https://en.wikipedia.org/wiki/Smale%27s_problems"
+AI_RESULT_LISTED_WORDS = {"clay": f'it is one of the <a href="{CLAY}">Millennium Prize Problems</a>, or a step on one',
+                          "smale": f'it is on <a href="{SMALE}">Smale’s list</a>',
+                          "prize": "it carries a prize of a million dollars",
+                          "start": "it was one of the four results the list began with"}
+
+
+def ai_results_section():
+    """The table of results made mainly by AI (data/ai_results.csv). Read here only: no gauge,
+    progress number or headline reads it (A57 item 1)."""
+    rows = sorted(read("ai_results.csv"), key=lambda r: r["announced"], reverse=True)
+    items = []
+    for r in rows:
+        since = f' On record as an open problem since {esc(r["open_since"])} (<a href="{esc(r["open_since_source"])}">source</a>).' if r["open_since"] else ""
+        routes = ", ".join({"lean": "a proof a computer checks (Lean)", "paper": "a paper", "code": "code", "data": "the example or data itself"}[x]
+                           for x in r["check_route"].split(";") if x)
+        items.append(f'<li id="{esc(r["result_id"])}"><span class="dim">{esc(text_date(r["announced"]))}</span> '
+                     f'<span class="chip">{esc(AI_RESULT_CHECK_WORDS[r["check"]])}</span><br>'
+                     f'<b><a href="{esc(r["problem_url"])}">{esc(r["problem"][:1].upper() + r["problem"][1:])}</a></b>: {esc(r["claim"])} '
+                     f'(<a href="{esc(r["source_url"])}">the announcement</a>; {esc(r["announced_by"])})<br>'
+                     f'<span class="dim"><b>What it covers:</b> {esc(AI_RESULT_SCOPE_WORDS[r["scope"]])}.{since} '
+                     f'<b>Why it is here:</b> {AI_RESULT_LISTED_WORDS[r["why_listed"]]}. '
+                     f'<b>Made with:</b> {esc(r["ai_system"])}{"" if r["maker"] in r["ai_system"] else ", from " + esc(r["maker"])}. {esc(r["people_part"])} '
+                     f'<b>How it can be checked:</b> {esc(routes)}.</span><br>'
+                     f'<small class="dim"><b>The check, as of {esc(text_date(r["check_date"]))}:</b> {esc(r["check_note"])} '
+                     f'(<a href="{esc(r["check_source"])}">source</a>)</small></li>')
+    return (f'<h2 id="results">Results made mainly by AI</h2>\n'
+            f'<p>Some of the predictions on this page are about AI finding things people had not, such as new results in mathematics. '
+            f'This list records results that their makers say were produced mainly by an AI system, on famous problems that were open before the work began. '
+            f'Each entry says how far people outside the company that made the system have checked it, and a result found wrong stays here with that mark.</p>\n'
+            f'<p>The list is short on purpose. OpenAI alone has posted <a href="https://github.com/openai/math">hundreds of mathematics papers written by its AI</a>, too many to list or to check here. '
+            f'So a problem has to be one that people outside the AI companies had already singled out: one of the <a href="{CLAY}">Millennium Prize Problems</a> of the Clay Mathematics Institute, '
+            f'one of the problems on <a href="{SMALE}">Stephen Smale’s list</a> from 1998, or a problem with a prize of a million dollars or more. '
+            f'Some large results fall outside that rule, such as OpenAI’s claimed proof of the <a href="https://math.mit.edu/~drew/abc/">abc conjecture</a>.</p>\n'
+            f'<p>None of these results is scored. They do not move any part of the singularity test, and a prediction is still judged at its own date, under its own rules. '
+            f'The reasons are in <a href="{amendment_url("A57")}">the record of method changes</a>, and the list is also <a href="/data/ai_results.csv">a table</a>.</p>\n'
+            f'<ul>{"".join(items)}</ul>\n')
+
+
 def claims_page(sc, claims, built, commit):
     speakers = {r["speaker_id"]: r for r in read("speakers.csv")}
     words = cs.load_words()
@@ -1555,6 +1605,7 @@ def claims_page(sc, claims, built, commit):
 <p>Each prediction gives the day it was said and the year it names. A prediction whose date is still to come carries no note, unless its words name nothing an outsider could check.</p>
 {"".join(sections)}
 
+{ai_results_section()}
 <h2 id="notes">About the notes</h2>
 <p>Each prediction carries the test that would show it, written when it was entered and never changed afterwards, and a small note once its date has passed: whether it came true, shown by a dated public record, or did not, and which way. A prediction whose words name nothing anyone outside could check says so. To argue with a note, use <a href="/disagree/">the disagree page</a>.</p>
 </section>"""
@@ -1583,7 +1634,8 @@ def claims_page(sc, claims, built, commit):
 RECORD_NAMES = {"A24": "what replaces METR's measure", "A52": "how the pace part is measured now", "A25": "how the headline is worked out",
                 "A26": "why statements about today's systems are always kept",
                 "A27": "how the ledger works", "A28": "how the panel's statements are sorted",
-                "A29": "how tips are taken in", "A30": "who the ledger covers", "A31": "what the ledger is for"}
+                "A29": "how tips are taken in", "A30": "who the ledger covers", "A31": "what the ledger is for",
+                "A57": "how results made mainly by AI are listed"}
 # Where each of those links: the part of a method page that gives the rule as it stands. An amendment with no
 # page of its own links its entry in the changelog, which stays in the repository (2026-12-11).
 RECORD_PAGES = {"A24": "/method/singularity-test/#if-a-measure-stops", "A52": "/method/singularity-test/#if-a-measure-stops", "A25": "/method/singularity-test/#how-far-along-each-part-is",
@@ -1641,8 +1693,8 @@ def market_page(api_url):
     return api_url
 
 
-def expert_dates():
-    """Each traced expert's latest dated statement giving a year for AGI (a machine matching people at
+def expert_dates(since=2023):
+    """Each traced expert's latest dated statement since `since` (A54, as the claims page counts) giving a year for AGI (a machine matching people at
     thinking work: target broad_competence), where the statement accepts, hedges or conditions it.
     Returns (median year, low, high, [(name, year, date, url)])."""
     speakers = {r["speaker_id"]: r["name"] for r in read("speakers.csv")}
@@ -1653,7 +1705,7 @@ def expert_dates():
             continue
         if r["target_capability"] != "broad_competence" or not r.get("timeline_year"):
             continue
-        if r["endorsement"] not in ("accepts", "uncertain", "conditional"):
+        if r["endorsement"] not in ("accepts", "uncertain", "conditional") or int(r["date"][:4]) < since:
             continue
         if r["speaker_id"] not in latest or r["date"] > latest[r["speaker_id"]]["date"]:
             latest[r["speaker_id"]] = r
@@ -1726,7 +1778,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <p class="eyebrow eyebrow-verdict">Are we in the singularity?</p>
 <h1><span class="verdict">{answer}</span> Four things would all have to be true, and stay true for a year. Today none of them is.</h1>
 <p class="lede">The singularity is the idea that machines will one day get smarter so quickly that the world changes faster than anyone can keep up with. The step before it is artificial general intelligence, or AGI: a machine that can do most of the thinking work a person can. This site checks whether the singularity has started, and records when people expect AGI.</p>
-<p class="fresh">One of several projects by John Andrew Fredrickson on one question: which minds exist in the universe today, how far can they go, and how should we act as new ones appear? This one asks how close machines are to doing most of the thinking work a person can. <a href="/about/#fits">See how the projects fit together.</a></p>
+<p class="fresh">One of several projects by John Andrew Fredrickson on three questions: which minds exist in the universe today, how far can they go, and how should we act as new ones appear? This one asks how close machines are to doing most of the thinking work a person can. <a href="/about/#fits">See how the projects fit together.</a></p>
 <div class="first-signup">{signup()}</div>
 <p class="kicker">The four pillars of the singularity</p>
 <div class="conds">{rows}</div>
@@ -1738,7 +1790,7 @@ def landing(sc, b_pts, mani, aggregates, built, commit, ytl):
 <p class="ch-big">When?</p>
 <p class="ch">It depends what you mean by AGI</p>
 <p class="big">about {med}</p>
-<p class="what"><b>Machines match people at thinking and digital work.</b> The middle of the latest dates from the {len(ex_rows)} experts traced so far ({lo} to {hi}).{market}</p>
+<p class="what"><b>Machines match people at thinking and digital work.</b> The middle of the latest dates from the {len(ex_rows)} experts on the panel who have given one since 2023 ({lo} to {hi}).{market}</p>
 <div class="ladder">
 <div><b>{int(latest['m'])}</b><span><b>Every task, better and cheaper than a human worker.</b> Even odds, from {latest['n'] or 'AI researchers'} in the <a href="{esc(latest['url'])}">largest survey</a> ({latest['date'].year}); one-in-ten odds by {hlmi10}. {int(b_pts[0]['m']) - int(latest['m'])} years closer than the {b_pts[0]['date'].year} survey said.</span></div>
 <div><b>{faol}</b><span><b>All human work could be automated.</b> Even odds, same survey. Factories and hospitals move far more slowly than software.</span></div>
@@ -2049,7 +2101,7 @@ def about_page(sc, built, commit):
 <h2>Who is asking</h2>
 <p>I'm <a href="https://johnandrewfredrickson.com/" rel="noopener">John Andrew Fredrickson</a>, and I write about AI, sentience and the spread of conscious life beyond Earth at <a href="https://sentient-horizons.com/" rel="noopener">Sentient Horizons</a>. I built this site to follow one question, which can be asked three ways: are we in the singularity, has artificial general intelligence arrived, and when will a superintelligence arrive? Artificial general intelligence, or AGI, is a machine that can do most of the thinking work a person can; a superintelligence is a machine that does that work far better than any person. Asking which minds exist today includes asking whether a new kind has arrived. This site tracks how close machines are to doing most of the thinking work a person can. It does not say whether such a machine would feel anything. Some say such a machine is decades away, some say the change is already starting, and the trouble is agreeing on what would count as an answer. Because the question is so hard to answer, the site comes at it two ways. First, it records what two groups have said about AGI, with <a href="/#belief">every quote dated and linked</a> to where it was said. One is the academics and writers who have talked about this for decades. The other is <a href="/claims/">the people who run the AI companies</a>, who are actually building it and who tend to run well ahead of the evidence with their predictions. Both belong in the picture, and the point is to see what each says and how both have moved, not to score anyone. What the wider public thinks is read through the opinion polls and surveys beside them. Second, the site makes a direct attempt at an answer to the first framing, are we in the singularity yet, and sets <a href="/#singularity">a test that anyone can check</a>.</p>
 <h2 id="fits">Where this site fits</h2>
-<p>The AGI Zeitgeist is one of several projects that grew out of <a href="https://sentient-horizons.com/" rel="noopener">Sentient Horizons</a>. Together they work on one large question: which minds exist in the universe today, how far can they go, and how should we act as new ones appear? The essays take on all of it, and each of the other projects takes a part.</p>
+<p>The AGI Zeitgeist is one of several projects that grew out of <a href="https://sentient-horizons.com/" rel="noopener">Sentient Horizons</a>. Together they work on three large questions: which minds exist in the universe today, how far can they go, and how should we act as new ones appear? The essays take on all three, and each of the other projects takes one.</p>
 <ul>
 <li><strong>Which minds exist today?</strong> <a href="https://thequietgalaxy.com/" rel="noopener">The Quiet Galaxy</a> works out how likely it is that our galaxy holds another civilization we could detect. <a href="https://minimumviablemind.sentient-horizons.com/" rel="noopener">Minimum Viable Mind</a> shows how far each theory of consciousness has been tested. The AGI Zeitgeist belongs here, because asking which minds exist today includes asking whether a new kind has arrived. This site tracks how close machines are to doing most of the thinking work a person can, and does not say whether such a machine would feel anything.</li>
 <li><strong>How far can they go?</strong> <a href="https://beltequation.com/" rel="noopener">The Belt Equation</a> asks how much farther from Earth people could be living and working in my lifetime. <a href="https://outrunningageing.com/" rel="noopener">Outrunning Ageing</a> asks when, if ever, medicine will start adding years faster than aging takes them away. <a href="https://theupgradetree.com/" rel="noopener">The Upgrade Tree</a> counts the ways technology has already changed what a person's body and brain can do.</li>

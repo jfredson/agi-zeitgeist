@@ -163,7 +163,8 @@ monthly scope only, and may be `quiet` with that reason and no search.
 ### Part 3: events
 
 Events of the kinds `data/events.csv` already defines: open letters, public statements,
-government actions, reports, AI releases. Two or more searches per kind for the window, read
+government actions, reports, AI releases, and incidents (amendment A56, which gives the rule for
+listing one). Two or more searches per kind for the window, read
 against the primary record (the letter's own page, the government's own notice, the report
 itself, the maker's own release). An event of one of those kinds, dated inside the window on
 its own record, is a `new-row` in the form the existing rows use (the key sentence quoted, the
@@ -172,6 +173,17 @@ amendment A21's rule, that the system is named in at least one statement in
 `data/statements.csv`; a release not so named is `noted`, and a reading that later finds a
 statement naming it flags the release for adding. Whether a report or a statement is of the
 record's kind is read strictly: when two readers could disagree, it is `flagged`, not added.
+
+#### Results made mainly by AI (from 2026-12-25)
+
+The table `data/ai_results.csv` (amendment A57) lists results its makers say were produced mainly by
+an AI system on a famous problem. Each week the reading does two things. It opens the `check_source`
+of every row not yet `outside_confirmed`, and searches once for news of each confirmed one, to see
+whether the check has changed. It also runs two searches for new results on the problems A57's item 3
+allows. A new result that meets the rule is a `new-row`. A changed check updates the row's `check`,
+`check_date`, `check_note` and `check_source`, and the reading's report says what it was before.
+Whether a result is mainly the AI's work, or meets the rule at all, is `flagged` when two readers
+could disagree. Nothing in the table is scored.
 
 ### Part 4: every person on the panel (from 2026-10-21)
 

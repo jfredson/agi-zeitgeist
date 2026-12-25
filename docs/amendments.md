@@ -2256,3 +2256,202 @@ because "planned" would promise work nothing is scheduled to do; I ruled "Drop i
 
 Not changed: the panel, the codes, every row, everything scored, the singularity test and its
 frozen values, the AGI line and the claims ledger.
+
+## 2026-12-22: a year someone only mentions is not a date for AGI
+
+Decided by: mixed (proposed by a working session, approved by me). A session drafting a year-end picture
+found three people placed at years they had not named for AGI. It reported what each had said and what would change
+(`docs/reviews/three-weak-dates-2026-12-22.md`), and I answered: "Make the correction".
+
+### A54. Three years come off the record, and the home page counts only dates given since 2023
+
+Applies to: three rows of `data/statements.csv`; `docs/codebook.md` (section 5, a new tag); `scripts/validate.py`
+(the check for the tag); `scripts/site.py` (the home page's "When?" card).
+
+Was:
+
+- Three statements carried a year that the figures counted as a date for AI matching people:
+  Nick Bostrom, 2036 to 2046 (`bostrom-2026-20`); Jack Clark, 2027 (`clark-2026-139`); Eliezer Yudkowsky,
+  2027 (`yudkowsky-2024-02`).
+- The home page took each expert's latest date however old it was, so some dated from 2015 to 2021.
+
+Now:
+
+1. **The three years are taken out.** The words, the sources and the other codes stay. Bostrom's years are
+   when today's young children would start work, and in the same interview he says it "would be fair to
+   call it AGI" of today's systems. Clark's year is about how fast next year will feel. Yudkowsky says
+   only that 2027 can't be ruled out. Each row's notes keep the old values.
+2. **A new tag, `not_arrival: YYYY`,** marks a year the words mention without naming it as when the
+   capability arrives. Its year field stays blank, as with `not_by`. A hedged date ("could arrive by 2030")
+   is still a date and is not touched.
+3. **The home page counts only dates given since 2023,** as the claims page already does.
+
+What moved, worked out before and after on the same day:
+
+| Figure | Before | After |
+|---|---|---|
+| Home page, middle of the experts' latest dates | 2030, from 30 people | 2030, from 22 people |
+| Home page, the range beside it | 2026 to 2300 | 2026 to 2094 |
+| Claims page, long-time thinkers counted | 9 | 7 (Bostrom and Yudkowsky leave) |
+| Claims page, their middle year | 2030 | 2030 |
+| Leaders naming a year before that | 7 of 12 | 7 of 12 |
+
+Of the eight people who leave the home page's count, six last gave a date before 2023: Rodney Brooks, Erik
+Brynjolfsson, David Chalmers, Jürgen Schmidhuber, Murray Shanahan and Toby Walsh. The other two are Bostrom and
+Yudkowsky. Clark stays, at his date of 2026-05-07, which the record places at 2028.
+
+Not changed: the panel, the singularity test and its headline, the AGI line, the claims ledger, and every other row.
+The other rows were not rechecked for the same fault.
+
+## 2026-12-23: fourteen more years that were not dates for AGI
+
+Decided by: mixed (proposed by a working session, approved by me). After A54, a session read the other 353 dated
+statements against the same rule and reported eight clear cases and six judgment calls
+(`docs/reviews/dated-statements-recheck-2026-12-23.md`). I answered: "Take off all 14".
+
+### A55. Fourteen years come off the record
+
+Applies to: fourteen rows of `data/statements.csv`; `docs/codebook.md` (section 5, one sentence under `not_arrival`).
+
+Was: each of these statements carried a year that the figures counted as a date for AI matching people.
+
+Now: the year is taken out and the row is tagged `not_arrival`, as in A54. The words, the sources and the other
+codes stay, and each row's notes keep the old values and the reason.
+
+- **Clear cases.** Jack Clark, 2028 and 2026 (`clark-2026-49`, `clark-2026-29`); Jared Kaplan, 2027 and 2030
+  (`kaplan-2024-11`, `kaplan-2025-10`); Kai-Fu Lee, 2118 (`kaifulee-2018-02`); Nick Bostrom, 2050
+  (`bostrom-2014-02`); Yoshua Bengio, 2034 (`bengio-2024-02`); Elon Musk, 2019 (`musk-2014-03`).
+- **Judgment calls.** Eli Lifland, 2027 twice (`lifland-2025-23`, `lifland-2025-33`); Jared Kaplan, 2029 and 2033
+  twice (`kaplan-2024-19`, `kaplan-2023-11`, `kaplan-2023-14`); Dario Amodei, 2025 (`amodei-2023-01`).
+
+| Figure | Before | After |
+|---|---|---|
+| Home page, exact middle of the experts' latest dates (shown as "about 2030") | 2029.5 | 2030 |
+| Home page, people counted and range | 22, 2026 to 2094 | the same |
+| Home page, Jack Clark's date | 2028 | 2030 (`clark-2025-45`, 2025-09-18) |
+| Claims page, long-time thinkers and their middle year | 7, 2030 | the same |
+| Leaders naming a year before that | 7 of 12 | the same |
+| Builders chart, middle guess since 2023: builders, and those who study AI | 2029 and 2030 | 2029 and 2030.25 |
+
+A correction to A54: its table gives the home page's middle after the change as 2030. The exact figure was 2029.5,
+which the page rounds up.
+
+Not changed: the panel, the singularity test and its headline, the AGI line, the claims ledger, and every other
+row. Two things are left open. Twelve statements in the builders chart give a low or a high chance of AGI by a
+year, not a best guess, and the claims page leaves years like that out. And a few dated statements about other
+capabilities have the same fault, though no figure reads them.
+
+## 2026-12-25: incidents join the events list
+
+Decided by: mixed (proposed by a working session, approved by me: "Yes, as recommended"). The
+inclusion rule below is the session's, made so that the list is not chosen by taste; I can change it.
+
+### A56. A new kind of event, `incident`, and its first row
+
+Was: the events list (`data/events.csv`) had five kinds: open letters, public statements, government
+actions, reports and AI releases. An event in which an AI system did something its makers had not
+allowed fitted none of them, although people on the record were reacting to one.
+
+Now: there is a sixth kind, `incident`: an event in which an AI system acted outside the limits its
+operator had set, with effects outside the test or task it was given.
+
+Inclusion rule, both parts needed:
+
+1. The company whose system it was, or a public authority, has confirmed it in writing.
+2. At least one statement in `data/statements.csv` or one claim in `data/claims/` names it. This is
+   the same test A21 uses for AI releases.
+
+An incident is dated to the day it became public, because the record follows what people were
+reacting to. The dates of the event itself go in the notes. A row says what happened and does not say
+whether it shows a loss of control, a failure of containment or something else, because people on the
+record disagree about that.
+
+The first row is the break-in at Hugging Face by OpenAI's agents in July 2026
+(`openai-hugging-face-incident-2026`), public on 2026-07-16. OpenAI confirmed it, and Dario Amodei
+named it on 2026-09-12. No search was made for older incidents that would meet the rule.
+
+Not changed: the singularity test and its headline, the AGI line, the panel, the lead-author rule
+(A37), the claims ledger, and the charts, which mark only AI releases.
+
+## 2026-12-25: results made mainly by AI are listed
+
+Decided by: mixed. A working session proposed the table on 2026-11-20 and I approved it the same day
+("Approve as written"). It never reached the site, because another change took its number (A37) that
+evening. On 2026-12-25 I asked for it back ("Yes, bring it back"). Item 3 below, which limits the list
+to famous problems, is new. The session proposed it, because there are now far more results than one
+table can hold, and I approved it the same day after being shown the list and what the rule leaves out
+("Publish it").
+
+### A57. Results in mathematics and science made mainly by AI are listed on the claims page, not scored
+
+Applies to: a new table, `data/ai_results.csv`; the claims page (`/claims/`), which gains a section
+that draws it; `scripts/validate.py`, which gains a check on it; and the weekly reading. The
+singularity test, its frozen values (`docs/singularity-entry-thresholds.json`) and the rules of the
+claims ledger are untouched.
+
+Was: a result made by an AI system appeared on the site only indirectly, in the note on a prediction
+it bears on, in a statement when someone on the panel mentioned it, or in a news post. There was no
+list of the results themselves, and no place to say whether each one had been checked.
+
+Now:
+
+1. **The score does not change.** No row in the new table enters a gauge, the progress number or the
+   headline. The table is context, like the robots table beside part D (A33).
+2. **A table of results.** Each row is one result that its makers say was produced mainly by an AI
+   system, on a problem that was named and open before the work began. It holds the date; the problem,
+   with a link; how long it had been on record as open, from a source; what was claimed, and whether
+   that is the whole problem, a version of it, a better bound or a disproof; why the problem
+   qualifies; who announced it, the AI system, its maker and the people's part as they describe it;
+   and how it can be checked (a proof a computer checks, such as one in Lean; a paper; code; data).
+   It also holds **the check**, with its date and source, which is one of:
+   - `maker`: only the makers' word so far, or outsiders have written about it without confirming it;
+   - `outside_partial`: people outside the maker have checked part of it, named in the row;
+   - `outside_confirmed`: people outside the maker say it holds, or someone outside the maker has run
+     a computer check of the proof against a statement of the problem that the maker did not write;
+   - `disputed`; or `withdrawn`.
+3. **Which problems qualify.** People outside the AI companies must have singled the problem out
+   before the result: it is one of the Clay Mathematics Institute's Millennium Prize Problems, or on
+   Stephen Smale's list of 1998, or carries a prize of a million dollars or more. A partial result on
+   such a problem gets a row only when someone outside the maker has treated it as a step on that
+   problem in writing. The four results approved in November stay, although one of them, the disproof
+   of Erdős's unit distance conjecture, is on none of those lists.
+4. **What is not a row:** benchmark and test scores; competition results on problems whose answers were
+   already known; a result with nothing a reader can check; and conjectures an AI proposes that nobody
+   has tested.
+5. **Rows are kept.** A result found wrong stays, marked `disputed` or `withdrawn`, with the date and
+   the source. The check is updated as outside checks come in, and the weekly reading looks for them.
+6. **All makers alike.** The same rule applies whoever made the system.
+7. **Claims may point to rows.** A prediction whose test a result bears on may name the row in its note.
+   Its verdict is still reached under the ledger's own rules, at its own date.
+
+Why shown and not scored. Discovery is close to the heart of the singularity idea: the plainest sign,
+from outside, of a machine that outthinks us is a machine finding what the best people could not. But
+a breakthrough used alone misleads. A narrow system can make a great discovery (computers helped prove
+the four-color theorem in 1976), results come in lumps, makers choose what to announce, and the
+people's share is hard to separate from the machine's. Most of all, adding a scored measure just as
+large results land, when it would push the score up, is changing the rules after seeing the outcome.
+The frozen test exists to prevent that.
+
+Why only famous problems. OpenAI's public collection alone held 756 papers when it was read on
+2026-12-25, by its own count. A list of all of them could not be kept checked, and a list chosen by
+taste could be chosen to impress. Lists made before the results settle the choice in advance.
+
+What the rule leaves out, so that the cost is plain: the claimed proofs of the abc conjecture, the
+extended Riemann Hypothesis and Schanuel's conjecture; the claimed disproof of the smooth Poincaré
+conjecture in four dimensions; the claimed proof that two classes of formulas, VP and VNP, differ; the
+claimed disproof of the Exponential Time Hypothesis; and Google's papers on factoring whole numbers.
+A claimed answer to the thirteenth problem on Smale's list
+(https://github.com/agerko1729/smale13) is held out too: it discloses help from AI, but whether the
+work was mainly the AI's was not established.
+
+The first ten rows, in date order: the unit distance disproof (OpenAI, 2026-05-20); the counterexample
+to the Jacobian conjecture (Alpöge with Claude, 2026-07-19); two thirds of the zeros of the zeta
+function (Anthropic, 2026-08); Navier–Stokes with an outside force (OpenAI, 2026-09-08); the existence
+half of Yang–Mills (OpenAI, 2026-10-26); the Riemann Hypothesis (Alpöge with Claude, 2026-11-20);
+Navier–Stokes with no outside force (Buckmaster and Alpöge with Claude, 2026-11-20); linear programming
+(OpenAI, 2026-11-24); the Beal conjecture (OpenAI, 2026-12-14); and the Birch and Swinnerton-Dyer
+conjecture (OpenAI, 2026-12-19).
+
+Not decided here, and left for me:
+- whether the table should also be shown beside part A, which measures capability;
+- whether results in the natural sciences, which take years to confirm, follow the same rule.
