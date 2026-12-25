@@ -2378,8 +2378,9 @@ Not changed: the singularity test and its headline, the AGI line, the panel, the
 Decided by: mixed. A working session proposed the table on 2026-11-20 and I approved it the same day
 ("Approve as written"). It never reached the site, because another change took its number (A37) that
 evening. On 2026-12-25 I asked for it back ("Yes, bring it back"). Item 3 below, which limits the list
-to famous problems, is new. The session wrote it, because there are now far more results than one
-table can hold, and it takes effect only when I approve this entry.
+to famous problems, is new. The session proposed it, because there are now far more results than one
+table can hold, and I approved it the same day after being shown the list and what the rule leaves out
+("Publish it").
 
 ### A57. Results in mathematics and science made mainly by AI are listed on the claims page, not scored
 
