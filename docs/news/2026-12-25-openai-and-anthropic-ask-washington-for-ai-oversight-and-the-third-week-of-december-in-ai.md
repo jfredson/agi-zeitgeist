@@ -1,6 +1,6 @@
 ---
 title: OpenAI and Anthropic ask Washington for outside checks on AI, and the third week of December in AI
-date: 2026-12-21
+date: 2026-12-25
 status: published
 kind: weekly-review
 story_date: 2026-12-21
