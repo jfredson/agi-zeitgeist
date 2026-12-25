@@ -97,7 +97,7 @@ UNITS = {"year", "probability", "percent_of_respondents", "index",
          "minutes", "days", "percent", "percent_growth",
          # leg D context rows, shown beside the score and never scored (amendment A33, 2026-10-21)
          "robots"}
-EVENT_TYPES = {"open_letter", "public_statement", "government_action", "report", "ai_release"}  # ai_release: amendment A21
+EVENT_TYPES = {"open_letter", "public_statement", "government_action", "report", "ai_release", "incident"}  # ai_release: amendment A21; incident: A56
 PRECISION_PATTERNS = {
     "day": re.compile(r"^\d{4}-\d{2}-\d{2}$"),
     "month": re.compile(r"^\d{4}-\d{2}$"),

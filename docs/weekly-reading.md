@@ -163,7 +163,8 @@ monthly scope only, and may be `quiet` with that reason and no search.
 ### Part 3: events
 
 Events of the kinds `data/events.csv` already defines: open letters, public statements,
-government actions, reports, AI releases. Two or more searches per kind for the window, read
+government actions, reports, AI releases, and incidents (amendment A56, which gives the rule for
+listing one). Two or more searches per kind for the window, read
 against the primary record (the letter's own page, the government's own notice, the report
 itself, the maker's own release). An event of one of those kinds, dated inside the window on
 its own record, is a `new-row` in the form the existing rows use (the key sentence quoted, the
